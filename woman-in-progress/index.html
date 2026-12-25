@@ -88,6 +88,81 @@ summary{cursor:pointer}
 /* Keep the diary in place as autosave shows and hides its retry control. */
 .diary-sync-panel[data-diary-open="true"] #diaryRetry[hidden]{display:inline-block!important;visibility:hidden;pointer-events:none}
 .diary-sync-panel[data-diary-open="true"] #diarySyncStatus{display:block;min-height:4.5em}
+</style><style>
+@import url('https://fonts.googleapis.com/css2?family=Archivo+Narrow:wght@500;600;700&display=swap');
+body.life-word-open{--green:#171717;--sage:#626262;--light:#f3f3f1;--paper:#fff;--ivory:#fff;--ink:#171717;--muted:#626262;--line:#d4d4d4;--gold:#171717;background:#fff}
+body.life-word-open .hero{display:none}
+body.life-word-open .container{max-width:1150px;padding:24px 34px 45px}
+body.life-word-open .sidebar{background:#171717}
+body.life-word-open .logo{font-family:'Archivo Narrow',Arial,sans-serif;font-weight:600}
+body.life-word-open .logo em{font-style:normal;color:#ddd}
+body.life-word-open .section-nav button{border-radius:0;background:transparent;border:0;border-bottom:2px solid transparent}
+body.life-word-open .section-nav button.active{border-bottom-color:#171717;color:#171717;background:transparent}
+body.life-word-open .diary-sync-panel[data-diary-open="true"]{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin:0;padding:10px 24px;border:0;border-bottom:1px solid #d4d4d4;border-radius:0;box-shadow:none}
+body.life-word-open .diary-sync-panel[data-diary-open="true"] h2{font:500 14px 'DM Sans',Arial,sans-serif;margin:0}
+body.life-word-open .diary-sync-panel[data-diary-open="true"] #diarySyncStatus{min-height:0;font-size:12px;margin:0;flex:1}
+body.life-word-open .diary-sync-panel[data-diary-open="true"] button{font-size:12px;padding:6px 11px;border-radius:0}
+#v-pages{font:14px/1.7 'DM Sans',Arial,sans-serif;color:#171717;background:#fff}
+#v-pages *{box-sizing:border-box}
+#v-pages [hidden]{display:none!important}
+#v-pages h2,#v-pages h3,#v-pages p{margin:0}
+#v-pages button,#v-pages a{color:inherit;font:inherit}
+#v-pages button{border:0;background:transparent;border-radius:0;min-height:44px;cursor:pointer;padding:8px 0}
+#v-pages button:hover,#v-pages a:hover{text-decoration:underline;text-underline-offset:5px}
+#v-pages :focus-visible{outline:2px solid #171717;outline-offset:4px}
+#v-pages #lwHeading:focus{outline:none}
+#v-pages .lw-running{font-size:10px;letter-spacing:.15em;text-transform:uppercase;margin:0 0 12px}
+#v-pages .lw-name{font:700 clamp(26px,4.5vw,48px)/1.1 'Archivo Narrow',Arial,sans-serif;letter-spacing:-.025em;border-bottom:3px solid #171717;padding-bottom:15px}
+#v-pages .lw-datebar{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:8px 0;border-bottom:1px solid #d4d4d4;font-size:11px;color:#626262;flex-wrap:wrap}
+#v-pages .lw-datebar label{display:flex;align-items:center;gap:10px;font-size:11px;margin:0}
+#v-pages #lwDate{width:auto;font:12px 'DM Sans',Arial,sans-serif;padding:8px 0;min-height:36px;border:0}
+#v-pages .lw-cover{display:grid;grid-template-columns:1fr 1.03fr;gap:32px;padding:30px 0 0;align-items:stretch}
+#v-pages .lw-kicker{font-size:10px;font-weight:600;letter-spacing:.13em;text-transform:uppercase;margin-bottom:14px}
+#v-pages #lwHeading{font:600 clamp(56px,6.5vw,88px)/.99 'Archivo Narrow',Arial,sans-serif;letter-spacing:-.045em}
+#v-pages .lw-deck{font-size:15px;line-height:1.65;margin:21px 0 15px;max-width:29ch}
+#v-pages .lw-link{display:inline-block;font-size:12px;font-weight:600;border-bottom:1px solid #171717;min-height:40px;text-decoration:none;line-height:1.3;padding:10px 0}
+#v-pages figure{display:flex;flex-direction:column;margin:0;min-width:0}
+#v-pages figure img{display:block;width:100%;height:100%;min-height:260px;max-height:335px;object-fit:cover;object-position:60% 50%}
+#v-pages figcaption{display:flex;justify-content:space-between;gap:12px;margin-top:8px;font-size:10px;color:#626262}
+#v-pages .lw-tabs{display:flex;gap:26px;flex-wrap:wrap;margin-top:28px;border-bottom:1px solid #d4d4d4}
+#v-pages .lw-tabs button{font-size:12px;border-bottom:2px solid transparent;margin-bottom:-1px;padding:10px 0}
+#v-pages .lw-tabs button[aria-selected="true"]{border-color:#171717;font-weight:700}
+#v-pages .lw-panel{padding:28px 0 10px}
+#v-pages .lw-meta{font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:#626262;margin-bottom:14px}
+#v-pages .lw-spread{display:grid;grid-template-columns:minmax(0,1fr) 165px;gap:34px;align-items:start}
+#v-pages .lw-story-title{font:500 29px/1.25 'DM Sans',Arial,sans-serif;letter-spacing:-.035em;margin-bottom:17px;overflow-wrap:anywhere}
+#v-pages .lw-prose{font:400 16px/1.95 'DM Sans',Arial,sans-serif;white-space:pre-wrap;overflow-wrap:anywhere;max-width:62ch;margin-bottom:18px}
+#v-pages aside{border-top:2px solid #171717;padding-top:12px}
+#v-pages .lw-aside-label{font-size:11px;font-weight:600;margin-bottom:10px}
+#v-pages .lw-small{font-size:12px;line-height:1.7;color:#626262}
+#v-pages .lw-study-link{font:500 25px/1.2 'Archivo Narrow',Arial,sans-serif;text-align:left;margin-top:12px;padding:10px 0}
+#v-pages label{display:block;font-size:12px;font-weight:500;margin-bottom:9px}
+#v-pages input,#v-pages textarea{background:#fff;color:#171717;border:0;border-bottom:1px solid #d4d4d4;border-radius:0;box-shadow:none;width:100%;padding:12px 0;font:16px/1.8 'DM Sans',Arial,sans-serif;resize:vertical}
+#v-pages #lwTitle{font-size:29px;line-height:1.3;letter-spacing:-.03em;font-weight:500;padding-top:5px}
+#v-pages .lw-field-label{margin-top:25px}
+#v-pages #morningText{min-height:340px}
+#v-pages .lw-editor-bar{display:flex;align-items:center;justify-content:space-between;gap:15px;flex-wrap:wrap;margin-bottom:17px}
+#v-pages .lw-editor-bar .lw-meta{margin:0}
+#v-pages .lw-day-buttons{display:flex;gap:16px}
+#v-pages .lw-day-buttons button{min-width:35px;font-size:12px}
+#v-pages .lw-actions{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-top:20px}
+#v-pages .lw-solid{padding:12px 18px;background:#171717;color:#fff;font-size:12px;min-height:44px}
+#v-pages .lw-study-spread{display:grid;grid-template-columns:205px minmax(0,1fr);gap:30px}
+#v-pages .lw-study-title{font:500 37px/1.1 'Archivo Narrow',Arial,sans-serif;letter-spacing:-.03em;margin-bottom:23px}
+#v-pages .lw-study-spread textarea{min-height:140px}
+#v-pages #lwSuggestion,#v-pages #lwStudyStatus{margin-top:15px}
+#v-pages .lw-entry-reference{margin-top:22px}
+#v-pages .lw-entry-reference p{white-space:pre-wrap;overflow-wrap:anywhere;margin-top:14px}
+#v-pages .lw-practice{margin-top:23px}
+#v-pages summary{font-size:12px;cursor:pointer;min-height:44px;padding:10px 0}
+#v-pages .lw-archive-title{font:600 38px/1.1 'Archivo Narrow',Arial,sans-serif;letter-spacing:-.03em;margin-bottom:13px}
+#v-pages #lwArchiveCount{margin-bottom:19px}
+#v-pages .lw-archive-row{display:grid;grid-template-columns:92px minmax(0,1fr) 16px;align-items:start;gap:18px;text-align:left;border-top:1px solid #d4d4d4;padding:18px 0;width:100%}
+#v-pages .lw-archive-row strong{font-size:17px;line-height:1.5;display:block;letter-spacing:-.02em;overflow-wrap:anywhere}
+#v-pages .lw-archive-row small{font-size:11px;color:#626262;display:block;overflow-wrap:anywhere}
+@media(max-width:600px){body.life-word-open .container{padding:20px 18px 35px}#v-pages .lw-cover{gap:20px;grid-template-columns:1fr 1fr}#v-pages #lwHeading{font-size:52px}#v-pages .lw-deck{font-size:13px}#v-pages figure img{min-height:240px}#v-pages .lw-spread,#v-pages .lw-study-spread{grid-template-columns:1fr;gap:22px}#v-pages aside{display:grid;grid-template-columns:1fr 1fr;gap:12px}#v-pages .lw-study-title br{display:none}#v-pages .lw-tabs{gap:24px}#v-pages .lw-archive-row{grid-template-columns:72px minmax(0,1fr) 16px;gap:12px}#v-pages .lw-study-link{margin:0}#v-pages .lw-datebar{align-items:flex-start}}
+@media(max-width:380px){#v-pages .lw-cover{grid-template-columns:1fr}#v-pages figure img{height:180px;min-height:0}#v-pages #lwHeading{font-size:64px}#v-pages .lw-deck{font-size:14px}#v-pages .lw-deck br{display:none}}
+
 </style></head><body><div class="app"><aside class="sidebar"><div class="logo">The Woman<br><em>in Progress.</em></div><div class="subtitle">75 DAYS OF BECOMING</div><nav class="nav" id="nav" aria-label="Main sections"></nav><div class="foot">OCT 25, 2026 — JAN 7, 2027<p>A life built through action, not perfection.</p></div></aside><main><nav class="mobile" id="mobile" aria-label="Main sections"></nav><header class="hero"><div class="hero-inner"><div class="eyebrow">THE WOMAN IN PROGRESS</div><h1 id="heroTitle" tabindex="-1">Today</h1><p id="heroText">Make a little room for what matters.</p></div></header><div class="container"><nav class="tabs section-nav" id="sectionNav" aria-label="Within this section" hidden></nav>
 <section class="view active today-layout" id="v-today">
 <div class="day-strip"><div><p class="eyebrow" id="phase"></p><h2 id="dayName"></h2></div><div class="buttons" aria-label="Change day"><button class="btn outline" id="prev" aria-label="Previous day">←</button><button class="btn outline" data-current>Today</button><button class="btn outline" id="next" aria-label="Next day">→</button></div></div>
@@ -96,7 +171,7 @@ summary{cursor:pointer}
 <details class="subtle-details" id="priorityDetails"><summary>Planning details &amp; outcomes</summary><form id="commitmentForm" class="card" style="margin-top:15px"><h3>Plan a priority in detail</h3><p class="small muted" id="commitmentDay"></p><p class="small muted">Example: prepare three product photographs and a caption that builds trust in Breeze & Loop craftsmanship. Done means usable photographs, a finished caption and a clear enquiry invitation.</p><label class="field"><span>Finished result — what exactly will I complete?</span><input id="commitTitle" type="text"></label><label class="field"><span>Area</span><select id="commitArea"><option>Career / client work</option><option>Breeze & Loop</option><option>Business 2</option><option>Business 3</option><option>Independence</option><option>Home</option><option>Creative work</option><option>Reading application</option><option>Other</option></select></label><label class="field"><span>What counts as done?</span><textarea id="commitDone" rows="3"></textarea></label><div class="two"><label class="field"><span>Time block — when will I work on it?</span><input id="commitBlock" type="text"></label><label class="field"><span>Deadline</span><input id="commitDue" type="datetime-local"></label></div><label class="field"><span>What will I defer or change to make room?</span><textarea id="commitTrade" rows="3"></textarea></label><label class="field"><span>Related opportunity / reading idea (optional)</span><input id="commitSource" type="text"></label><input id="commitId" type="hidden"><div class="buttons"><button class="btn outline" id="commitCancel" type="button">Cancel editing / clear</button></div><button class="btn">Save commitment</button><p id="commitmentFormStatus" class="tiny muted" role="status"></p></form><div id="commitmentList"></div></details></div>
 <div class="today-secondary">
 <details class="card compact"><summary>Daily foundations <span class="tag" id="foundationCount"></span></summary><div id="habits"></div></details>
-<div class="card compact"><h3>Quick links</h3><div class="buttons"><button class="btn outline" data-go="pages">Morning Pages</button><button class="btn outline" data-go="honey">Capture an idea</button></div></div>
+<div class="card compact"><h3>Quick links</h3><div class="buttons"><button class="btn outline" data-go="pages">Life &amp; the Word</button><button class="btn outline" data-go="honey">Capture an idea</button></div></div>
 </div>
 <details id="legacyDaily" class="card compact" hidden><summary>Earlier daily assignments</summary><p class="small muted">Your previous check-ins and notes for this date.</p><div id="assignments"></div></details>
 </section>
@@ -219,7 +294,83 @@ summary{cursor:pointer}
 <div class="grid" style="margin-top:15px"><div class="card c7"><div class="eyebrow">OBSERVATION HISTORY</div><h3>What I noticed</h3><div id="revHistory"></div></div><div class="card c5"><div class="eyebrow">EVERY 30 DAYS</div><h3>Paradigm review</h3><p class="muted small">A periodic look at conditions, assumptions and experiences. The questions are prompts, not a test.</p><label class="field"><span>Review period</span><select id="revPeriod"><option value="0">Days 1–30</option><option value="1">Days 31–60</option><option value="2">Days 61–90</option><option value="3">Days 91–120</option><option value="4">Days 121–150</option><option value="5">Days 151–180</option><option value="6">Days 181–210</option><option value="7">Days 211–240</option><option value="8">Days 241–270</option><option value="9">Days 271–300</option><option value="10">Days 301–330</option><option value="11">Days 331–360</option><option value="12">Days 361–390</option></select></label><label class="field"><span>What conditions did I change?</span><textarea id="revChanged" placeholder="Changes in routines, space, support or circumstances..."></textarea></label><label class="field"><span>Which patterns persisted?</span><textarea id="revPersisted" placeholder="What kept happening? What might explain it?"></textarea></label><label class="field"><span>Which assumptions did I question?</span><textarea id="revAssumptions" placeholder="About myself, other people or outcomes..."></textarea></label><label class="field"><span>What life did I actually live?</span><textarea id="revLife" placeholder="Places, relationships, skills, actions and experiences..."></textarea></label><button class="btn" id="revPeriodSave">Save this period</button><p id="revPeriodStatus" class="tiny muted"></p></div></div>
 <div class="card" style="margin-top:15px"><div class="eyebrow">OPTIONAL FREEFORM NOTES</div><h3>Weekly reflections</h3><div class="three"><label class="field"><span>Completed actions</span><textarea data-note="wins"></textarea></label><label class="field"><span>Barriers I noticed</span><textarea data-note="barriers"></textarea></label><label class="field"><span>One change for next week</span><textarea data-note="adjustment"></textarea></label></div><details><summary>Earlier Behaviour Lab experiment notes</summary><label class="field"><span>What behaviour am I experimenting with?</span><textarea data-note="experiment"></textarea></label><label class="field"><span>What could make this easier?</span><textarea data-note="conditions"></textarea></label><label class="field"><span>What happened? What will I change?</span><textarea data-note="results"></textarea></label></details></div>
 </section>
-<section class="view" id="v-honey"><div class="heading"><div><div class="eyebrow">A HOME FOR SMALL SPARKS</div><h2>Honey Pot</h2><p class="muted">Catch an idea while it is sweet. Return to it when you are ready to make something.</p></div></div><div class="grid"><div class="card c5"><h3 id="honeyFormTitle">Capture an idea</h3><form id="honeyForm"><label class="field"><span>Idea title</span><input type="text" id="honeyTitle" required placeholder="A cinematic opening shot of my books"></label><label class="field"><span>The spark / what I imagine</span><textarea id="honeyNote" placeholder="Slowly move across my books in morning light. Let the titles and textures set the mood."></textarea></label><label class="field"><span>Tags, separated by commas</span><input type="text" id="honeyTags" placeholder="books, filmmaking, opening scene"></label><label class="field"><span>Inspiration link (optional)</span><input type="url" id="honeyUrl" placeholder="https://..."></label><div class="buttons"><button class="btn" type="submit">Save idea</button><button class="btn outline" type="button" id="honeyCancel">Clear / cancel edit</button></div><p class="tiny muted" id="honeyStatus" role="status"></p></form><button class="btn pale" id="honeyExample">Use my books-shot idea</button></div><div class="card c7"><h3>Your collected sparks</h3><label class="field"><span>Search titles, notes or tags</span><input type="text" id="honeySearch" placeholder="Find a spark…"></label><label class="field"><span>Show</span><select id="honeyFilter"><option value="all">All ideas</option><option value="ideas">Ideas to revisit</option><option value="tasks">Creative tasks</option><option value="done">Completed tasks</option></select></label><div id="honeyList"></div></div></div></section><section class="view" id="v-journal"><div class="heading"><div><div class="eyebrow">MOMENTS, TEXTURES & STORIES</div><h2>Visual Journal</h2><p class="muted">Keep photos and videos with the thoughts they bring. Honey Pot attachments appear here too.</p></div></div><div class="card"><label class="field"><span>Add photos or videos</span><input id="journalUpload" type="file" accept="image/*,video/*" multiple></label><p class="small muted">Photos and saved notes sync to your private diary. Wait for Saved to Supabase before closing. Large videos may take time to save.</p><button class="btn outline" data-go="backups">Manage media backups</button><p id="mediaStatus" role="status" class="small muted"></p></div><div id="journalGallery" class="grid" style="margin-top:15px"></div></section><section class="view today-layout" id="v-pages"><div class="day-strip"><h2>Morning Pages</h2><div class="buttons" aria-label="Change journal date"><button class="btn outline" id="pagesPrev" aria-label="Previous journal day">←</button><button class="btn outline" data-current>Today</button><button class="btn outline" id="pagesNext" aria-label="Next journal day">→</button></div></div><div class="card"><p class="muted">A private space to write freely.</p><label class="field"><span id="morningDate">Pages for this day</span><textarea id="morningText" style="min-height:220px" placeholder="What is on my mind this morning?"></textarea></label><p class="tiny muted" id="morningStatus" role="status"></p></div><div class="card"><h3>Saved pages</h3><div id="pagesHistory" class="buttons"></div></div></section>
+<section class="view" id="v-honey"><div class="heading"><div><div class="eyebrow">A HOME FOR SMALL SPARKS</div><h2>Honey Pot</h2><p class="muted">Catch an idea while it is sweet. Return to it when you are ready to make something.</p></div></div><div class="grid"><div class="card c5"><h3 id="honeyFormTitle">Capture an idea</h3><form id="honeyForm"><label class="field"><span>Idea title</span><input type="text" id="honeyTitle" required placeholder="A cinematic opening shot of my books"></label><label class="field"><span>The spark / what I imagine</span><textarea id="honeyNote" placeholder="Slowly move across my books in morning light. Let the titles and textures set the mood."></textarea></label><label class="field"><span>Tags, separated by commas</span><input type="text" id="honeyTags" placeholder="books, filmmaking, opening scene"></label><label class="field"><span>Inspiration link (optional)</span><input type="url" id="honeyUrl" placeholder="https://..."></label><div class="buttons"><button class="btn" type="submit">Save idea</button><button class="btn outline" type="button" id="honeyCancel">Clear / cancel edit</button></div><p class="tiny muted" id="honeyStatus" role="status"></p></form><button class="btn pale" id="honeyExample">Use my books-shot idea</button></div><div class="card c7"><h3>Your collected sparks</h3><label class="field"><span>Search titles, notes or tags</span><input type="text" id="honeySearch" placeholder="Find a spark…"></label><label class="field"><span>Show</span><select id="honeyFilter"><option value="all">All ideas</option><option value="ideas">Ideas to revisit</option><option value="tasks">Creative tasks</option><option value="done">Completed tasks</option></select></label><div id="honeyList"></div></div></div></section><section class="view" id="v-journal"><div class="heading"><div><div class="eyebrow">MOMENTS, TEXTURES & STORIES</div><h2>Visual Journal</h2><p class="muted">Keep photos and videos with the thoughts they bring. Honey Pot attachments appear here too.</p></div></div><div class="card"><label class="field"><span>Add photos or videos</span><input id="journalUpload" type="file" accept="image/*,video/*" multiple></label><p class="small muted">Photos and saved notes sync to your private diary. Wait for Saved to Supabase before closing. Large videos may take time to save.</p><button class="btn outline" data-go="backups">Manage media backups</button><p id="mediaStatus" role="status" class="small muted"></p></div><div id="journalGallery" class="grid" style="margin-top:15px"></div></section><section class="view today-layout" id="v-pages" aria-labelledby="lwHeading">
+  <header class="lw-masthead">
+    <p class="lw-running">Arlette’s personal journal</p>
+    <div class="lw-name">WOMAN IN PROGRESS</div>
+    <div class="lw-datebar"><span>Journal / Life &amp; the Word</span><label for="lwDate">Entry date <input id="lwDate" type="date"></label></div>
+  </header>
+  <div class="lw-cover" id="lwCover">
+    <div>
+      <p class="lw-kicker">Faith &amp; everyday life</p>
+      <h2 id="lwHeading" tabindex="-1">Life &amp;<br>the Word.</h2>
+      <p class="lw-deck">The things I’m living through.<br>The things I’m learning.<br>The life I’m choosing.</p>
+      <button type="button" class="lw-link" id="lwNew">Write a new entry ↗</button>
+    </div>
+    <figure>
+      <img src="life-word-editorial.jpg" alt="Sunlight across an open notebook beside a louvered window, in black and white.">
+      <figcaption>Room for reflection. <span>Editorial illustration</span></figcaption>
+    </figure>
+  </div>
+  <nav class="lw-tabs" role="tablist" aria-label="Life and the Word views">
+    <button type="button" role="tab" id="lwTabRead" aria-controls="lwRead" aria-selected="true">Read</button>
+    <button type="button" role="tab" id="lwTabWrite" aria-controls="lwWrite" aria-selected="false">Write</button>
+    <button type="button" role="tab" id="lwTabStudy" aria-controls="lwStudy" aria-selected="false">Study</button>
+    <button type="button" role="tab" id="lwTabArchive" aria-controls="lwArchive" aria-selected="false">The archive</button>
+  </nav>
+  <div class="lw-actions"><p class="lw-small" id="lwPendingStatus" role="status"></p><button type="button" id="lwRetrySave" hidden>Retry saving</button></div><div class="lw-panel" id="lwRead" role="tabpanel" aria-labelledby="lwTabRead">
+    <p class="lw-meta" id="lwReadDate"></p>
+    <div class="lw-spread">
+      <article>
+        <h3 class="lw-story-title" id="lwReadTitle"></h3>
+        <div id="lwReadText" class="lw-prose"></div>
+        <button type="button" class="lw-link" id="lwEdit">Edit this entry ↗</button>
+      </article>
+      <aside>
+        <p class="lw-aside-label">Alongside this entry</p>
+        <p class="lw-small">Explore what Scripture brings to the experience.</p>
+        <button type="button" class="lw-study-link" id="lwReadStudy">Read with<br>Scripture ↗</button>
+        <p class="lw-small" id="lwSavedPassage"></p>
+      </aside>
+    </div>
+  </div>
+  <div class="lw-panel" id="lwWrite" role="tabpanel" aria-labelledby="lwTabWrite" hidden>
+    <div class="lw-editor-bar"><p id="morningDate" class="lw-meta"></p><div class="lw-day-buttons" aria-label="Change journal date"><button type="button" id="pagesPrev" aria-label="Previous journal day">←</button><button type="button" id="lwToday">Today</button><button type="button" id="pagesNext" aria-label="Next journal day">→</button></div></div>
+    <label for="lwTitle">Give this page a title, if you like</label>
+    <input id="lwTitle" type="text" placeholder="A thought I want to keep…" maxlength="240">
+    <label for="morningText" class="lw-field-label">What’s on my mind?</label>
+    <textarea id="morningText" placeholder="Start anywhere. There’s room for the whole thought."></textarea>
+    <div class="lw-actions"><p id="morningStatus" role="status" class="lw-small"></p><button type="button" class="lw-solid" id="lwExplore">Explore a passage ↗</button></div>
+  </div>
+  <div class="lw-panel" id="lwStudy" role="tabpanel" aria-labelledby="lwTabStudy" hidden>
+    <p id="lwStudyDate" class="lw-meta"></p>
+    <div class="lw-study-spread">
+      <div>
+        <h3 class="lw-study-title">Read.<br>Question.<br>Reflect.</h3>
+        <label for="lwPassage">Passage I’m studying</label>
+        <input id="lwPassage" data-lw-field="passage" type="text" placeholder="Book, chapter or verses" maxlength="240">
+        <a id="lwReadPassage" class="lw-link" href="https://www.biblegateway.com/" target="_blank" rel="noopener noreferrer" hidden>Read the passage ↗</a>
+        <button type="button" class="lw-link" id="lwSuggest">Suggest a starting passage ↗</button>
+        <p id="lwSuggestion" class="lw-small" aria-live="polite"></p>
+        <details class="lw-entry-reference"><summary>Return to what I wrote</summary><p id="lwEntryReference" class="lw-small"></p></details>
+      </div>
+      <div>
+        <label for="lwObservation">What do I notice, question or understand differently?</label>
+        <textarea id="lwObservation" data-lw-field="observation" placeholder="A phrase that stays with me. Something I want to understand…"></textarea>
+        <label for="lwConnection" class="lw-field-label">Where does this meet my life?</label>
+        <textarea id="lwConnection" data-lw-field="connection" placeholder="What this brings to the experience I wrote about…"></textarea>
+        <details class="lw-practice"><summary>A prayer or a step to carry forward</summary><label for="lwPractice" class="lw-field-label">Optional</label><textarea id="lwPractice" data-lw-field="practice" placeholder="What I want to bring to God or put into practice…"></textarea></details>
+        <p id="lwStudyStatus" role="status" class="lw-small"></p>
+      </div>
+    </div>
+  </div>
+  <div class="lw-panel" id="lwArchive" role="tabpanel" aria-labelledby="lwTabArchive" hidden>
+    <h3 class="lw-archive-title">The pages before.</h3>
+    <p id="lwArchiveCount" class="lw-small"></p>
+    <div id="pagesHistory"></div>
+  </div>
+</section>
+
 <section class="view today-layout" id="v-planning"><h2>Direction &amp; weekly focus</h2><p class="muted">Longer-range plans and the business focus for the week selected in the calendar.</p><form id="directionForm" class="card" style="margin-top:15px"><h3>What I want to change</h3><label class="field"><span>Income — what change do I want and why?</span><textarea id="directionIncome" rows="3"></textarea></label><label class="field"><span>Independence — what change do I want and why?</span><textarea id="directionIndependence" rows="3"></textarea></label><label class="field"><span>Home — what change do I want and why?</span><textarea id="directionHome" rows="3"></textarea></label><label class="field"><span>Creative work — what change do I want and why?</span><textarea id="directionCreative" rows="3"></textarea></label><button class="btn">Save my direction</button><p id="directionFormStatus" class="tiny muted" role="status"></p></form><form id="focusForm" class="card" style="margin-top:15px"><h3>This week: three businesses, one main focus</h3><p class="small muted" id="focusWeek"></p><div class="three"><div><label class="field"><span>Business 1 name</span><input id="focusName0" type="text"></label><label class="field"><span>Business 1 — finished result / maintenance commitment</span><textarea id="focusWork0" rows="3"></textarea></label></div><div><label class="field"><span>Business 2 name</span><input id="focusName1" type="text"></label><label class="field"><span>Business 2 — finished result / maintenance commitment</span><textarea id="focusWork1" rows="3"></textarea></label></div><div><label class="field"><span>Business 3 name</span><input id="focusName2" type="text"></label><label class="field"><span>Business 3 — finished result / maintenance commitment</span><textarea id="focusWork2" rows="3"></textarea></label></div></div><label class="field"><span>Main business focus this week</span><select id="focusMain"><option>Business 1</option><option>Business 2</option><option>Business 3</option></select></label><label class="field"><span>What I am deliberately deferring</span><textarea id="focusDefer" rows="3"></textarea></label><label class="field"><span>Where I will make time — and what I will reduce</span><textarea id="focusTime" rows="3"></textarea></label><button class="btn">Save weekly focus</button><p id="focusFormStatus" class="tiny muted" role="status"></p></form></section><section class="view today-layout" id="v-weekly"><h2>Behaviour &amp; Accomplishment Scorecard</h2><p class="muted">Notice your follow-through, recognize finished results and choose one useful adjustment.</p><div id="behaviourScorecard"></div><h3>Your weekly reflection</h3><div class="card"><label class="field"><span>Week containing this date</span><input id="accountWeek" type="date"></label><p id="accountSummary" class="small muted"></p><div id="weekActivity"></div><details class="subtle-details"><summary>Priority details &amp; outcomes</summary><div id="accountCommitments"></div></details></div><form id="honestReviewForm" class="card" style="margin-top:15px"><h3>What will I take into next week?</h3><label class="field"><span>What did I say mattered?</span><textarea id="honestMattered" rows="3"></textarea></label><details class="subtle-details"><summary>Optional reflection</summary><label class="field"><span>Where did my time actually go?</span><textarea id="honestTime" rows="3"></textarea></label><label class="field"><span>Unfinished work: resources, capacity, planning, avoidance — what happened?</span><textarea id="honestCause" rows="3"></textarea></label></details><label class="field"><span>What will I change next week? Reschedule, reduce, seek support or stop.</span><textarea id="honestChange" rows="3"></textarea></label><label class="field"><span>One next step I want to choose</span><textarea id="honestNext" rows="3"></textarea></label><button class="btn">Save dated weekly review</button><p id="honestReviewFormStatus" class="tiny muted" role="status"></p></form><div id="honestReviewHistory" style="margin-top:15px"></div></section><section class="view today-layout" id="v-backups"><h2>Backups &amp; privacy</h2><p class="muted">Your records live in this browser. Export both files to move your data or keep a recovery copy.</p>
 <div class="card"><h3>Records backup</h3><p>Includes priorities, journal writing, finances, projects and other text records.</p><div class="buttons"><button class="btn" id="export">Export records backup</button><label class="btn outline file-button">Restore records backup<input type="file" id="import" accept=".json,application/json"></label></div><p id="status" class="small muted" role="status"></p></div>
 <div class="card"><h3>Media backup</h3><p>Includes uploaded photos, videos, captions and Honey Pot attachments.</p><div class="buttons"><button class="btn outline" id="mediaExport">Export media backup</button><label class="btn outline file-button">Restore media backup<input id="mediaImport" type="file" accept="application/json"></label></div><p id="mediaBackupStatus" class="small muted" role="status"></p></div><p class="small muted">Backups contain private information. Keep them somewhere secure. Local file copies may have separate browser storage.</p></section><section class="view" id="v-areas"><h2>Life areas</h2><div id="areaCards" class="area-grid"></div></section><div class="footer">THE WOMAN IN PROGRESS · YOUR LIFE, IN MOTION.</div></div></main></div>
@@ -229,17 +380,18 @@ const blank=()=>({checks:{},projects:{},notes:{},jobs:[],leads:[],fin:[],obligat
 const sections=[
   {id:'today', label:'Today', icon:'⌂', description:'Make a little room for what matters.', pages:[['today','Today']]},
   {id:'plan', label:'Plan', icon:'▦', description:'See the days ahead and decide what to make time for.', pages:[['weekAhead','The Week Ahead'],['calendar','75-Day Map'],['planning','Direction & weekly focus']]},
-  {id:'journal', label:'Journal', icon:'▧', description:'A private place for words, images and ideas.', pages:[['pages','Morning Pages'],['journal','Visual Journal'],['honey','Honey Pot']]},
+  {id:'journal', label:'Journal', icon:'▧', description:'A private place for words, images and ideas.', pages:[['pages','Life & the Word'],['journal','Visual Journal'],['honey','Honey Pot']]},
   {id:'life', label:'Life Areas', icon:'◇', description:'Open the area you want to work on.', pages:[['areas','Overview'],['home','Home & Interiors'],['projects','The Living Edit'],['future','Future Independence'],['skills','Skills & Creative Work'],['health','Body & nourishment'],['career','Career & income'],['money','Money & trading'],['experience','St. Lucy Passport'],['studio','Creative Studio'],['learning','Learning Atelier']]},
   {id:'review', label:'Review', icon:'◌', description:'Notice what happened and choose your next step.', pages:[['weekly','Scorecard & weekly review'],['review','Evidence'],['lab','Behaviour Lab'],['backups','Backups & privacy']]}
 ];
-const phases=[['Audit & Establish',0,14],['Build & Practise',15,29],['Expand & Experiment',30,44],['Execute & Complete',45,59],['Integrate & Prepare',60,74]];const habits=[['morning','Morning Pages','Make space for a few unfiltered pages before the day begins.'],['read','Read 10 pages','Read something that interests or develops you.'],['move','Complete movement or recovery','Follow today’s movement plan, adjusted to your energy.'],['food','Eat with intention','Protein, fibre, vegetables and flexible home cooking.'],['water','Hydrate appropriately','Choose a suitable amount based on your needs and activity.']];const workouts=[['Restorative yoga / recovery','Gentle yoga and optional relaxed walking.',['5 minutes easy mobility','15–25 minutes restorative yoga','Optional relaxed walk']],['Pilates + walk','Beginner Pilates and a comfortable neighborhood walk.',['5-minute warm-up','20–25 minutes mat Pilates','15–20 minutes easy walking']],['Hill walk or skipping','Choose a hill/neighborhood walk or short skipping intervals with breaks.',['Warm up for 5 minutes','Walk 25–35 minutes, or use short skip/rest intervals','Cool down and stretch']],['Strength + yoga','Beginner resistance work and gentle yoga.',['Sit-to-stands or squats','Wall push-ups and supported rows','Hip hinges and glute bridges','10–15 minutes yoga']],['Walk + Pilates','Easy walking and a short Pilates session.',['20–25 minutes neighborhood walk','15–20 minutes beginner Pilates','Gentle mobility']],['Strength + easy cardio','Resistance exercises and comfortable cardio.',['Warm up for 5 minutes','Repeat strength circuit 2–3 times','15 minutes easy walking']],['Long outdoor walk','Explore a safe route at a conversational pace.',['Choose a route and check conditions','Walk 30–45 minutes with breaks','Stretch and recover']]];const meals=[['Breakfast','Oats, chia & eggs','Cook ½ cup oats with 1 cup homemade oat milk or water. Add 1 tbsp chia and fruit. Serve with eggs for protein.'],['Lunch','Fish, peas & vegetables','Grilled fish, ½ cup peas or beans, and 1–2 cups vegetables.'],['Dinner','Chicken & sweet potato','Season chicken, serve with ½–1 cup cooked sweet potato and greens.'],['Breakfast','Eggs & vegetable toast','Scramble eggs with ½ cup chopped vegetables and serve on whole-grain toast.'],['Lunch','Lentil bowl','Use ½–¾ cup cooked lentils, vegetables, herbs and optional shredded chicken.'],['Dinner','Lean protein & greens','Fish or lean beef, 1–2 cups vegetables and a high-fibre side.']];
+const phases=[['Audit & Establish',0,14],['Build & Practise',15,29],['Expand & Experiment',30,44],['Execute & Complete',45,59],['Integrate & Prepare',60,74]];const habits=[['morning','Life & the Word','Write freely and explore a passage when you’re ready.'],['read','Read 10 pages','Read something that interests or develops you.'],['move','Complete movement or recovery','Follow today’s movement plan, adjusted to your energy.'],['food','Eat with intention','Protein, fibre, vegetables and flexible home cooking.'],['water','Hydrate appropriately','Choose a suitable amount based on your needs and activity.']];const workouts=[['Restorative yoga / recovery','Gentle yoga and optional relaxed walking.',['5 minutes easy mobility','15–25 minutes restorative yoga','Optional relaxed walk']],['Pilates + walk','Beginner Pilates and a comfortable neighborhood walk.',['5-minute warm-up','20–25 minutes mat Pilates','15–20 minutes easy walking']],['Hill walk or skipping','Choose a hill/neighborhood walk or short skipping intervals with breaks.',['Warm up for 5 minutes','Walk 25–35 minutes, or use short skip/rest intervals','Cool down and stretch']],['Strength + yoga','Beginner resistance work and gentle yoga.',['Sit-to-stands or squats','Wall push-ups and supported rows','Hip hinges and glute bridges','10–15 minutes yoga']],['Walk + Pilates','Easy walking and a short Pilates session.',['20–25 minutes neighborhood walk','15–20 minutes beginner Pilates','Gentle mobility']],['Strength + easy cardio','Resistance exercises and comfortable cardio.',['Warm up for 5 minutes','Repeat strength circuit 2–3 times','15 minutes easy walking']],['Long outdoor walk','Explore a safe route at a conversational pace.',['Choose a route and check conditions','Walk 30–45 minutes with breaks','Stretch and recover']]];const meals=[['Breakfast','Oats, chia & eggs','Cook ½ cup oats with 1 cup homemade oat milk or water. Add 1 tbsp chia and fruit. Serve with eggs for protein.'],['Lunch','Fish, peas & vegetables','Grilled fish, ½ cup peas or beans, and 1–2 cups vegetables.'],['Dinner','Chicken & sweet potato','Season chicken, serve with ½–1 cup cooked sweet potato and greens.'],['Breakfast','Eggs & vegetable toast','Scramble eggs with ½ cup chopped vegetables and serve on whole-grain toast.'],['Lunch','Lentil bowl','Use ½–¾ cup cooked lentils, vegetables, herbs and optional shredded chicken.'],['Dinner','Lean protein & greens','Fish or lean beef, 1–2 cups vegetables and a high-fibre side.']];
 const projects={home:[['Kitchen reset',['Take a before photo','Clear and organize counters','Audit pantry and cupboards','Clean and organize one cupboard','Create a meal-prep zone','Take an after photo']],['Gallery sanctuary',['Take a before photo','Declutter gallery','Clean surfaces and seating','Rearrange existing furniture','Care for greenery','Take an after photo']],['Bathroom refresh',['Take a before photo','Declutter toiletries','Deep clean surfaces','Organize towels and products','Create a simple care station','Take an after photo']],['Bedroom reset',['Take a before photo','Clear visible clutter','Sort one storage area','Refresh bedding and layout','Create a reading or rest corner','Take an after photo']],['Front of house',['Take a before photo','Tidy entrance and walkway','Remove unnecessary items','Clean entrance','Tend to plants','Take an after photo']]],style:[['Wardrobe audit',['Sort clothes into keep, alter, donate and replace','Photograph favourite pieces','Identify useful wardrobe gaps','Set aside pieces for repair']],['Creative bohemian × understated luxury',['Choose a wearable colour palette','Create and photograph five outfits','Create and photograph five more outfits','List signature shapes and textures','Build a realistic wishlist','Set a simple grooming routine']]],future:[['Independent living plan',['Describe your preferred living arrangement','Estimate realistic monthly costs','Identify a first step toward housing independence']],['2027 direction',['Choose three priorities for 2027','Write first actions for each','Create a 90-day continuation plan']]],skills:[['Business service demo',['Choose a specific client problem','Map the current workflow','Build a usable demonstration','Create a one-page offer','Share it with a qualified prospect']],['Filmmaking foundations',['Capture a five-shot sequence','Practise gimbal movement','Record natural sound','Edit a one-minute film','Complete a short documentary']]]};const projectNames={home:'Home & environment',style:'Style & wardrobe',future:'Future independence',skills:'Skills & creative work'};
 function dateStr(d){return d.toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long',year:'numeric'})}function phase(i){return phases.find(x=>i>=x[1]&&i<=x[2])[0]}function checked(i,id){return !!data.checks[i+':'+id]}function taskId(i,j){return i+':a'+j}function assignments(i){let d=days[i],dow=d.getDay(),week=Math.floor(i/7),stage=Math.floor(i/15);const employment=['Research two relevant vacancies and save requirements','Tailor your CV and apply to one suitable position','Practise interview answers for 20 minutes','Follow up on an existing application','Update your employment pipeline'];const business=['Identify two qualified Barbados business prospects','Improve a working demo for a specific client problem','Send one thoughtful prospect message','Draft a concise service proposal','Follow up on a prior business conversation'];const home=['Audit or improve one kitchen area','Make one visible improvement to the gallery','Declutter and clean one bathroom zone','Refresh one part of your bedroom','Improve the entrance or front of house'];const style=['Sort a wardrobe category','Create and photograph an outfit','Identify one wardrobe gap without shopping','Try a new outfit combination','Update your style moodboard'];const money=['Enter current debt and cash obligations','Record transactions and reconcile a balance','Review spending and essential costs','Update debt repayment progress','Review trading records without forcing a trade'];const experience=['Visit a new place or walk a new route','Arrange a free or low-cost outing','Have a meaningful social experience','Capture an outdoor five-shot sequence','Explore a place and record what you notice'];const studio=['Capture a podcast thought or voice memo','Outline one podcast episode','Record a short podcast segment','Film a five-shot sequence','Edit or archive a private video'];function pick(a,k){return a[(week+k+stage)%a.length]}let a;if(dow===1)a=[['career',pick(employment,0)],['home',pick(home,0)],['health','Complete today’s Pilates and walk']];else if(dow===2)a=[['career',pick(business,1)],['style',pick(style,1)],['studio',pick(studio,0)]];else if(dow===3)a=[['career',pick(employment,2)],['money',pick(money,2)],['health','Complete strength and mobility']];else if(dow===4)a=[['career',pick(business,3)],['home',pick(home,2)],['studio',pick(studio,2)]];else if(dow===5)a=[['career','Review and follow up on both pipelines'],['money',pick(money,3)],['style',pick(style,3)]];else if(dow===6)a=[['experience',pick(experience,1)],['studio','Film or edit a short creative sequence'],['home',pick(home,4)]];else a=[['experience',pick(experience,0)],['review','Review the week and plan next steps'],['studio',pick(studio,1)]];if(i===0)a=[['review','Record a truthful starting point for the challenge'],['money','List current debts, accounts and available cash'],['home','Photograph one space before making changes']];if(i===74)a=[['review','Review the 75 days using evidence'],['future','Write three priorities for 2027'],['studio','Archive your final documentary or podcast reflection']];return a}function goto(v){
   if(v==='home')rbResetHome();
   const section=sections.find(s=>s.pages.some(([id])=>id===v));
   if(!section)return;
   view=v;
+  document.body.classList.toggle('life-word-open', v==='pages');
   document.querySelectorAll('.view').forEach(el=>el.classList.toggle('active',el.id==='v-'+v));
   document.querySelectorAll('[data-main]').forEach(button=>{
     const active=button.dataset.main===section.id;
@@ -252,7 +404,7 @@ function dateStr(d){return d.toLocaleDateString('en-GB',{weekday:'long',day:'num
   $('heroTitle').textContent=section.label;
   $('heroText').textContent=section.description;
   render();
-  $('heroTitle').focus({preventScroll:true});
+  (v==='pages' ? $('lwHeading') : $('heroTitle')).focus({preventScroll:true});
   window.scrollTo(0,0);
 }
 function renderNav(){
@@ -444,7 +596,7 @@ function renderWeekActivity(week,rows){
   const earlier=weekDays.reduce((n,{i})=>n+dailyRecords(i).filter(({j})=>checked(i,'a'+j)).length,0);
   const pages=Object.entries(data.morningPages||{}).filter(([date,value])=>actionWeek(date)===week&&String(value).trim()).length;
   const list=rows.map(c=>'<li><span>'+esc(c.Title)+'</span><span class="tag">'+esc(c.status||'Committed')+'</span></li>').join('');
-  $('weekActivity').innerHTML='<p class="small muted">'+foundations+' foundation check-ins · '+pages+' days with Morning Pages'+(earlier?' · '+earlier+' earlier assignment check-ins':'')+'</p>'+(list?'<ul class="review-list">'+list+'</ul>':'');
+  $('weekActivity').innerHTML='<p class="small muted">'+foundations+' foundation check-ins · '+pages+' days with Life & the Word'+(earlier?' · '+earlier+' earlier assignment check-ins':'')+'</p>'+(list?'<ul class="review-list">'+list+'</ul>':'');
 }
 function renderHealth(){let w=workouts[days[selected].getDay()];$('workTitle').textContent=w[0];$('workDescription').textContent=w[1];$('workSteps').innerHTML=w[2].map(x=>'<div class="task"><div>✓</div><div>'+esc(x)+'</div></div>').join('');renderHealthExtras();$('meals').innerHTML=meals.map(([type,name,recipe])=>'<div class="card c4"><div class="eyebrow">'+type+'</div><h3>'+name+'</h3><p class="small muted">'+recipe+'</p></div>').join('')}
 function projectWriting(id,field,label,value,placeholder,type){return '<label class="field"><span>'+esc(label)+'</span>'+(type?'<input type="'+type+'" data-project-writing="'+esc(id)+'" data-project-field="'+field+'" value="'+esc(value||'')+'">':'<textarea rows="4" data-project-writing="'+esc(id)+'" data-project-field="'+field+'" placeholder="'+esc(placeholder||'')+'">'+esc(value||'')+'</textarea>')+'<small class="tiny muted" role="status">Saves as you type in this browser.</small></label>'}
@@ -940,32 +1092,217 @@ function initLearning(){
  $('frenchAdd').onclick=()=>{let title=$('frenchTopic').value.trim();if(!title)return alert('Enter a French practice topic.');data.french.push({title,note:$('frenchNotes').value.trim(),date:new Date().toLocaleDateString('en-GB')});save();$('frenchTopic').value='';$('frenchNotes').value='';renderLearning()};renderLearning();
 }
 
-// Morning Pages and Honey Pot share the existing backup and storage system.
+// Life & the Word and Honey Pot share the existing backup and storage system.
 let honeyEditing=null;
 function honeyData(){if(!Array.isArray(data.honeyPot))data.honeyPot=[];return data.honeyPot}
 function morningKey(){const d=days[selected];return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
 let archivePage='';
-function renderMorning(){
-  const key=archivePage||morningKey();
-  const archived=Boolean(archivePage);
-  $('morningDate').textContent='Pages for '+(archived?key:dateStr(days[selected]));
-  $('morningText').value=data.morningPages?.[key]||'';
-  $('morningStatus').textContent=$('morningText').value?'Saved on this device. Cloud status appears above.':'Your writing saves as you type. Check the cloud status above before closing.';
-  $('pagesPrev').disabled=selected===0;
-  $('pagesNext').disabled=selected===days.length-1;
-  const entries=Object.entries(data.morningPages||{}).filter(([,value])=>String(value).trim()).sort(([a],[b])=>b.localeCompare(a));
-  $('pagesHistory').innerHTML=entries.map(([date])=>'<button class="btn outline" type="button" data-page-date="'+esc(date)+'">'+esc(date)+'</button>').join('')||'<p class="small muted">Saved writing will appear here.</p>';
-  $('pagesHistory').querySelectorAll('[data-page-date]').forEach(button=>button.onclick=()=>{
-    const date=button.dataset.pageDate;
-    const index=days.findIndex(day=>actionDate(day)===date);
-    if(index>=0){
-      if(!chooseDay(index))return;
-      archivePage='';
-    }else archivePage=date;
-    renderMorning();
-    $('morningText').focus();
+let lifeWordTab = 'Read';
+const lifeWordPending = new Map();
+const lifeWordStudyFields = ['title', 'passage', 'observation', 'connection', 'practice'];
+
+function lifeWordKey() {
+  return archivePage || morningKey();
+}
+
+function lifeWordValue(date, field) {
+  const pending = lifeWordPending.get(JSON.stringify([date, field]));
+  if (pending) return pending.value;
+  if (field === 'writing') return data.morningPages?.[date] || '';
+  return data.lifeWordStudy?.[date]?.[field] || '';
+}
+
+function lifeWordEntries() {
+  const dates = new Set([
+    ...Object.keys(data.morningPages || {}),
+    ...Object.keys(data.lifeWordStudy || {}),
+    ...Array.from(lifeWordPending.values(), row => row.date)
+  ]);
+  return Array.from(dates).filter(date => {
+    return ['writing', ...lifeWordStudyFields].some(field => String(lifeWordValue(date, field)).trim());
+  }).sort((a, b) => b.localeCompare(a));
+}
+
+function lifeWordSave(field, value, status) {
+  const date = lifeWordKey();
+  const pendingKey = JSON.stringify([date, field]);
+  const saved = projectWrite(() => {
+    if (field === 'writing') {
+      if (!data.morningPages) data.morningPages = {};
+      data.morningPages[date] = value;
+    } else {
+      if (!data.lifeWordStudy) data.lifeWordStudy = {};
+      if (!data.lifeWordStudy[date]) data.lifeWordStudy[date] = {};
+      data.lifeWordStudy[date][field] = value;
+    }
+  }, status);
+  if (saved) lifeWordPending.delete(pendingKey);
+  else lifeWordPending.set(pendingKey, {date, field, value});
+  $('lwRetrySave').hidden = lifeWordPending.size === 0;
+  $('lwPendingStatus').textContent = lifeWordPending.size
+    ? 'Some writing could not be saved. Keep this tab open and retry saving.' : '';
+  lifeWordUpdateRead();
+  return saved;
+}
+
+function lifeWordShow(tab) {
+  lifeWordTab = tab;
+  for (const name of ['Read', 'Write', 'Study', 'Archive']) {
+    $('lw' + name).hidden = tab !== name;
+    $('lwTab' + name).setAttribute('aria-selected', String(tab === name));
+  }
+  $('lwCover').hidden = tab === 'Write' || tab === 'Study';
+  if (tab === 'Archive') lifeWordRenderArchive();
+  if (tab === 'Read') lifeWordUpdateRead();
+}
+
+function lifeWordUpdateRead() {
+  const date = lifeWordKey();
+  const writing = String(lifeWordValue(date, 'writing'));
+  const title = String(lifeWordValue(date, 'title')).trim();
+  $('lwReadDate').textContent = date;
+  $('lwReadTitle').textContent = title || (writing.trim() ? 'My reflection' : 'A page for today.');
+  $('lwReadText').textContent = writing || 'Start with what’s on your mind. Your writing and the study you add will stay together on this date.';
+  $('lwEdit').textContent = writing.trim() ? 'Edit this entry ↗' : 'Start writing ↗';
+  $('lwSavedPassage').textContent = lifeWordValue(date, 'passage');
+  $('lwEntryReference').textContent = writing || 'Write a reflection first, or choose a passage you want to study.';
+  const passage = String(lifeWordValue(date, 'passage')).trim();
+  $('lwReadPassage').hidden = !passage;
+  if (passage) {
+    $('lwReadPassage').href = 'https://www.biblegateway.com/passage/?search=' + encodeURIComponent(passage) + '&version=KJV';
+  }
+}
+
+function lifeWordRenderArchive() {
+  const dates = lifeWordEntries();
+  $('lwArchiveCount').textContent = dates.length + (dates.length === 1 ? ' saved entry.' : ' saved entries.');
+  $('pagesHistory').innerHTML = dates.map(date => {
+    const title = String(lifeWordValue(date, 'title')).trim();
+    const writing = String(lifeWordValue(date, 'writing')).trim();
+    const preview = writing.slice(0, 130);
+    return '<button type="button" class="lw-archive-row" data-page-date="' + esc(date) + '">'
+      + '<small>' + esc(date) + '</small><span><strong>' + esc(title || 'My reflection') + '</strong>'
+      + '<small>' + esc(preview || lifeWordValue(date, 'passage') || 'Bible study notes') + '</small></span>'
+      + '<span aria-hidden="true">↗</span></button>';
+  }).join('') || '<p class="lw-small">Your saved writing will appear here, including your earlier Life & the Word.</p>';
+  $('pagesHistory').querySelectorAll('[data-page-date]').forEach(button => {
+    button.onclick = () => lifeWordSelectDate(button.dataset.pageDate, 'Read');
   });
 }
+
+function lifeWordSelectDate(date, tab = lifeWordTab) {
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(date)) return;
+  const parsed = new Date(date + 'T12:00:00');
+  if (Number.isNaN(+parsed) || actionDate(parsed) !== date) return;
+  const index = days.findIndex(day => actionDate(day) === date);
+  if (index >= 0) {
+    if (!chooseDay(index)) return;
+    archivePage = '';
+  } else archivePage = date;
+  lifeWordTab = tab;
+  renderMorning();
+}
+
+function lifeWordSuggestion(writing) {
+  const choices = [
+    {reference: 'Ecclesiastes 3:1–13', theme: 'Changing seasons', words: ['change', 'season', 'moving on', 'move on', 'letting go', 'disconnect', 'familiar'], question: 'What am I ready to keep, grieve or release in this season?'},
+    {reference: 'Psalm 23', theme: 'Companionship and care', words: ['alone', 'lonely', 'loneliness', 'comfort', 'sadness', 'grief'], question: 'What does care and companionship look like in this passage?'},
+    {reference: 'Philippians 4:4–13', theme: 'Uneasiness and contentment', words: ['anxiety', 'anxious', 'worry', 'uneasy', 'uneasiness', 'peace'], question: 'What does Paul connect with prayer, attention and contentment?'},
+    {reference: 'Psalm 139:1–18', theme: 'Being known', words: ['confidence', 'worth', 'comparison', 'self-doubt', 'insecure'], question: 'What does this passage say about being known and valued?'},
+    {reference: 'Proverbs 3:1–12', theme: 'Direction and trust', words: ['plan', 'future', 'direction', 'decision', 'next year', 'dream'], question: 'What can I learn about trust and choosing my direction?'},
+    {reference: 'Romans 12:9–21', theme: 'Relationships and boundaries', words: ['relationship', 'friendship', 'friends', 'boundary', 'boundaries', 'forgive'], question: 'What does sincere love ask of me, and what is within my responsibility?'},
+    {reference: 'Psalm 103:1–14', theme: 'Gratitude and compassion', words: ['grateful', 'gratitude', 'thankful', 'blessed', 'perspective'], question: 'What am I grateful for, and where do I need compassion?'},
+    {reference: 'Matthew 11:25–30', theme: 'Rest and burdens', words: ['tired', 'exhausted', 'overwhelmed', 'burden', 'rest', 'burnout'], question: 'What am I carrying, and how does Jesus describe rest?'}
+  ];
+  const text = String(writing).toLowerCase();
+  let selected = choices[0];
+  let highest = 0;
+  for (const choice of choices) {
+    const matches = choice.words.filter(word => text.includes(word)).length;
+    if (matches > highest) {
+      selected = choice;
+      highest = matches;
+    }
+  }
+  return {...selected, matched: highest > 0};
+}
+
+function renderMorning() {
+  const date = lifeWordKey();
+  $('lwDate').value = date;
+  $('morningDate').textContent = 'Entry for ' + date;
+  $('lwStudyDate').textContent = 'Alongside my entry · ' + date;
+  $('morningText').value = lifeWordValue(date, 'writing');
+  $('lwTitle').value = lifeWordValue(date, 'title');
+  for (const input of $('lwStudy').querySelectorAll('[data-lw-field]')) {
+    input.value = lifeWordValue(date, input.dataset.lwField);
+  }
+  $('morningStatus').textContent = 'Writing saves as you type. Check the cloud status above before closing.';
+  $('lwStudyStatus').textContent = 'Study notes save with this entry.';
+  $('lwSuggestion').textContent = '';
+  $('pagesPrev').disabled = false;
+  $('pagesNext').disabled = false;
+  lifeWordUpdateRead();
+  lifeWordRenderArchive();
+  lifeWordShow(lifeWordTab);
+}
+
+function initLifeWord() {
+  for (const tab of ['Read', 'Write', 'Study', 'Archive']) {
+    const button = $('lwTab' + tab);
+    button.onclick = () => lifeWordShow(tab);
+    button.onkeydown = event => {
+      const tabs = ['Read', 'Write', 'Study', 'Archive'];
+      const index = tabs.indexOf(tab);
+      let next = index;
+      if (event.key === 'ArrowRight') next = (index + 1) % tabs.length;
+      else if (event.key === 'ArrowLeft') next = (index + tabs.length - 1) % tabs.length;
+      else return;
+      event.preventDefault();
+      lifeWordShow(tabs[next]);
+      $('lwTab' + tabs[next]).focus();
+    };
+  }
+  $('lwDate').onchange = event => lifeWordSelectDate(event.target.value);
+  $('lwNew').onclick = () => {
+    lifeWordSelectDate(actionDate(new Date()), 'Write');
+    $('morningText').focus();
+  };
+  $('lwEdit').onclick = () => { lifeWordShow('Write'); $('morningText').focus(); };
+  $('lwReadStudy').onclick = $('lwExplore').onclick = () => lifeWordShow('Study');
+  $('lwToday').onclick = () => lifeWordSelectDate(actionDate(new Date()));
+  $('pagesPrev').onclick = () => lifeWordSelectDate(scShift(lifeWordKey(), -1));
+  $('pagesNext').onclick = () => lifeWordSelectDate(scShift(lifeWordKey(), 1));
+  $('morningText').oninput = () => lifeWordSave('writing', $('morningText').value, $('morningStatus'));
+  $('lwTitle').oninput = () => lifeWordSave('title', $('lwTitle').value, $('morningStatus'));
+  $('lwStudy').querySelectorAll('[data-lw-field]').forEach(input => {
+    input.oninput = () => lifeWordSave(input.dataset.lwField, input.value, $('lwStudyStatus'));
+  });
+  $('lwSuggest').onclick = () => {
+    const existing = String(lifeWordValue(lifeWordKey(), 'passage')).trim();
+    if (existing && !confirm('Replace the selected passage? Your study notes will stay with this entry.')) return;
+    const suggestion = lifeWordSuggestion(lifeWordValue(lifeWordKey(), 'writing'));
+    $('lwPassage').value = suggestion.reference;
+    const saved = lifeWordSave('passage', suggestion.reference, $('lwStudyStatus'));
+    if (saved) $('lwSuggestion').textContent = suggestion.theme + ' · ' + suggestion.question
+      + (suggestion.matched ? ' Suggested from themes in your writing. Read the passage in context and choose what fits.' : ' A general starting passage. You can choose any book, chapter or verse.');
+  };
+  $('lwRetrySave').onclick = () => {
+    const originalDate = lifeWordKey();
+    for (const pending of Array.from(lifeWordPending.values())) {
+      archivePage = pending.date;
+      lifeWordSave(pending.field, pending.value, $('lwPendingStatus'));
+    }
+    archivePage = originalDate === morningKey() ? '' : originalDate;
+    renderMorning();
+  };
+  window.addEventListener('beforeunload', event => {
+    if (!lifeWordPending.size) return;
+    event.preventDefault();
+    event.returnValue = '';
+  });
+}
+
 function mergeDiaryValues(base,local,remote,path='diary'){
   const equal=(a,b)=>JSON.stringify(a)===JSON.stringify(b);
   if(equal(local,remote)||equal(base,remote))return local;
@@ -1332,7 +1669,7 @@ $('honeyList').querySelectorAll('[data-honey-done]').forEach(b=>b.onchange=()=>{
 $('honeyList').querySelectorAll('[data-honey-delete]').forEach(b=>b.onclick=()=>{if(!confirm('Remove this idea and its creative task?'))return;data.honeyPot=honeyData().filter(r=>r.id!==b.dataset.honeyDelete);if(honeyEditing===b.dataset.honeyDelete)resetHoney();save();renderHoney()})}
 function resetHoney(){honeyEditing=null;$('honeyForm').reset();$('honeyFormTitle').textContent='Capture an idea';$('honeyStatus').textContent=''}
 function initHoney(){
-$('morningText').oninput=()=>{if(!data.morningPages||typeof data.morningPages!=='object')data.morningPages={};data.morningPages[archivePage||morningKey()]=$('morningText').value;try{save();$('morningStatus').textContent='Saved on this device. Cloud status appears above.'}catch(e){$('morningStatus').textContent='Unable to save. Copy your writing before closing this page.'}};
+initLifeWord();
 $('honeyCancel').onclick=resetHoney;$('honeySearch').oninput=renderHoney;$('honeyFilter').onchange=renderHoney;
 $('honeyExample').onclick=()=>{resetHoney();$('honeyTitle').value='Film a cinematic opening shot of my books';$('honeyNote').value='Inspired by a YouTube opening scene: capture just my books. Explore morning light, close-up textures and a slow camera movement to set the mood.';$('honeyTags').value='books, filmmaking, opening scene';$('honeyTitle').focus()};
 $('honeyForm').onsubmit=e=>{e.preventDefault();const title=$('honeyTitle').value.trim(),url=$('honeyUrl').value.trim();if(!title)return;if(url&&!honeyLink(url)){alert('Use an http or https inspiration link.');return}const existing=honeyData().find(r=>r.id===honeyEditing);const r={...(existing||{id:Date.now().toString(36)+Math.random().toString(36).slice(2),created:new Date().toISOString()}),title,note:$('honeyNote').value.trim(),tags:[...new Set($('honeyTags').value.split(',').map(t=>t.trim()).filter(Boolean))],url};if(existing)Object.assign(existing,r);else honeyData().push(r);try{save();resetHoney();$('honeyStatus').textContent='Idea saved in this browser.';renderHoney()}catch(e){$('honeyStatus').textContent='Unable to save. Copy your idea before closing this page.'}};
