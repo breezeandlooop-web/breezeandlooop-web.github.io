@@ -166,6 +166,107 @@ body.life-word-open .diary-sync-panel[data-diary-open="true"] button{font-size:1
 
 #v-pages .lw-name,#v-pages #lwHeading,#v-pages .lw-story-title,#v-pages .lw-study-title,#v-pages .lw-archive-title,#v-pages .lw-link,#v-pages .lw-tabs button[aria-selected="true"]{color:#793447}
 body.life-word-open .sidebar .foot,body.life-word-open .sidebar .subtitle{color:#f0dfe4}
+</style><style>
+/* Plan is a weekly editorial spread, scoped away from the journal and records. */
+body.weekly-plan-open{--green:#793447;--sage:#79646c;--paper:#fff;--ivory:#fff;--ink:#793447;--muted:#75676d;--line:#ded5d9;--gold:#793447;background:#fff}
+body.weekly-plan-open .hero{display:none}
+body.weekly-plan-open .container{max-width:1250px;padding:24px 38px 60px}
+body.weekly-plan-open .sidebar,body.weekly-plan-open .mobile{background:#793447}
+body.weekly-plan-open .logo{font-family:'Archivo Narrow',Arial,sans-serif;font-weight:600}
+body.weekly-plan-open .logo em,body.weekly-plan-open .subtitle,body.weekly-plan-open .foot{color:#f0dfe4}
+body.weekly-plan-open .section-nav button{border-radius:0;background:transparent;border:0;border-bottom:2px solid transparent}
+body.weekly-plan-open .section-nav button.active{border-bottom-color:#793447;color:#793447}
+body.weekly-plan-open .diary-sync-panel[data-diary-open="true"]{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin:0;padding:10px 24px;border:0;border-bottom:1px solid #ded5d9;border-radius:0;box-shadow:none}
+body.weekly-plan-open .diary-sync-panel[data-diary-open="true"] h2{font:500 14px 'DM Sans',Arial,sans-serif;margin:0}
+body.weekly-plan-open .diary-sync-panel[data-diary-open="true"] #diarySyncStatus{min-height:0;font-size:12px;margin:0;flex:1}
+body.weekly-plan-open .diary-sync-panel[data-diary-open="true"] button{font-size:12px;padding:6px 11px;border-radius:0}
+#v-weekAhead{font:14px/1.6 'DM Sans',Arial,sans-serif;color:#63575d}
+#v-weekAhead h2,#v-weekAhead h3,#v-weekAhead h4{font-family:'Archivo Narrow',Arial,sans-serif;color:#793447;font-weight:500}
+#v-weekAhead .btn{border-radius:0;min-height:44px;padding:10px 15px;font:600 12px 'DM Sans',Arial,sans-serif}
+#v-weekAhead .card{border-radius:0;box-shadow:none}
+#v-weekAhead input,#v-weekAhead select,#v-weekAhead textarea{border-radius:0;border-color:#d5c7cd;color:#5e4d55;accent-color:#793447}
+#v-weekAhead input:focus-visible,#v-weekAhead button:focus-visible,#v-weekAhead summary:focus-visible{outline:2px solid #793447;outline-offset:3px}
+.wp-edition{display:flex;justify-content:space-between;gap:12px;border-top:3px solid #793447;border-bottom:1px solid #ded5d9;padding:9px 0;font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:#793447}
+.wp-masthead{display:grid;grid-template-columns:minmax(0,1fr) 250px;gap:32px;align-items:end;padding:30px 0 26px}
+.wp-kicker{margin:0 0 9px;font-size:10px;font-weight:700;letter-spacing:.13em;color:#793447}
+#v-weekAhead #wpHeading{font-size:clamp(62px,7.6vw,116px);line-height:.9;letter-spacing:-.045em;margin:13px 0 0;outline:none}
+#wpHeading span{color:#c69ba8}
+.wp-week{border-left:1px solid #ded5d9;padding-left:24px}
+#wpRange{font:500 25px/1.2 'Archivo Narrow',Arial,sans-serif;color:#793447;margin:10px 0 16px}
+.wp-week-nav{display:flex;gap:5px}
+#v-weekAhead .wp-week-nav .btn{padding:8px 10px}
+.wp-jump{display:flex;gap:10px;align-items:center;font-size:10px;color:#75676d;margin-top:13px}
+.wp-jump input{width:145px;padding:7px;font-size:11px}
+.wp-focus{display:flex;align-items:center;justify-content:space-between;gap:20px;background:#f8f2f4;padding:22px 25px;border-top:1px solid #ded5d9;margin-bottom:32px}
+#v-weekAhead .wp-focus h3{font-size:30px;line-height:1.2;margin:0;white-space:pre-wrap;overflow-wrap:anywhere}
+.wp-focus .btn{flex-shrink:0}
+.wp-section-head{display:flex;justify-content:space-between;gap:14px;align-items:end;flex-wrap:wrap}
+#v-weekAhead .wp-section-head h3{font-size:34px;letter-spacing:-.015em;margin:0}
+.wp-caption{font-size:12px;color:#75676d;margin:10px 0 18px}
+.wp-empty{border-block:1px solid #ded5d9;padding:24px 0;margin:10px 0;color:#75676d}
+.wp-empty p{margin:0;max-width:570px}
+.wp-habit-table{overflow-x:auto;overscroll-behavior-x:contain;margin-top:22px}
+.wp-swipe{display:none}
+.wp-habit-grid{display:grid;grid-template-columns:minmax(210px,1fr) repeat(7,48px) 64px;align-items:center;min-width:650px;border-bottom:1px solid #ded5d9;gap:5px;padding:14px 0}
+.wp-habit-grid.wp-days{padding:9px 0;border-top:1px solid #793447;font-size:10px;color:#75676d;text-align:center;letter-spacing:.06em}
+.wp-days>span:first-child{text-align:left;color:#793447}
+.wp-days b{display:block;font-size:12px;font-weight:500}
+.wp-habit-name{padding-right:14px;overflow-wrap:anywhere}
+.wp-habit-name strong{display:block;color:#793447;font-size:14px;font-weight:500}
+.wp-habit-name small{display:block;font-size:10px;color:#75676d;margin-top:2px}
+#v-weekAhead .wp-text-button{border:0;background:transparent;color:#793447;text-decoration:underline;text-underline-offset:4px;cursor:pointer;min-height:44px;padding:4px 0;font:500 11px 'DM Sans',Arial,sans-serif}
+.wp-habit-check{display:grid;place-items:center;min-height:44px;cursor:pointer}
+.wp-habit-check input{width:21px;height:21px;margin:0;cursor:pointer}
+.wp-habit-check input:disabled{cursor:default}
+.wp-no-day,.wp-rest{font-size:11px;color:#a48a95;text-align:center}
+.wp-habit-total{text-align:right;font-size:12px;color:#793447}
+.wp-habit-total small{display:block;font-size:9px;color:#75676d}
+.wp-status{min-height:22px;font-size:12px;color:#793447;margin:8px 0}
+.wp-spread{display:grid;grid-template-columns:minmax(0,1fr) 260px;gap:34px;margin-top:25px;border-top:3px solid #793447;padding-top:26px}
+.wp-filters{display:flex;gap:6px 15px;flex-wrap:wrap;margin:20px 0}
+#v-weekAhead .wp-filters button{border:0;border-bottom:2px solid transparent;background:transparent;color:#75676d;font:500 11px 'DM Sans',Arial,sans-serif;padding:8px 0;min-height:44px;cursor:pointer}
+#v-weekAhead .wp-filters button[aria-pressed="true"]{border-bottom-color:#793447;color:#793447}
+.wp-area{margin:25px 0}
+#v-weekAhead .wp-area h4{font-size:23px;letter-spacing:.01em;margin:0;border-bottom:1px solid #793447;padding:0 0 10px}
+.wp-task{border-bottom:1px solid #ded5d9;padding:17px 0;overflow-wrap:anywhere}
+.wp-task-top{display:flex;align-items:start;gap:12px}
+.wp-task-top input{width:21px;height:21px;flex-shrink:0;margin:2px 0;cursor:pointer}
+.wp-task-top label{font-size:15px;font-weight:500;color:#793447;cursor:pointer;flex:1}
+.wp-task-top strong{font-size:15px;font-weight:500;color:#793447}
+.wp-reviewed-mark{width:21px;flex-shrink:0;color:#793447;font-size:18px;line-height:1.3}
+.wp-task[data-completed="true"] .wp-task-top label{text-decoration:line-through;color:#8d7881}
+.wp-task p{font-size:12px;margin:7px 0 0 33px;white-space:pre-wrap}
+.wp-task .wp-meta{font-size:10px;color:#75676d}
+#v-weekAhead .wp-task details{margin-left:33px;font-size:11px}
+.wp-task details p{margin-left:0}
+#v-weekAhead .wp-task summary{min-height:44px;padding:12px 0 5px}
+.wp-task .buttons{gap:14px}
+.wp-review-rail{border-left:1px solid #ded5d9;padding-left:25px}
+#v-weekAhead .wp-review-rail h3{font-size:35px;line-height:1.03;margin:14px 0}
+.wp-review-rail>p:not(.wp-kicker){font-size:12px}
+.wp-tally{border-block:1px solid #ded5d9;padding:15px 0;color:#793447;line-height:1.9}
+.wp-review-history{margin-top:23px;border-top:1px solid #ded5d9;font-size:11px}
+.wp-review-history p{white-space:pre-wrap}
+.wp-review-history ul{padding-left:18px}
+.wp-legacy{margin-top:40px;border-top:1px solid #ded5d9;padding-top:10px;font-size:12px}
+.wp-legacy>summary{font-weight:500;color:#793447}
+.wp-legacy .plan-bottom{margin-top:16px}
+#v-weekAhead .plan-dialog{padding:26px;border:1px solid #b4909d}
+#v-weekAhead .plan-dialog h3{font-size:33px;margin:0 0 15px}
+.plan-dialog::backdrop{background:#49323d88}
+.wp-day-options{border:0;border-block:1px solid #ded5d9;padding:12px 0;margin:15px 0;min-width:0}
+.wp-day-options legend{font-size:12px;color:#793447}
+.wp-day-options>div{display:flex;gap:8px;flex-wrap:wrap}
+.wp-day-options label{display:flex;align-items:center;gap:4px;font-size:11px;min-height:44px;cursor:pointer}
+.wp-review-choice{border-top:1px solid #ded5d9;padding-top:14px;margin-top:17px}
+.wp-review-choice>strong{font-size:13px;color:#793447}
+.wp-review-choice input[type=checkbox]{width:18px;height:18px}
+.wp-renew{display:flex;gap:10px;align-items:center;min-height:44px;margin:8px 0;font-size:12px}
+@media(max-width:1100px){body.weekly-plan-open .container{padding:22px 25px 50px}.wp-spread{grid-template-columns:minmax(0,1fr) 225px;gap:23px}.wp-review-rail{padding-left:20px}.wp-masthead{grid-template-columns:minmax(0,1fr) 220px;gap:20px}}
+@media(max-width:680px){body.weekly-plan-open .container{padding:18px 16px 40px}.wp-masthead{grid-template-columns:1fr;padding-top:22px;gap:23px}.wp-week{border-left:0;border-top:1px solid #ded5d9;padding:17px 0 0}.wp-week .wp-kicker{display:none}#wpRange{font-size:23px;margin:0 0 13px}.wp-week-nav{float:left}.wp-jump{justify-content:flex-end;margin:0;min-height:44px}.wp-focus{padding:20px 16px;align-items:start;flex-direction:column;gap:12px;margin-bottom:26px}#v-weekAhead .wp-focus h3{font-size:28px}.wp-spread{grid-template-columns:1fr;gap:30px}.wp-review-rail{border-left:0;border-top:1px solid #793447;padding:25px 0 0}#v-weekAhead .wp-review-rail h3{font-size:34px}.wp-section-head{align-items:center}#v-weekAhead .wp-section-head h3{font-size:30px}.wp-edition{font-size:9px}.wp-habit-table{margin-right:-16px;padding-right:16px}#v-weekAhead .plan-dialog{padding:22px 17px}.wp-habit-grid{grid-template-columns:minmax(165px,1fr) repeat(7,44px) 50px;min-width:580px}.wp-jump input{width:132px}}
+@media(max-width:390px){.wp-week-nav{float:none}.wp-jump{justify-content:flex-start;margin-top:8px}.wp-edition{letter-spacing:.05em}.wp-section-head .btn{font-size:11px;padding:9px 12px}}
+@media(max-width:680px){.wp-swipe{display:block;font-size:10px;color:#75676d;margin:15px 0 -9px}.wp-habit-name,.wp-days>span:first-child{position:sticky;left:0;background:#fff;z-index:1}.wp-habit-name{padding-right:12px}}
+
 </style></head><body><div class="app"><aside class="sidebar"><div class="logo">The Woman<br><em>in Progress.</em></div><div class="subtitle">75 DAYS OF BECOMING</div><nav class="nav" id="nav" aria-label="Main sections"></nav><div class="foot">OCT 25, 2026 — JAN 7, 2027<p>A life built through action, not perfection.</p></div></aside><main><nav class="mobile" id="mobile" aria-label="Main sections"></nav><header class="hero"><div class="hero-inner"><div class="eyebrow">THE WOMAN IN PROGRESS</div><h1 id="heroTitle" tabindex="-1">Today</h1><p id="heroText">Make a little room for what matters.</p></div></header><div class="container"><nav class="tabs section-nav" id="sectionNav" aria-label="Within this section" hidden></nav>
 <section class="view active today-layout" id="v-today">
 <div class="day-strip"><div><p class="eyebrow" id="phase"></p><h2 id="dayName"></h2></div><div class="buttons" aria-label="Change day"><button class="btn outline" id="prev" aria-label="Previous day">←</button><button class="btn outline" data-current>Today</button><button class="btn outline" id="next" aria-label="Next day">→</button></div></div>
@@ -178,33 +279,25 @@ body.life-word-open .sidebar .foot,body.life-word-open .sidebar .subtitle{color:
 </div>
 <details id="legacyDaily" class="card compact" hidden><summary>Earlier daily assignments</summary><p class="small muted">Your previous check-ins and notes for this date.</p><div id="assignments"></div></details>
 </section>
-<section class="view" id="v-weekAhead" aria-labelledby="planHeading">
-  <div class="heading">
-    <div><div class="eyebrow">PLAN YOUR WEEK</div><h2 id="planHeading">The Week Ahead</h2><p id="planRange" aria-live="polite"></p></div>
-    <div class="buttons">
-      <button class="btn outline" type="button" data-plan-week="-1">Previous week</button>
-      <button class="btn outline" type="button" data-plan-week="0">This week</button>
-      <button class="btn outline" type="button" data-plan-week="1">Next week</button>
-    </div>
+<section class="view" id="v-weekAhead" aria-labelledby="wpHeading">
+  <div class="wp-edition"><span>Woman in progress / Plan</span><span id="wpEdition"></span></div>
+  <header class="wp-masthead">
+    <div><p class="wp-kicker">MY WORK. MY LIFE. MY NEXT CHAPTER.</p><h2 id="wpHeading" tabindex="-1">The life<br>I’m building<span>.</span></h2></div>
+    <div class="wp-week"><p class="wp-kicker">THE WEEK AHEAD</p><p id="wpRange" aria-live="polite"></p><div class="wp-week-nav"><button type="button" class="btn outline" data-plan-week="-1" aria-label="Previous week">←</button><button type="button" class="btn outline" data-plan-week="0">This week</button><button type="button" class="btn outline" data-plan-week="1" aria-label="Next week">→</button></div><label class="wp-jump">Go to a week<input id="wpJump" type="date"></label></div>
+  </header>
+  <div class="wp-focus"><div><p class="wp-kicker">01 / THE DIRECTION</p><h3 id="wpIntention"></h3></div><button type="button" class="btn outline" id="wpFocusEdit">Set the tone ↗</button></div>
+  <div class="wp-section-head"><div><p class="wp-kicker">02 / MY RECURRING NON-NEGOTIABLES</p><h3>A rhythm I can return to.</h3></div><button type="button" class="btn" id="wpHabitAdd">+ Add a habit</button></div>
+  <p class="wp-caption">Choose the days you mean to show up. Rest and changes of plan have room here.</p>
+  <div id="wpHabits"></div>
+  <p id="planStatus" role="status" class="wp-status"></p>
+  <div class="wp-spread">
+    <section class="wp-work" aria-labelledby="wpFinishHeading"><div class="wp-section-head"><div><p class="wp-kicker">03 / THIS WEEK’S FINISH LINE</p><h3 id="wpFinishHeading">Make something move.</h3></div><button type="button" class="btn" id="wpTaskAdd">+ Add a commitment</button></div><p class="wp-caption">The things I intend to finish, create, resolve or move forward.</p><div id="wpFilters" class="wp-filters" role="group" aria-label="Filter life areas"></div><div id="wpTasks"></div></section>
+    <aside class="wp-review-rail"><p class="wp-kicker">04 / CLOSE THE WEEK</p><h3>Keep the lesson.<br>Choose what’s next.</h3><p>A few honest notes, then decide what deserves space in your next week.</p><p id="wpTally" class="wp-tally"></p><button type="button" class="btn" id="wpReviewOpen">Review this week ↗</button><p class="wp-caption">Unfinished commitments stay here until you choose what carries forward.</p><div id="wpReviewHistory"></div></aside>
   </div>
-  <div class="card">
-    <div class="row"><h3>Weekly outcomes</h3><button class="btn outline" type="button" id="planEditOutcomes">Edit outcomes</button></div>
-    <div id="planOutcomes"></div>
-  </div>
-  <div class="plan-days" id="planDays" role="group" aria-label="Days of this week"></div>
-  <div class="card" id="planDay"></div>
-  <p id="planStatus" role="status" class="small"></p>
-  <div class="plan-bottom">
-    <section class="card"><h3>Dated project actions</h3><p class="small muted">Linked actions and target dates for this week. For the full project lists, open the relevant Life Area.</p><div id="planProjects"></div></section>
-    <section class="card"><h3>Unfinished business</h3><p class="small muted">Past actions stay on their original dates until you decide what to do.</p><div id="planUnfinished"></div></section>
-  </div>
-  <dialog id="planDialog" class="card plan-dialog" aria-labelledby="planDialogTitle">
-    <form id="planForm"><h3 id="planDialogTitle"></h3><div id="planFields"></div>
-      <div class="buttons"><button class="btn" id="planSubmit">Save</button><button class="btn outline" type="button" id="planCancel">Cancel</button></div>
-      <p class="small" id="planFormStatus" role="status"></p>
-    </form>
-  </dialog>
+  <details class="wp-legacy"><summary>Earlier planning &amp; linked dates</summary><p class="wp-caption">Your saved outcomes, daily priorities and project links are still here.</p><p id="planRange" class="small muted"></p><div class="card"><div class="row"><h3>Earlier weekly outcomes</h3><button class="btn outline" type="button" id="planEditOutcomes">Edit outcomes</button></div><div id="planOutcomes"></div></div><div class="plan-days" id="planDays" role="group" aria-label="Days of this week"></div><div class="card" id="planDay"></div><div class="plan-bottom"><section class="card"><h3>Dated project actions</h3><div id="planProjects"></div></section><section class="card"><h3>Unfinished business</h3><p class="small muted">Original actions stay in their history.</p><div id="planUnfinished"></div></section></div></details>
+  <dialog id="planDialog" class="card plan-dialog" aria-labelledby="planDialogTitle"><form id="planForm"><h3 id="planDialogTitle"></h3><div id="planFields"></div><div class="buttons"><button class="btn" id="planSubmit">Save</button><button class="btn outline" type="button" id="planCancel">Cancel</button></div><p class="small" id="planFormStatus" role="status"></p></form></dialog>
 </section>
+
 <section class="view" id="v-calendar"><div class="heading"><div><h2>The 75-day map</h2><p class="muted">Choose a challenge date to revisit your priorities and check-ins.</p></div></div><div class="card"><h3>October 2026 — January 2027</h3><div class="weekdays"><span>Sun</span><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span></div><div class="cal" id="cal"></div></div><div class="card" style="margin-top:15px"><h3 id="selectedTitle"></h3><p class="muted" id="selectedInfo"></p><button class="btn" id="openDay">Open this day</button></div></section>
 <section class="view" id="v-health"><div class="heading"><div><div class="eyebrow">YOUR BODY · A LONG-TERM PRACTICE</div><h2>Body & nourishment</h2><p class="muted">Build strength, mobility, stamina and nourishment through repeatable conditions, not willpower.</p></div><span class="tag">Progress over perfection</span></div>
 <div class="grid"><div class="card c3"><div class="eyebrow">THIS WEEK</div><div class="metric" id="healthSessions">0</div><p class="muted tiny">Movement sessions logged</p></div><div class="card c3"><div class="eyebrow">TIME MOVING</div><div class="metric" id="healthMinutes">0</div><p class="muted tiny">Minutes this week</p></div><div class="card c3"><div class="eyebrow">STRENGTH</div><div class="metric" id="healthStrength">0</div><p class="muted tiny">Strength sessions this week</p></div><div class="card c3"><div class="eyebrow">RECOVERY</div><div class="metric" id="healthRecovery">0</div><p class="muted tiny">Yoga / mobility sessions this week</p></div></div>
@@ -382,7 +475,7 @@ body.life-word-open .sidebar .foot,body.life-word-open .sidebar .subtitle{color:
 const blank=()=>({checks:{},projects:{},notes:{},jobs:[],leads:[],fin:[],obligations:[],experiences:[],passport:[],podcasts:[],films:[],substackPosts:[],books:[],lessons:[],french:[],behaviour:{bridges:[],patterns:[],evidence:[],relationships:[]}});let data=blank();try{let x=JSON.parse(localStorage.getItem(KEY)||'null');if(x&&typeof x==='object'){data={...data,...x}}}catch(e){};const $=id=>document.getElementById(id);const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));function save(){localStorage.setItem(KEY,JSON.stringify(data));diaryCloudChanged("records")}
 const sections=[
   {id:'today', label:'Today', icon:'⌂', description:'Make a little room for what matters.', pages:[['today','Today']]},
-  {id:'plan', label:'Plan', icon:'▦', description:'See the days ahead and decide what to make time for.', pages:[['weekAhead','The Week Ahead'],['calendar','75-Day Map'],['planning','Direction & weekly focus']]},
+  {id:'plan', label:'Plan', icon:'▦', description:'See the days ahead and decide what to make time for.', pages:[['weekAhead','My week'],['calendar','75-Day Map'],['planning','Direction & weekly focus']]},
   {id:'journal', label:'Journal', icon:'▧', description:'A private place for words, images and ideas.', pages:[['pages','Life & the Word'],['journal','Visual Journal'],['honey','Honey Pot']]},
   {id:'life', label:'Life Areas', icon:'◇', description:'Open the area you want to work on.', pages:[['areas','Overview'],['home','Home & Interiors'],['projects','The Living Edit'],['future','Future Independence'],['skills','Skills & Creative Work'],['health','Body & nourishment'],['career','Career & income'],['money','Money & trading'],['experience','St. Lucy Passport'],['studio','Creative Studio'],['learning','Learning Atelier']]},
   {id:'review', label:'Review', icon:'◌', description:'Notice what happened and choose your next step.', pages:[['weekly','Scorecard & weekly review'],['review','Evidence'],['lab','Behaviour Lab'],['backups','Backups & privacy']]}
@@ -395,6 +488,7 @@ function dateStr(d){return d.toLocaleDateString('en-GB',{weekday:'long',day:'num
   if(!section)return;
   view=v;
   document.body.classList.toggle('life-word-open', v==='pages');
+  document.body.classList.toggle('weekly-plan-open', v==='weekAhead');
   document.querySelectorAll('.view').forEach(el=>el.classList.toggle('active',el.id==='v-'+v));
   document.querySelectorAll('[data-main]').forEach(button=>{
     const active=button.dataset.main===section.id;
@@ -407,7 +501,7 @@ function dateStr(d){return d.toLocaleDateString('en-GB',{weekday:'long',day:'num
   $('heroTitle').textContent=section.label;
   $('heroText').textContent=section.description;
   render();
-  (v==='pages' ? $('lwHeading') : $('heroTitle')).focus({preventScroll:true});
+  (v==='pages' ? $('lwHeading') : v==='weekAhead' ? $('wpHeading') : $('heroTitle')).focus({preventScroll:true});
   window.scrollTo(0,0);
 }
 function renderNav(){
@@ -445,7 +539,7 @@ function initHealth(){healthArray('healthSessions');healthArray('healthClasses')
 
 let priorityEdit=null;
 function prioritiesFor(date){
-  return actionData().commitments.filter(c=>c.date===date);
+  return actionData().commitments.filter(c=>c.date===date && !c.planDecision);
 }
 function resetPriorityForm(){
   priorityEdit=null;
@@ -568,8 +662,8 @@ function scRows(){
  if(first>=0)days.forEach((d,i)=>{if(i<first)return;const date=actionDate(d);habits.forEach(([id,title])=>rows.push({key:'foundation:'+i+':'+id,date,title,category:'foundations',behaviour:checked(i,id),excluded:!!rest[date],kind:'foundation'}))});
  for(const c of actionData().commitments){const date=(c.Due||c.date||'').slice(0,10);if(!date)continue;
   const progress=c.status==='In progress'&&!!String(c.evidence||'').trim();
-  rows.push({key:c.id,date,title:c.Title,category:scArea(c.Area),behaviour:c.status==='Completed'||progress,accomplished:c.status==='Completed',excluded:c.status==='Stopped'||c.status==='Outside my control',kind:'priority',source:c});
- }return rows;
+  rows.push({key:c.id,date,title:c.Title,category:scArea(c.Area),behaviour:c.status==='Completed'||progress,accomplished:c.status==='Completed',excluded:!!c.planDecision||c.status==='Stopped'||c.status==='Outside my control',kind:'priority',source:c});
+ }return rows.concat(wpScoreRows());
 }
 function scPeriod(from,to){const rows=scRows().filter(r=>!r.excluded&&r.date>=from&&r.date<=to),priorities=rows.filter(r=>r.kind==='priority'),done=rows.filter(r=>r.behaviour).length,finished=priorities.filter(r=>r.accomplished).length;return {from,to,rows,priorities,done,total:rows.length,finished,behaviour:scPercent(done,rows.length),accomplishment:scPercent(finished,priorities.length)}}
 function scRange(length,end){return scPeriod(scShift(end,1-length),end)}
@@ -994,7 +1088,7 @@ for(const k of ['Income','Independence','Home','Creative'])$('direction'+k).valu
 for(let i=0;i<3;i++){ $('focusName'+i).value=focus['name'+i]||'';$('focusWork'+i).value=focus['work'+i]||''}
 $('focusMain').value=focus.main||'Business 1';$('focusDefer').value=focus.defer||'';$('focusTime').value=focus.time||'';$('focusWeek').textContent='Week beginning '+week;$('commitmentDay').textContent='Commitments for '+date;
 }
-function actionCard(c){const overdue=c.status!=='Completed'&&c.status!=='Stopped'&&c.Due&&c.Due.slice(0,10)<careerToday();return '<article class="project"><div class="row"><h3>'+esc(c.Title)+'</h3><span class="tag">'+esc(c.status||'Committed')+(overdue?' · Overdue':'')+'</span></div><p class="small">'+esc(c.date)+' · '+esc(c.Area)+' · '+esc(c.Block)+' · Due '+esc(c.Due||'not set')+'</p><p style="white-space:pre-wrap"><strong>Done means:</strong> '+esc(c.Done)+'</p><p class="small"><strong>Make room:</strong> '+esc(c.Trade)+'</p>'+(c.Source?'<p class="small">Related: '+esc(c.Source)+'</p>':'')+'<div class="buttons"><button class="btn outline" data-action-edit="'+esc(c.id)+'">Edit commitment</button></div><details><summary>Record work / review this commitment</summary><p class="small muted">Preparing, sending and winning a client are separate results. Record only what actually happened.</p><form data-action-outcome="'+esc(c.id)+'"><label class="field"><span>Actual result</span><select name="status"><option>In progress</option><option>Completed</option><option>Missed deadline</option><option>Replanned</option><option>Outside my control</option><option>Stopped</option></select></label><label class="field"><span>Evidence — what is finished or unfinished?</span><textarea name="evidence" required></textarea></label><label class="field"><span>Cause / correction / revised plan</span><textarea name="correction"></textarea></label><button class="btn outline">Save dated result</button><p role="status" class="tiny muted"></p></form><h4>History</h4>'+(c.history||[]).map(h=>'<p class="small" style="white-space:pre-wrap">'+esc(h.created)+' · '+esc(h.text)+'</p>').join('')+'</details></article>'}
+function actionCard(c){if(c.planDecision)return wpTaskHTML(c);const overdue=c.status!=='Completed'&&c.status!=='Stopped'&&c.Due&&c.Due.slice(0,10)<careerToday();return '<article class="project"><div class="row"><h3>'+esc(c.Title)+'</h3><span class="tag">'+esc(c.status||'Committed')+(overdue?' · Overdue':'')+'</span></div><p class="small">'+esc(c.date)+' · '+esc(c.Area)+' · '+esc(c.Block)+' · Due '+esc(c.Due||'not set')+'</p><p style="white-space:pre-wrap"><strong>Done means:</strong> '+esc(c.Done)+'</p><p class="small"><strong>Make room:</strong> '+esc(c.Trade)+'</p>'+(c.Source?'<p class="small">Related: '+esc(c.Source)+'</p>':'')+'<div class="buttons"><button class="btn outline" data-action-edit="'+esc(c.id)+'">Edit commitment</button></div><details><summary>Record work / review this commitment</summary><p class="small muted">Preparing, sending and winning a client are separate results. Record only what actually happened.</p><form data-action-outcome="'+esc(c.id)+'"><label class="field"><span>Actual result</span><select name="status"><option>In progress</option><option>Completed</option><option>Missed deadline</option><option>Replanned</option><option>Outside my control</option><option>Stopped</option></select></label><label class="field"><span>Evidence — what is finished or unfinished?</span><textarea name="evidence" required></textarea></label><label class="field"><span>Cause / correction / revised plan</span><textarea name="correction"></textarea></label><button class="btn outline">Save dated result</button><p role="status" class="tiny muted"></p></form><h4>History</h4>'+(c.history||[]).map(h=>'<p class="small" style="white-space:pre-wrap">'+esc(h.created)+' · '+esc(h.text)+'</p>').join('')+'</details></article>'}
 function bindActionCards(root){$(root).querySelectorAll('[data-action-edit]').forEach(b=>b.onclick=()=>{const c=actionData().commitments.find(c=>c.id===b.dataset.actionEdit);const day=days.findIndex(d=>actionDate(d)===c.date);if(day<0){if(planValidDate(c.date)){planDate=c.date;goto('weekAhead');if(c.status!=='Stopped')planEdit(c,planIsDetailed(c))}return}if(!chooseDay(day))return;goto('today');actionFields.forEach(k=>$('commit'+k).value=c[k]||'');$('commitId').value=c.id;$('commitmentDay').textContent='Editing commitment from '+c.date;$('priorityDetails').open=true;$('commitmentForm').scrollIntoView({behavior:'smooth'})});
 $(root).querySelectorAll('[data-action-outcome]').forEach(form => {
   form.onsubmit = event => {
@@ -1914,6 +2008,7 @@ function planProjectDates(links) {
 }
 
 function planEntry(record, inBacklog=false) {
+  if(record.planDecision)return wpTaskHTML(record);
   const terminal = ['Completed','Stopped','Outside my control'].includes(record.status);
   const button = (action,label) => '<button type="button" class="btn outline" data-plan-action="'+action+'" data-plan-id="'+esc(record.id)+'">'+label+'</button>';
   const metadata = [inBacklog ? dateStr(new Date(record.date+'T12:00:00')) : '', record.status || 'Committed', record.Area, record.Due ? 'Due '+record.Due.replace('T',' ') : ''].filter(Boolean);
@@ -1929,7 +2024,422 @@ function planEntry(record, inBacklog=false) {
     '</details></article>';
 }
 
+// Weekly planning is additive. Existing commitments, outcomes and journals stay in place.
+const wpAreas = [
+  ['village', 'The Village Grocer'],
+  ['breeze', 'Breeze & Loop'],
+  ['health', 'Health & body recomp'],
+  ['finances', 'My finances'],
+  ['care', 'Self-care & getting outside']
+];
+let wpFilter = 'all';
+
+function wpWeek(monday) {
+  return data.weeklyPlan?.weeks?.[monday] || {intention:'', habits:[], reviews:[]};
+}
+
+function wpEnsureWeek(monday) {
+  data.weeklyPlan ??= {version:1, weeks:{}};
+  data.weeklyPlan.weeks ??= {};
+  return data.weeklyPlan.weeks[monday] ??= {intention:'', habits:[], reviews:[]};
+}
+
+function wpDates(monday) {
+  return Array.from({length:7}, (_, index) => scShift(monday, index));
+}
+
+function wpArea(record) {
+  if (wpAreas.some(([id]) => id === record.planArea)) return record.planArea;
+  const area = record.Area || '';
+  if (/village|grocer/i.test(area)) return 'village';
+  if (/breeze|loop/i.test(area)) return 'breeze';
+  if (/health|body|nourish|food|movement/i.test(area)) return 'health';
+  if (/financ|money|budget/i.test(area)) return 'finances';
+  if (/self.care|outside|experience|home|personal care/i.test(area)) return 'care';
+  // Quick priorities often have no area yet. Keep them visible without importing paid-job work.
+  if (!area.trim() || /^other$/i.test(area.trim())) return 'unassigned';
+  return '';
+}
+
+function wpAreaLabel(id) {
+  return wpAreas.find(([key]) => key === id)?.[1] || 'Earlier commitments';
+}
+
+function wpRecords(monday) {
+  return actionData().commitments.filter(record =>
+    wpArea(record) && (record.planWeek || actionWeek(record.date)) === monday
+  );
+}
+
+function wpUnfinished(monday) {
+  return wpRecords(monday).filter(record =>
+    !record.planDecision && !['Completed','Stopped','Outside my control'].includes(record.status)
+  );
+}
+
+function wpHabitTotals(habit) {
+  const dates = habit.dates.filter(date => habit.checks?.[date]?.status !== 'rest');
+  return {planned:dates.length, done:dates.filter(date => habit.checks?.[date]?.status === 'done').length};
+}
+
+function wpScoreRows() {
+  const rows = [];
+  for (const week of Object.values(data.weeklyPlan?.weeks || {})) {
+    for (const habit of week.habits || []) {
+      for (const date of habit.dates) {
+        const state = habit.checks?.[date]?.status;
+        rows.push({key:'weekly-habit:'+habit.id+':'+date, date, title:habit.title,
+          category:scArea(wpAreaLabel(habit.area)), behaviour:state === 'done',
+          excluded:state === 'rest' || !!scStore().rest?.[date], kind:'foundation'});
+      }
+    }
+  }
+  return rows;
+}
+
+function wpValidateHabit(monday, values, previous) {
+  const title = String(values.title || '').trim();
+  if (!title) throw Error('Give this habit a name.');
+  if (!wpAreas.some(([id]) => id === values.area)) throw Error('Choose a life area.');
+  const week = wpDates(monday);
+  const dates = [...new Set(values.dates || [])].sort();
+  const rest = [...new Set(values.rest || [])];
+  if (dates.some(date => !week.includes(date)) || rest.some(date => !dates.includes(date))) {
+    throw Error('Choose rest dates from the days you planned.');
+  }
+  if (!previous && !dates.length) throw Error('Choose at least one day.');
+  if (previous?.dates.some(date => previous.checks?.[date]?.status === 'done' && !dates.includes(date))) {
+    throw Error('Keep completed days in this week’s record. You can change the remaining days.');
+  }
+  return {title, area:values.area, dates, rest};
+}
+
+function wpApplyHabit(monday, values, id) {
+  const previous = wpWeek(monday).habits.find(habit => habit.id === id);
+  const clean = wpValidateHabit(monday, values, previous);
+  const week = wpEnsureWeek(monday);
+  let habit = week.habits.find(item => item.id === id);
+  if (!habit) {
+    habit = {id:actionId(), title:'', area:'', dates:[], checks:{}, history:[], created:new Date().toISOString()};
+    week.habits.push(habit);
+  } else {
+    habit.history.push({created:new Date().toISOString(), text:'Schedule adjusted',
+      previous:{title:habit.title, area:habit.area, dates:[...habit.dates], checks:JSON.parse(JSON.stringify(habit.checks))}});
+  }
+  Object.assign(habit, {title:clean.title, area:clean.area, dates:clean.dates});
+  for (const date of clean.dates) {
+    if (clean.rest.includes(date)) habit.checks[date] = {status:'rest', at:new Date().toISOString()};
+    else if (habit.checks[date]?.status === 'rest') delete habit.checks[date];
+  }
+  return habit;
+}
+
+function wpCheckHabit(monday, id, date, done) {
+  const habit = wpWeek(monday).habits.find(item => item.id === id);
+  if (!habit || !habit.dates.includes(date)) throw Error('This day is not on the habit’s schedule.');
+  if (date > careerToday()) throw Error('Check off a habit on the day you do it.');
+  if (habit.checks[date]?.status === 'rest') throw Error('Change this rest day in the habit’s schedule first.');
+  habit.checks[date] = {status:done ? 'done' : 'open', at:new Date().toISOString()};
+  habit.history.push({created:new Date().toISOString(), text:(done ? 'Completed on ' : 'Reopened on ')+date});
+}
+
+function wpTaskValues(monday, values) {
+  const title = String(values.title || '').trim();
+  if (!title) throw Error('Name a concrete action.');
+  if (!wpAreas.some(([id]) => id === values.area)) throw Error('Choose a life area.');
+  if (!wpDates(monday).includes(values.date)) throw Error('Choose a day in this week.');
+  return {Title:title, Area:wpAreaLabel(values.area), planArea:values.area,
+    date:values.date, Due:values.date, Done:String(values.done || '').trim()};
+}
+
+function wpApplyTask(monday, values, id) {
+  const clean = wpTaskValues(monday, values);
+  data.actionSystem ??= {direction:{}, weeks:{}, commitments:[], reviews:[], decisions:[]};
+  let task = data.actionSystem.commitments.find(record => record.id === id);
+  if (task?.planDecision) throw Error('This commitment was already reviewed. Its next step is in its history.');
+  if (task) {
+    planHistory(task, 'Edited in weekly Plan. Previous action: '+task.Title+' · '+task.date+' · '+task.Done);
+    Object.assign(task, clean);
+  } else {
+    task = {id:actionId(), ...clean, Block:'', Trade:'', Source:'', status:'Committed',
+      planWeek:monday, nonNegotiable:true, history:[]};
+    planHistory(task, 'Chosen for the week beginning '+monday+'.');
+    data.actionSystem.commitments.push(task);
+  }
+  return task;
+}
+
+function wpPrepareReview(monday, input) {
+  const nextMonday = scShift(monday, 7);
+  const notes = Object.fromEntries(['wins','adjust','next'].map(key => [key, String(input.notes?.[key] || '').trim()]));
+  const unfinished = wpUnfinished(monday);
+  const decisions = (input.decisions || []).filter(decision => decision.choice).map(decision => {
+    const source = unfinished.find(record => record.id === decision.id);
+    if (!source) throw Error('One of these commitments has changed. Close and reopen the review.');
+    if (!['carry','smaller','later','release'].includes(decision.choice)) throw Error('Choose how to handle each commitment.');
+    const title = decision.choice === 'smaller' ? String(decision.title || '').trim() : source.Title;
+    if (!title) throw Error('Name the smaller, finishable step.');
+    if (decision.choice !== 'release') {
+      if (!planValidDate(decision.date) || decision.date < nextMonday) throw Error('Choose a date from next week onward.');
+      if (decision.choice !== 'later' && actionWeek(decision.date) !== nextMonday) throw Error('Choose a day in next week, or use “Schedule later”.');
+    }
+    return {id:source.id, choice:decision.choice, title, date:decision.date || ''};
+  });
+  if (new Set(decisions.map(decision => decision.id)).size !== decisions.length) throw Error('Review each commitment once.');
+  const renewals = (input.renewals || []).map(renewal => {
+    const source = wpWeek(monday).habits.find(habit => habit.id === renewal.id);
+    if (!source) throw Error('This habit has changed. Reopen the review.');
+    const offsets = [...new Set(renewal.offsets || [])].map(Number).sort((a,b) => a-b);
+    if (!offsets.length || offsets.some(offset => !Number.isInteger(offset) || offset < 0 || offset > 6)) throw Error('Choose next week’s days for each renewed habit.');
+    return {id:source.id, offsets};
+  });
+  if (!Object.values(notes).some(Boolean) && !decisions.length && !renewals.length) throw Error('Add a short reflection or choose a next step before saving.');
+  return {nextMonday, notes, decisions, renewals};
+}
+
+function wpApplyReview(monday, input) {
+  const prepared = wpPrepareReview(monday, input);
+  const week = wpEnsureWeek(monday);
+  const review = {id:actionId(), created:new Date().toISOString(), notes:prepared.notes,
+    snapshot:{habits:JSON.parse(JSON.stringify(week.habits)), commitments:JSON.parse(JSON.stringify(wpRecords(monday)))},
+    decisions:[], renewals:[]};
+  for (const decision of prepared.decisions) {
+    const source = data.actionSystem.commitments.find(record => record.id === decision.id);
+    let target;
+    if (decision.choice !== 'release') {
+      target = {id:actionId(), Title:decision.title, Area:source.Area, planArea:wpArea(source),
+        Done:decision.choice === 'smaller' ? decision.title : source.Done || '', date:decision.date, Due:decision.date,
+        Block:'', Trade:'', Source:source.Source || '', status:'Committed', nonNegotiable:true,
+        planWeek:actionWeek(decision.date), previousId:source.id, carryRootId:source.carryRootId || source.id,
+        carryCount:(source.carryCount || 0)+1, history:[]};
+      planHistory(target, 'Chosen at the review of '+monday+'. Previous commitment: '+source.Title+' · '+source.date+'.');
+      data.actionSystem.commitments.push(target);
+    }
+    source.planDecision = {choice:decision.choice, reviewId:review.id, targetId:target?.id || '', date:decision.date, title:decision.title};
+    source.status = decision.choice === 'release' ? 'Stopped' : 'Replanned';
+    planHistory(source, wpDecisionText(source.planDecision));
+    review.decisions.push({sourceId:source.id, originalTitle:source.Title, ...source.planDecision});
+  }
+  for (const renewal of prepared.renewals) {
+    const source = week.habits.find(habit => habit.id === renewal.id);
+    // A second review can add notes, but cannot create another copy of an already renewed habit.
+    if (source.renewedTo) continue;
+    const targetWeek = wpEnsureWeek(prepared.nextMonday);
+    const habit = {id:actionId(), title:source.title, area:source.area,
+      dates:renewal.offsets.map(offset => scShift(prepared.nextMonday, offset)), checks:{}, history:[],
+      created:new Date().toISOString(), renewedFrom:source.id};
+    targetWeek.habits.push(habit);
+    source.renewedTo = {week:prepared.nextMonday, id:habit.id};
+    review.renewals.push({sourceId:source.id, targetId:habit.id, title:habit.title, dates:[...habit.dates]});
+  }
+  week.reviews.push(review);
+  return review;
+}
+
+function wpDecisionText(decision) {
+  const labels = {carry:'Carried forward', smaller:'Made smaller', later:'Scheduled later', release:'Released'};
+  return (labels[decision.choice] || 'Reviewed')+(decision.choice === 'release' ? ' at the weekly review.' : ': '+decision.title+' · '+decision.date+'.');
+}
+
+function wpAreaField(selected='') {
+  return '<label class="field"><span>Life area</span><select name="area" required><option value="">Choose an area</option>'+
+    wpAreas.map(([id,label]) => '<option value="'+id+'" '+(id === selected ? 'selected' : '')+'>'+esc(label)+'</option>').join('')+'</select></label>';
+}
+
+function wpDayOptions(monday, name, selected, label) {
+  return '<fieldset class="wp-day-options"><legend>'+esc(label)+'</legend><div>'+wpDates(monday).map(date =>
+    '<label><input type="checkbox" name="'+name+'" value="'+date+'" '+(selected.includes(date) ? 'checked' : '')+'>'+new Date(date+'T12:00:00').toLocaleDateString('en-GB',{weekday:'short'})+'</label>'
+  ).join('')+'</div></fieldset>';
+}
+
+function wpHabitDialog(id) {
+  const monday = actionWeek(planDate), habit = wpWeek(monday).habits.find(item => item.id === id);
+  const rest = habit?.dates.filter(date => habit.checks?.[date]?.status === 'rest') || [];
+  planDialog(habit ? 'Adjust this week’s habit' : 'A habit to return to',
+    planField('What will I practise?','title',habit?.title || '', 'text', true)+wpAreaField(habit?.area)+
+    wpDayOptions(monday, 'dates', habit?.dates || [], 'Days I’m committing to')+
+    '<details><summary>Planned rest days</summary><p class="small muted">A planned rest day is kept in the record and excluded from the score.</p>'+
+    wpDayOptions(monday, 'rest', rest, 'Rest instead of completing this habit')+'</details>'+
+    (habit ? '<p class="small muted">Uncheck remaining days to change the plan. Completed days stay in your record.</p>' : ''),
+    fields => {
+      const values = {title:fields.get('title'), area:fields.get('area'), dates:fields.getAll('dates'), rest:fields.getAll('rest')};
+      try {wpValidateHabit(monday, values, habit)} catch(error) {return error.message}
+      return projectWrite(() => wpApplyHabit(monday, values, id), $('planFormStatus')) ? '' : $('planFormStatus').textContent;
+    });
+}
+
+function wpTaskDialog(id) {
+  const monday = actionWeek(planDate), task = wpRecords(monday).find(record => record.id === id);
+  const chosenDate = task?.date || (planDate >= monday && planDate <= scShift(monday,6) ? planDate : monday);
+  planDialog(task ? 'Refine this commitment' : 'One thing to move forward',
+    planField('What will I finish or move forward?','title',task?.Title || '', 'text', true)+wpAreaField(task ? wpArea(task) : wpFilter === 'all' ? '' : wpFilter)+
+    planField('Planned finish date','date',chosenDate,'date',true)+
+    '<label class="field"><span>What will count as done? (optional)</span><textarea name="done" rows="2" placeholder="A clear result I can point to">'+esc(task?.Done || '')+'</textarea></label>',
+    fields => {
+      const values = Object.fromEntries(fields);
+      try {wpTaskValues(monday,values)} catch(error) {return error.message}
+      return projectWrite(() => wpApplyTask(monday,values,id), $('planFormStatus')) ? '' : $('planFormStatus').textContent;
+    });
+}
+
+function wpRenderHabits(monday) {
+  const week = wpDates(monday), habits = wpWeek(monday).habits;
+  if (!habits.length) {
+    $('wpHabits').innerHTML = '<div class="wp-empty"><p>Start with a habit you want to keep. Choose its days, then check them off as you go.</p></div>';
+    return;
+  }
+  $('wpHabits').innerHTML = '<p class="wp-swipe">Swipe across to see every day →</p><div class="wp-habit-table" role="group" aria-label="Weekly habit check-offs"><div class="wp-habit-grid wp-days"><span>THE PRACTICE</span>'+
+    week.map(date => '<span>'+new Date(date+'T12:00:00').toLocaleDateString('en-GB',{weekday:'short'})+'<b>'+Number(date.slice(-2))+'</b></span>').join('')+'<span>KEPT</span></div>'+
+    habits.map(habit => {
+      const totals = wpHabitTotals(habit);
+      return '<div class="wp-habit-grid"><div class="wp-habit-name"><strong>'+esc(habit.title)+'</strong><small>'+esc(wpAreaLabel(habit.area))+'</small><button type="button" class="wp-text-button" data-wp-habit="'+esc(habit.id)+'">Edit / rest days</button></div>'+
+        week.map(date => {
+          if (!habit.dates.includes(date)) return '<span class="wp-no-day" aria-label="Not planned">—</span>';
+          const state = habit.checks?.[date]?.status;
+          if (state === 'rest') return '<span class="wp-rest" aria-label="Rest on '+date+'">Rest</span>';
+          return '<label class="wp-habit-check"><input type="checkbox" data-wp-check="'+esc(habit.id)+'" data-wp-date="'+date+'" aria-label="'+esc(habit.title+' on '+date)+'" '+(state === 'done' ? 'checked' : '')+' '+(date > careerToday() ? 'disabled' : '')+'></label>';
+        }).join('')+'<div class="wp-habit-total">'+totals.done+' / '+totals.planned+'<small>'+(totals.planned ? 'planned' : 'rest / paused')+'</small></div></div>';
+    }).join('')+'</div>';
+}
+
+function wpTaskHTML(task) {
+  const completed = task.status === 'Completed';
+  const reviewed = task.planDecision || ['Stopped','Outside my control'].includes(task.status);
+  const date = new Date(task.date+'T12:00:00').toLocaleDateString('en-GB',{weekday:'short',day:'numeric',month:'short'});
+  const id = 'wpTask-'+task.id;
+  return '<article class="wp-task" data-completed="'+completed+'"><div class="wp-task-top">'+
+    (reviewed ? '<span class="wp-reviewed-mark" aria-hidden="true">↗</span><strong>'+esc(task.Title)+'</strong>' : '<input type="checkbox" id="'+esc(id)+'" data-wp-complete="'+esc(task.id)+'" '+(completed ? 'checked' : '')+'><label for="'+esc(id)+'">'+esc(task.Title)+'</label>')+'</div>'+
+    '<p class="wp-meta">'+esc(date+' · '+(task.planDecision ? wpDecisionText(task.planDecision) : task.status || 'Committed'))+
+    (task.carryCount ? ' · Carried '+task.carryCount+' '+(task.carryCount === 1 ? 'time' : 'times') : '')+'</p>'+
+    (task.Done ? '<p>'+esc(task.Done)+'</p>' : '')+(task.evidence ? '<p><strong>Evidence:</strong> '+esc(task.evidence)+'</p>' : '')+
+    '<details><summary>'+(reviewed ? 'Decision & history' : 'Details & progress')+'</summary>'+
+    (!reviewed ? '<div class="buttons"><button type="button" class="wp-text-button" data-wp-task="'+esc(task.id)+'">Edit</button>'+(!completed ? '<button type="button" class="wp-text-button" data-wp-progress="'+esc(task.id)+'">Record progress</button>' : '')+'</div>' : '')+
+    (task.history || []).slice().reverse().map(item => '<p>'+esc(item.text)+'</p><p class="wp-meta">'+esc(item.created)+'</p>').join('')+'</details></article>';
+}
+
+function wpRenderTasks(monday) {
+  const records = wpRecords(monday);
+  $('wpFilters').innerHTML = [['all','All areas'],...wpAreas].map(([id,label]) =>
+    '<button type="button" data-wp-filter="'+id+'" aria-pressed="'+(wpFilter === id)+'">'+esc(label)+'</button>'
+  ).join('');
+  const groups = [...wpAreas,['unassigned','Earlier commitments']].filter(([id]) => wpFilter === 'all' || wpFilter === id).map(([id,label]) => {
+    const tasks = records.filter(task => wpArea(task) === id).sort((a,b) => a.date.localeCompare(b.date));
+    return tasks.length ? '<section class="wp-area"><h4>'+esc(label)+'</h4>'+(id === 'unassigned' ? '<p class="wp-caption">Your saved priorities. You can give each one a life area when you edit it.</p>' : '')+tasks.map(wpTaskHTML).join('')+'</section>' : '';
+  }).join('');
+  $('wpTasks').innerHTML = groups || '<div class="wp-empty"><p>'+(wpFilter === 'all' ? 'What deserves a place in this week? Choose one concrete step for the life and work you’re creating.' : 'Nothing chosen here yet. A quiet week in an area is allowed.')+'</p></div>';
+}
+
+function wpRenderReviews(monday) {
+  const week = wpWeek(monday), tasks = wpRecords(monday).filter(task => !task.planDecision && !['Stopped','Outside my control'].includes(task.status));
+  const totals = week.habits.reduce((sum,habit) => {
+    const count = wpHabitTotals(habit);return {done:sum.done+count.done,planned:sum.planned+count.planned};
+  },{done:0,planned:0});
+  $('wpTally').textContent = totals.done+' / '+totals.planned+' habit check-offs · '+tasks.filter(task => task.status === 'Completed').length+' / '+tasks.length+' commitments finished';
+  $('wpReviewOpen').textContent = week.reviews.length ? 'Revisit this week’s review ↗' : 'Review this week ↗';
+  $('wpReviewHistory').innerHTML = week.reviews.slice().reverse().map(review =>
+    '<details class="wp-review-history"><summary>Review · '+esc(new Date(review.created).toLocaleDateString('en-GB',{day:'numeric',month:'short'}))+'</summary>'+
+    [['wins','What moved forward'],['adjust','What I learned'],['next','What I’m choosing next']].filter(([key]) => review.notes[key]).map(([key,label]) => '<p><strong>'+label+'</strong><br>'+esc(review.notes[key])+'</p>').join('')+
+    (review.decisions.length ? '<ul>'+review.decisions.map(decision => '<li>'+esc(decision.originalTitle)+' — '+esc(wpDecisionText(decision))+'</li>').join('')+'</ul>' : '')+
+    (review.renewals.length ? '<p>Renewed for next week: '+review.renewals.map(habit => esc(habit.title)).join(', ')+'. Fresh check-offs begin on their new dates.</p>' : '')+
+    '<p class="wp-caption">Saved with a snapshot of this week’s habits and commitments.</p></details>'
+  ).join('');
+}
+
 function renderWeekAhead() {
+  if (!planDate) planDate = careerToday();
+  const monday = actionWeek(planDate), sunday = scShift(monday,6);
+  document.body.classList.toggle('weekly-plan-open', view === 'weekAhead');
+  const format = date => new Date(date+'T12:00:00').toLocaleDateString('en-GB',{day:'numeric',month:'short'});
+  $('wpRange').textContent = format(monday)+' — '+format(sunday)+' / '+sunday.slice(0,4);
+  $('wpEdition').textContent = monday.slice(0,4)+' · A week of intention';
+  $('wpJump').value = planDate;
+  const intention = wpWeek(monday).intention;
+  $('wpIntention').textContent = intention || 'What matters to me this week?';
+  $('wpFocusEdit').textContent = intention ? 'Edit the direction ↗' : 'Set the tone ↗';
+  wpRenderHabits(monday);
+  wpRenderTasks(monday);
+  wpRenderReviews(monday);
+  renderEarlierPlan();
+}
+
+function wpReviewDialog() {
+  const monday = actionWeek(planDate), nextMonday = scShift(monday,7), week = wpWeek(monday);
+  const unfinished = wpUnfinished(monday);
+  planDialog('Close the week. Choose the next.',
+    '<p class="small muted">Week beginning '+monday+'. Choose only what deserves a place in the week ahead.</p>'+
+    [['wins','What did I finish or move forward?'],['adjust','What got in the way, and what needs adjusting?'],['next','What am I choosing for next week?']].map(([name,label]) =>
+      '<label class="field"><span>'+label+'</span><textarea name="'+name+'" rows="2"></textarea></label>').join('')+
+    (unfinished.length ? '<h4>Unfinished commitments</h4><p class="small muted">Leaving a choice blank keeps it on this week. Nothing moves automatically.</p>'+unfinished.map((task,index) =>
+      '<div class="wp-review-choice"><strong>'+esc(task.Title)+'</strong>'+ (task.carryCount ? '<p class="small muted">Already carried '+task.carryCount+' time(s). What would help it move?</p>' : '')+
+      '<label class="field"><span>My decision</span><select name="choice'+index+'" data-wp-choice="'+index+'"><option value="">Keep on this week / decide later</option><option value="carry">Carry into next week</option><option value="smaller">Make smaller for next week</option><option value="later">Schedule later</option><option value="release">Release</option></select></label>'+
+      '<div data-wp-next="'+index+'" hidden>'+planField('Planned finish date','date'+index,nextMonday,'date')+'</div>'+
+      '<div data-wp-smaller="'+index+'" hidden>'+planField('The smaller step I can finish','smaller'+index,'')+'</div></div>').join('') : '<p class="small muted">No unfinished life commitments to carry forward.</p>')+
+    (week.habits.length ? '<h4>Habits for next week</h4><p class="small muted">Renew the practices you want to keep. Next week starts with fresh check-offs.</p>'+week.habits.map((habit,index) => {
+      if (habit.renewedTo) return '<p class="small muted">'+esc(habit.title)+' · already renewed for '+habit.renewedTo.week+'.</p>';
+      const targetDates = habit.dates.map(date => scShift(date,7));
+      return '<div class="wp-review-choice"><label class="wp-renew"><input type="checkbox" name="renew'+index+'" data-wp-renew="'+index+'">Renew '+esc(habit.title)+'</label><div data-wp-renew-days="'+index+'" hidden>'+wpDayOptions(nextMonday,'habitDays'+index,targetDates,'Next week’s days')+'</div></div>';
+    }).join('') : ''),
+    fields => {
+      const input = {notes:Object.fromEntries(['wins','adjust','next'].map(key => [key,fields.get(key)])),
+        decisions:unfinished.map((task,index) => ({id:task.id,choice:fields.get('choice'+index),date:fields.get('date'+index),title:fields.get('smaller'+index)})),
+        renewals:week.habits.flatMap((habit,index) => fields.has('renew'+index) ? [{id:habit.id,offsets:fields.getAll('habitDays'+index).map(date => wpDates(nextMonday).indexOf(date))}] : [])};
+      try {wpPrepareReview(monday,input)} catch(error) {return error.message}
+      return projectWrite(() => wpApplyReview(monday,input), $('planFormStatus')) ? '' : $('planFormStatus').textContent;
+    }, 'Save review & chosen next steps');
+}
+
+function initWeeklyPlan() {
+  $('wpJump').onchange = event => {
+    if (planValidDate(event.target.value)) {planDate=event.target.value;renderWeekAhead()}
+  };
+  $('wpHabitAdd').onclick = () => wpHabitDialog();
+  $('wpTaskAdd').onclick = () => wpTaskDialog();
+  $('wpReviewOpen').onclick = wpReviewDialog;
+  $('wpFocusEdit').onclick = () => {
+    const monday = actionWeek(planDate);
+    planDialog('Give the week a direction',
+      '<label class="field"><span>What matters to me this week?</span><textarea name="intention" rows="3" placeholder="A clear, personal direction for the week">'+esc(wpWeek(monday).intention)+'</textarea></label>',
+      fields => projectWrite(() => {wpEnsureWeek(monday).intention=fields.get('intention').trim()}, $('planFormStatus')) ? '' : $('planFormStatus').textContent);
+  };
+  $('v-weekAhead').addEventListener('change', event => {
+    const input = event.target;
+    if (input.dataset.wpCheck) {
+      const monday = actionWeek(planDate), checked = input.checked;
+      if (!projectWrite(() => wpCheckHabit(monday,input.dataset.wpCheck,input.dataset.wpDate,checked), $('planStatus'))) input.checked=!checked;
+      renderWeekAhead();
+      $('wpHabits').querySelector('[data-wp-check="'+CSS.escape(input.dataset.wpCheck)+'"][data-wp-date="'+input.dataset.wpDate+'"]')?.focus({preventScroll:true});
+    }
+    if (input.dataset.wpComplete) {
+      const task = actionData().commitments.find(record => record.id === input.dataset.wpComplete);
+      if (!task || task.planDecision) return;
+      input.checked = task.status === 'Completed';
+      if (task.status !== 'Completed') planCompleteCommitment(task);
+      else planDialog('Reopen this commitment?', '<p>'+esc(task.Title)+'</p>', () =>
+        projectWrite(() => {task.status='In progress';planHistory(task,'Reopened from weekly Plan.')}, $('planFormStatus')) ? '' : $('planFormStatus').textContent, 'Reopen');
+    }
+    if (input.dataset.wpChoice !== undefined) {
+      const index = input.dataset.wpChoice;
+      $('planFields').querySelector('[data-wp-next="'+index+'"]').hidden = !['carry','smaller','later'].includes(input.value);
+      $('planFields').querySelector('[data-wp-smaller="'+index+'"]').hidden = input.value !== 'smaller';
+    }
+    if (input.dataset.wpRenew !== undefined) $('planFields').querySelector('[data-wp-renew-days="'+input.dataset.wpRenew+'"]').hidden = !input.checked;
+  });
+  $('v-weekAhead').addEventListener('click', event => {
+    const button = event.target.closest('button');
+    if (!button) return;
+    if (button.dataset.wpFilter) {wpFilter=button.dataset.wpFilter;wpRenderTasks(actionWeek(planDate));$('wpFilters').querySelector('[aria-pressed="true"]').focus({preventScroll:true})}
+    if (button.dataset.wpHabit) wpHabitDialog(button.dataset.wpHabit);
+    if (button.dataset.wpTask) wpTaskDialog(button.dataset.wpTask);
+    if (button.dataset.wpProgress) {
+      const task = actionData().commitments.find(record => record.id === button.dataset.wpProgress);
+      if (!task || task.planDecision) return;
+      planDialog('Record the action I took', '<p>'+esc(task.Title)+'</p><label class="field"><span>What did I actually do or advance?</span><textarea name="evidence" rows="3" required>'+esc(task.evidence || '')+'</textarea></label>',
+        fields => saveCommitmentOutcome(task.id,'In progress',fields.get('evidence'),''), 'Save progress');
+    }
+  });
+}
+
+function renderEarlierPlan() {
   if (!planDate) planDate = careerToday();
   const monday = actionWeek(planDate);
   const week = Array.from({length:7}, (_,offset) => scShift(monday,offset));
@@ -1979,7 +2489,7 @@ function renderWeekAhead() {
   });
 
   const unfinished = actionData().commitments.filter(record => record.date < careerToday() &&
-    !['Completed','Stopped','Outside my control'].includes(record.status) && planValidDate(record.date))
+    !record.planDecision && !['Completed','Stopped','Outside my control'].includes(record.status) && planValidDate(record.date))
     .sort((a,b) => b.date.localeCompare(a.date));
   const earlier = unfinished.filter(record=>record.date<monday || record.date>week[6]);
   const inWeek = unfinished.filter(record=>record.date>=monday && record.date<=week[6]);
@@ -2125,7 +2635,7 @@ function initWeekAhead() {
     }
     if (action==='add' || action==='detail') {planEdit(null,action==='detail');return}
     const record = actionData().commitments.find(item=>item.id===button.dataset.planId);
-    if (!record) return;
+    if (!record || record.planDecision) return;
     if (action==='original') {planOpen(record);return}
     if (action==='edit') {planEdit(record,planIsDetailed(record));return}
     if (action==='complete' && planIsDetailed(record)) {planCompleteCommitment(record);return}
@@ -2155,7 +2665,7 @@ function initWeekAhead() {
   });
 }
 
-initWeekAhead();initLiving();renderNav();initToday();$('openDay').onclick=()=>goto('today');initCareer();$('passportAdd').onclick=()=>{let place=$('passportPlace').value.trim(),date=$('passportDate').value,video=$('passportVideo').value.trim(),cost=$('passportCost').value;if(!place||!date){alert('Enter a place and date visited.');return}if(video&&!safeUrl(video)){alert('Use a valid YouTube URL or leave the link blank.');return}if(cost!==''&&(!Number.isFinite(Number(cost))||Number(cost)<0)){alert('Enter a valid non-negative outing cost.');return}data.passport=data.passport||[];data.passport.push({place,date,type:$('passportType').value,story:$('passportStory').value.trim(),shot:$('passportShot').value.trim(),video,photo:$('passportPhoto').value.trim(),cost});save();['passportPlace','passportDate','passportStory','passportShot','passportVideo','passportPhoto','passportCost'].forEach(id=>$(id).value='');renderExperience()};$('substackAdd').onclick=()=>{const url=$('substackUrl').value.trim();if(url){try{const u=new URL(url);if(u.protocol!=='https:'&&u.protocol!=='http:')throw Error('invalid')}catch(e){alert('Enter a valid http or https post URL.');return}}if(!Array.isArray(data.substackPosts))data.substackPosts=[];addRecord('substackPosts',{title:'substackTitle',stage:'substackStage',note:'substackNote',url:'substackUrl'})};$('podAdd').onclick=()=>addRecord('podcasts',{title:'podTitle',note:'podNote',stage:'podStage'});$('filmAdd').onclick=()=>{if($('filmUrl').value.trim()&&!safeUrl($('filmUrl').value.trim())){alert('Enter a valid YouTube URL or leave it blank.');return}addRecord('films',{title:'filmTitle',url:'filmUrl',stage:'filmStage'})};document.querySelectorAll('[data-cur]').forEach(b=>b.onclick=()=>{currency=b.dataset.cur;renderMoney()});$('billAdd').onclick=()=>{let title=$('billName').value.trim(),due=$('billDue').value,raw=$('billAmount').value,amount=Number(raw);if(!title||!due||raw===''||!Number.isFinite(amount)||amount<0){alert('Enter a bill name, expected amount and due date.');return}data.obligations.push({title,due,amount,currency,frequency:$('billFrequency').value,status:$('billStatus').value});save();$('billName').value='';$('billDue').value='';$('billAmount').value='';renderBills()};$('finType').addEventListener('change',()=>{$('finHelp').textContent=$('finType').value==='trade'?'Trading gains and losses are always saved in USD, regardless of the selected currency tab. Enter a negative number for a realized loss.':'Debt totals combine BBD and USD with a clearly displayed conversion. Use matching debt names for balances and repayments.'});$('finAdd').onclick=()=>{let amount=Number($('finAmount').value),title=$('finLabel').value.trim(),type=$('finType').value;if(!title||!$('finAmount').value||!Number.isFinite(amount)||((type!=='trade')&&amount<0)){alert('Enter a description and valid amount. Use a negative amount only for a realized trading loss.');return}data.fin.push({title,amount,type,currency:type==='trade'?'USD':currency,created:new Date().toISOString()});save();$('finLabel').value='';$('finAmount').value='';renderMoney()};document.querySelectorAll('[data-note]').forEach(el=>el.addEventListener('input',()=>{data.notes[el.dataset.note]=el.value;save()}));function downloadRecords(records,suffix=''){
+initWeekAhead();initWeeklyPlan();initLiving();renderNav();initToday();$('openDay').onclick=()=>goto('today');initCareer();$('passportAdd').onclick=()=>{let place=$('passportPlace').value.trim(),date=$('passportDate').value,video=$('passportVideo').value.trim(),cost=$('passportCost').value;if(!place||!date){alert('Enter a place and date visited.');return}if(video&&!safeUrl(video)){alert('Use a valid YouTube URL or leave the link blank.');return}if(cost!==''&&(!Number.isFinite(Number(cost))||Number(cost)<0)){alert('Enter a valid non-negative outing cost.');return}data.passport=data.passport||[];data.passport.push({place,date,type:$('passportType').value,story:$('passportStory').value.trim(),shot:$('passportShot').value.trim(),video,photo:$('passportPhoto').value.trim(),cost});save();['passportPlace','passportDate','passportStory','passportShot','passportVideo','passportPhoto','passportCost'].forEach(id=>$(id).value='');renderExperience()};$('substackAdd').onclick=()=>{const url=$('substackUrl').value.trim();if(url){try{const u=new URL(url);if(u.protocol!=='https:'&&u.protocol!=='http:')throw Error('invalid')}catch(e){alert('Enter a valid http or https post URL.');return}}if(!Array.isArray(data.substackPosts))data.substackPosts=[];addRecord('substackPosts',{title:'substackTitle',stage:'substackStage',note:'substackNote',url:'substackUrl'})};$('podAdd').onclick=()=>addRecord('podcasts',{title:'podTitle',note:'podNote',stage:'podStage'});$('filmAdd').onclick=()=>{if($('filmUrl').value.trim()&&!safeUrl($('filmUrl').value.trim())){alert('Enter a valid YouTube URL or leave it blank.');return}addRecord('films',{title:'filmTitle',url:'filmUrl',stage:'filmStage'})};document.querySelectorAll('[data-cur]').forEach(b=>b.onclick=()=>{currency=b.dataset.cur;renderMoney()});$('billAdd').onclick=()=>{let title=$('billName').value.trim(),due=$('billDue').value,raw=$('billAmount').value,amount=Number(raw);if(!title||!due||raw===''||!Number.isFinite(amount)||amount<0){alert('Enter a bill name, expected amount and due date.');return}data.obligations.push({title,due,amount,currency,frequency:$('billFrequency').value,status:$('billStatus').value});save();$('billName').value='';$('billDue').value='';$('billAmount').value='';renderBills()};$('finType').addEventListener('change',()=>{$('finHelp').textContent=$('finType').value==='trade'?'Trading gains and losses are always saved in USD, regardless of the selected currency tab. Enter a negative number for a realized loss.':'Debt totals combine BBD and USD with a clearly displayed conversion. Use matching debt names for balances and repayments.'});$('finAdd').onclick=()=>{let amount=Number($('finAmount').value),title=$('finLabel').value.trim(),type=$('finType').value;if(!title||!$('finAmount').value||!Number.isFinite(amount)||((type!=='trade')&&amount<0)){alert('Enter a description and valid amount. Use a negative amount only for a realized trading loss.');return}data.fin.push({title,amount,type,currency:type==='trade'?'USD':currency,created:new Date().toISOString()});save();$('finLabel').value='';$('finAmount').value='';renderMoney()};document.querySelectorAll('[data-note]').forEach(el=>el.addEventListener('input',()=>{data.notes[el.dataset.note]=el.value;save()}));function downloadRecords(records,suffix=''){
   const backup={app:'woman-in-progress',version:3,exported:new Date().toISOString(),data:records};
   const blob=new Blob([JSON.stringify(backup,null,2)],{type:'application/json'});
   const url=URL.createObjectURL(blob);
@@ -2192,6 +2702,18 @@ $('import').onchange=async event=>{
         !planValidDate(monday)||actionWeek(monday)!==monday||!Array.isArray(rows)||rows.length>3||
         rows.some(row=>!object(row)||typeof row.title!=='string'||typeof row.link!=='string'))){
         throw Error('Unexpected format for weekly outcomes.');
+      }
+    }
+    if(Object.hasOwn(records,'weeklyPlan')){
+      const saved=records.weeklyPlan;
+      if(!object(saved)||!object(saved.weeks)||Object.entries(saved.weeks).some(([monday,week])=>
+        !planValidDate(monday)||actionWeek(monday)!==monday||!object(week)||typeof week.intention!=='string'||
+        !Array.isArray(week.habits)||!Array.isArray(week.reviews)||week.habits.some(habit=>
+          !object(habit)||typeof habit.id!=='string'||typeof habit.title!=='string'||!wpAreas.some(([id])=>id===habit.area)||
+          !Array.isArray(habit.dates)||habit.dates.some(date=>!wpDates(monday).includes(date))||!object(habit.checks)||!Array.isArray(habit.history))||
+        week.reviews.some(review=>!object(review)||typeof review.id!=='string'||typeof review.created!=='string'||
+          !object(review.notes)||!object(review.snapshot)||!Array.isArray(review.decisions)||!Array.isArray(review.renewals)))){
+        throw Error('Unexpected format for weekly habits or reviews. Your current records are unchanged.');
       }
     }
     if(!confirm('Restore this records backup? It replaces the text records in this browser and downloads a recovery copy first. Uploaded media stays in place.'))return;
@@ -2344,3 +2866,4 @@ if('serviceWorker' in navigator&&location.protocol==='https:'){
   navigator.serviceWorker.register('./service-worker.js',{scope:'./'}).catch(()=>{});
 }
 </script></body></html>
+
