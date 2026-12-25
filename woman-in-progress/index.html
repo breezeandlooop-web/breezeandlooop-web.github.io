@@ -267,6 +267,69 @@ body.weekly-plan-open .diary-sync-panel[data-diary-open="true"] button{font-size
 @media(max-width:390px){.wp-week-nav{float:none}.wp-jump{justify-content:flex-start;margin-top:8px}.wp-edition{letter-spacing:.05em}.wp-section-head .btn{font-size:11px;padding:9px 12px}}
 @media(max-width:680px){.wp-swipe{display:block;font-size:10px;color:#75676d;margin:15px 0 -9px}.wp-habit-name,.wp-days>span:first-child{position:sticky;left:0;background:#fff;z-index:1}.wp-habit-name{padding-right:12px}}
 
+</style><style>
+body.visual-journal-open{--green:#793447;--sage:#79646c;--paper:#fff;--ivory:#fff;--ink:#793447;--muted:#75676d;--line:#ded5d9;--gold:#793447;background:#fff}
+body.visual-journal-open .hero{display:none}
+body.visual-journal-open .container{max-width:1250px;padding:24px 38px 60px}
+body.visual-journal-open .sidebar,body.visual-journal-open .mobile{background:#793447}
+body.visual-journal-open .logo{font-family:'Archivo Narrow',Arial,sans-serif;font-weight:600}
+body.visual-journal-open .logo em,body.visual-journal-open .subtitle,body.visual-journal-open .foot{color:#f0dfe4}
+body.visual-journal-open .section-nav button{border-radius:0;background:transparent;border:0;border-bottom:2px solid transparent}
+body.visual-journal-open .section-nav button.active{border-bottom-color:#793447;color:#793447}
+body.visual-journal-open .diary-sync-panel[data-diary-open="true"]{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin:0;padding:10px 24px;border:0;border-bottom:1px solid #ded5d9;border-radius:0;box-shadow:none}
+body.visual-journal-open .diary-sync-panel[data-diary-open="true"] h2{font:500 14px 'DM Sans',Arial,sans-serif;margin:0}
+body.visual-journal-open .diary-sync-panel[data-diary-open="true"] #diarySyncStatus{min-height:0;font-size:12px;margin:0;flex:1}
+body.visual-journal-open .diary-sync-panel[data-diary-open="true"] button{font-size:12px;padding:6px 11px;border-radius:0}
+#v-journal{font:14px/1.6 'DM Sans',Arial,sans-serif;color:#63575d}
+#v-journal h2,#v-journal h3{font-family:'Archivo Narrow',Arial,sans-serif;color:#793447;font-weight:500}
+#v-journal .btn{border-radius:0;min-height:44px;padding:11px 16px;font:600 12px 'DM Sans',Arial,sans-serif}
+#v-journal button:focus-visible,#v-journal a:focus-visible,#v-journal summary:focus-visible,#v-journal input:focus-visible{outline:2px solid #793447;outline-offset:4px}
+.vj-edition{display:flex;justify-content:space-between;gap:12px;border-top:3px solid #793447;border-bottom:1px solid #ded5d9;padding:9px 0;font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:#793447}
+.vj-cover{display:grid;grid-template-columns:minmax(0,1fr) 245px;gap:30px;align-items:end;padding:30px 0}
+.vj-kicker{margin:0 0 12px;font-size:10px;font-weight:700;letter-spacing:.12em;color:#793447}
+#v-journal #vjHeading{font-size:clamp(68px,8vw,116px);line-height:.9;letter-spacing:-.04em;margin:14px 0 18px;outline:none}
+#vjHeading span{color:#c69ba8}
+.vj-intro{margin:0;font-size:14px;max-width:420px}
+.vj-upload{border-left:1px solid #ded5d9;padding-left:24px;padding-bottom:2px}
+.vj-upload p{font-size:12px;margin-top:13px}
+#v-journal .vj-link{border:0;background:transparent;color:#793447;font:500 12px 'DM Sans',Arial,sans-serif;min-height:44px;padding:10px 0;cursor:pointer;text-decoration:underline;text-underline-offset:5px;display:inline-flex;align-items:center;gap:8px}
+.vj-toolbar{display:flex;justify-content:space-between;gap:20px;align-items:center;border-block:1px solid #793447;padding:9px 0;margin-top:5px}
+#vjFilters{display:flex;gap:18px;flex-wrap:wrap}
+#vjFilters button{border:0;border-bottom:2px solid transparent;background:transparent;color:#75676d;font:500 12px 'DM Sans',Arial,sans-serif;min-height:44px;padding:10px 0;cursor:pointer}
+#vjFilters button[aria-pressed="true"]{border-bottom-color:#793447;color:#793447}
+.vj-search{display:flex;align-items:center;gap:12px;font-size:10px;color:#75676d;flex-shrink:0}
+#vjSearch{width:195px;border-radius:0;padding:9px 11px;border-color:#ded5d9;color:#63575d;font-size:12px;background:#fff;min-height:44px}
+.vj-caption-row{display:flex;justify-content:space-between;gap:15px;color:#75676d;font-size:10px;padding:12px 0 3px}
+.vj-caption-row p{margin:0}
+.vj-status{font-size:12px;color:#793447}
+.vj-status:empty{display:none}
+.vj-gallery{columns:3;column-gap:22px;margin-top:17px}
+.vj-tile{break-inside:avoid;display:inline-block;vertical-align:top;width:100%;padding:0 0 22px;margin-bottom:19px;border-bottom:1px solid #ded5d9}
+#v-journal .vj-open{display:block;width:100%;padding:0;border:0;background:transparent;text-align:left;color:#793447;cursor:pointer}
+.vj-open img,.vj-open video{display:block;width:100%;height:auto;max-height:550px;object-fit:contain;background:#f8f3f5;transition:opacity .18s}
+.vj-open:hover img,.vj-open:hover video{opacity:.88}
+.vj-tile h3{font-size:24px;line-height:1.15;margin:13px 0 6px;overflow-wrap:anywhere}
+.vj-tile p{font-size:12px;line-height:1.6;margin:0;white-space:pre-wrap;overflow-wrap:anywhere;color:#75676d}
+.vj-tile .vj-tile-meta{font-size:9px;letter-spacing:.07em;margin-top:10px;text-transform:uppercase;color:#793447}
+.vj-empty{column-span:all;padding:55px 20px;text-align:center;border-bottom:1px solid #ded5d9;color:#75676d}
+#vjDialog{width:min(1120px,calc(100% - 30px));max-height:92dvh;overflow:auto;border:1px solid #c3a4af;background:#fff;color:#63575d;padding:23px 28px}
+#vjDialog::backdrop{background:#392731aa}
+.vj-dialog-bar{display:flex;justify-content:space-between;align-items:center;gap:15px;border-bottom:1px solid #ded5d9;margin-bottom:23px;font-size:10px;color:#75676d}
+.vj-dialog-bar .buttons{gap:22px}
+.vj-story{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:32px}
+#vjMedia{background:#faf6f7;align-self:start;display:grid;place-items:center;min-height:180px}
+#vjMedia img,#vjMedia video{width:100%;max-height:68dvh;object-fit:contain;display:block}
+#v-journal #vjTitle{font-size:38px;line-height:1.03;margin:10px 0 20px;overflow-wrap:anywhere}
+#vjReadNote{font-size:14px;line-height:1.8;white-space:pre-wrap;overflow-wrap:anywhere}
+#vjDialog summary{cursor:pointer;min-height:44px;padding:12px 0;color:#793447;font-size:12px}
+#vjDialog textarea{border-radius:0;border-color:#d5c7cd;color:#63575d;background:#fff}
+#vjNoteStatus{font-size:11px;min-height:18px;color:#793447}
+.vj-file-options{border-top:1px solid #ded5d9;margin-top:22px;font-size:11px;overflow-wrap:anywhere}
+.vj-file-options .buttons{gap:22px}
+@media(max-width:1100px){body.visual-journal-open .container{padding:22px 25px 50px}.vj-gallery{columns:2}.vj-toolbar{align-items:start;flex-direction:column;gap:4px}.vj-search{margin-bottom:7px}}
+@media(max-width:680px){body.visual-journal-open .container{padding:18px 16px 40px}.vj-cover{grid-template-columns:1fr;gap:24px;padding:25px 0}.vj-upload{border-left:0;border-top:1px solid #ded5d9;padding:17px 0 0}.vj-upload p{display:none}.vj-upload .vj-link{margin-left:16px}#v-journal #vjHeading{font-size:78px}.vj-edition{font-size:8px;letter-spacing:.05em}.vj-gallery{column-gap:15px}.vj-tile h3{font-size:21px}.vj-tile p{font-size:11px}#vjFilters{gap:15px}#vjFilters button{font-size:11px}.vj-search{width:100%;justify-content:space-between}#vjSearch{width:72%}.vj-caption-row{flex-direction:column;gap:4px}#vjDialog{padding:14px 17px;width:calc(100% - 20px)}.vj-story{grid-template-columns:1fr;gap:23px}#vjMedia img,#vjMedia video{max-height:55dvh}.vj-dialog-bar{margin-bottom:15px}.vj-dialog-bar .buttons{gap:19px}#v-journal #vjTitle{font-size:33px}.vj-tile{margin-bottom:10px;padding-bottom:16px}}
+@media(max-width:360px){.vj-gallery{columns:1}.vj-edition span:last-child{display:none}.vj-upload .vj-link{margin-left:0}}
+
 </style></head><body><div class="app"><aside class="sidebar"><div class="logo">The Woman<br><em>in Progress.</em></div><div class="subtitle">75 DAYS OF BECOMING</div><nav class="nav" id="nav" aria-label="Main sections"></nav><div class="foot">OCT 25, 2026 — JAN 7, 2027<p>A life built through action, not perfection.</p></div></aside><main><nav class="mobile" id="mobile" aria-label="Main sections"></nav><header class="hero"><div class="hero-inner"><div class="eyebrow">THE WOMAN IN PROGRESS</div><h1 id="heroTitle" tabindex="-1">Today</h1><p id="heroText">Make a little room for what matters.</p></div></header><div class="container"><nav class="tabs section-nav" id="sectionNav" aria-label="Within this section" hidden></nav>
 <section class="view active today-layout" id="v-today">
 <div class="day-strip"><div><p class="eyebrow" id="phase"></p><h2 id="dayName"></h2></div><div class="buttons" aria-label="Change day"><button class="btn outline" id="prev" aria-label="Previous day">←</button><button class="btn outline" data-current>Today</button><button class="btn outline" id="next" aria-label="Next day">→</button></div></div>
@@ -390,7 +453,14 @@ body.weekly-plan-open .diary-sync-panel[data-diary-open="true"] button{font-size
 <div class="grid" style="margin-top:15px"><div class="card c7"><div class="eyebrow">OBSERVATION HISTORY</div><h3>What I noticed</h3><div id="revHistory"></div></div><div class="card c5"><div class="eyebrow">EVERY 30 DAYS</div><h3>Paradigm review</h3><p class="muted small">A periodic look at conditions, assumptions and experiences. The questions are prompts, not a test.</p><label class="field"><span>Review period</span><select id="revPeriod"><option value="0">Days 1–30</option><option value="1">Days 31–60</option><option value="2">Days 61–90</option><option value="3">Days 91–120</option><option value="4">Days 121–150</option><option value="5">Days 151–180</option><option value="6">Days 181–210</option><option value="7">Days 211–240</option><option value="8">Days 241–270</option><option value="9">Days 271–300</option><option value="10">Days 301–330</option><option value="11">Days 331–360</option><option value="12">Days 361–390</option></select></label><label class="field"><span>What conditions did I change?</span><textarea id="revChanged" placeholder="Changes in routines, space, support or circumstances..."></textarea></label><label class="field"><span>Which patterns persisted?</span><textarea id="revPersisted" placeholder="What kept happening? What might explain it?"></textarea></label><label class="field"><span>Which assumptions did I question?</span><textarea id="revAssumptions" placeholder="About myself, other people or outcomes..."></textarea></label><label class="field"><span>What life did I actually live?</span><textarea id="revLife" placeholder="Places, relationships, skills, actions and experiences..."></textarea></label><button class="btn" id="revPeriodSave">Save this period</button><p id="revPeriodStatus" class="tiny muted"></p></div></div>
 <div class="card" style="margin-top:15px"><div class="eyebrow">OPTIONAL FREEFORM NOTES</div><h3>Weekly reflections</h3><div class="three"><label class="field"><span>Completed actions</span><textarea data-note="wins"></textarea></label><label class="field"><span>Barriers I noticed</span><textarea data-note="barriers"></textarea></label><label class="field"><span>One change for next week</span><textarea data-note="adjustment"></textarea></label></div><details><summary>Earlier Behaviour Lab experiment notes</summary><label class="field"><span>What behaviour am I experimenting with?</span><textarea data-note="experiment"></textarea></label><label class="field"><span>What could make this easier?</span><textarea data-note="conditions"></textarea></label><label class="field"><span>What happened? What will I change?</span><textarea data-note="results"></textarea></label></details></div>
 </section>
-<section class="view" id="v-honey"><div class="heading"><div><div class="eyebrow">A HOME FOR SMALL SPARKS</div><h2>Honey Pot</h2><p class="muted">Catch an idea while it is sweet. Return to it when you are ready to make something.</p></div></div><div class="grid"><div class="card c5"><h3 id="honeyFormTitle">Capture an idea</h3><form id="honeyForm"><label class="field"><span>Idea title</span><input type="text" id="honeyTitle" required placeholder="A cinematic opening shot of my books"></label><label class="field"><span>The spark / what I imagine</span><textarea id="honeyNote" placeholder="Slowly move across my books in morning light. Let the titles and textures set the mood."></textarea></label><label class="field"><span>Tags, separated by commas</span><input type="text" id="honeyTags" placeholder="books, filmmaking, opening scene"></label><label class="field"><span>Inspiration link (optional)</span><input type="url" id="honeyUrl" placeholder="https://..."></label><div class="buttons"><button class="btn" type="submit">Save idea</button><button class="btn outline" type="button" id="honeyCancel">Clear / cancel edit</button></div><p class="tiny muted" id="honeyStatus" role="status"></p></form><button class="btn pale" id="honeyExample">Use my books-shot idea</button></div><div class="card c7"><h3>Your collected sparks</h3><label class="field"><span>Search titles, notes or tags</span><input type="text" id="honeySearch" placeholder="Find a spark…"></label><label class="field"><span>Show</span><select id="honeyFilter"><option value="all">All ideas</option><option value="ideas">Ideas to revisit</option><option value="tasks">Creative tasks</option><option value="done">Completed tasks</option></select></label><div id="honeyList"></div></div></div></section><section class="view" id="v-journal"><div class="heading"><div><div class="eyebrow">MOMENTS, TEXTURES & STORIES</div><h2>Visual Journal</h2><p class="muted">Keep photos and videos with the thoughts they bring. Honey Pot attachments appear here too.</p></div></div><div class="card"><label class="field"><span>Add photos or videos</span><input id="journalUpload" type="file" accept="image/*,video/*" multiple></label><p class="small muted">Photos and saved notes sync to your private diary. Wait for Saved to Supabase before closing. Large videos may take time to save.</p><button class="btn outline" data-go="backups">Manage media backups</button><p id="mediaStatus" role="status" class="small muted"></p></div><div id="journalGallery" class="grid" style="margin-top:15px"></div></section><section class="view today-layout" id="v-pages" aria-labelledby="lwHeading">
+<section class="view" id="v-honey"><div class="heading"><div><div class="eyebrow">A HOME FOR SMALL SPARKS</div><h2>Honey Pot</h2><p class="muted">Catch an idea while it is sweet. Return to it when you are ready to make something.</p></div></div><div class="grid"><div class="card c5"><h3 id="honeyFormTitle">Capture an idea</h3><form id="honeyForm"><label class="field"><span>Idea title</span><input type="text" id="honeyTitle" required placeholder="A cinematic opening shot of my books"></label><label class="field"><span>The spark / what I imagine</span><textarea id="honeyNote" placeholder="Slowly move across my books in morning light. Let the titles and textures set the mood."></textarea></label><label class="field"><span>Tags, separated by commas</span><input type="text" id="honeyTags" placeholder="books, filmmaking, opening scene"></label><label class="field"><span>Inspiration link (optional)</span><input type="url" id="honeyUrl" placeholder="https://..."></label><div class="buttons"><button class="btn" type="submit">Save idea</button><button class="btn outline" type="button" id="honeyCancel">Clear / cancel edit</button></div><p class="tiny muted" id="honeyStatus" role="status"></p></form><button class="btn pale" id="honeyExample">Use my books-shot idea</button></div><div class="card c7"><h3>Your collected sparks</h3><label class="field"><span>Search titles, notes or tags</span><input type="text" id="honeySearch" placeholder="Find a spark…"></label><label class="field"><span>Show</span><select id="honeyFilter"><option value="all">All ideas</option><option value="ideas">Ideas to revisit</option><option value="tasks">Creative tasks</option><option value="done">Completed tasks</option></select></label><div id="honeyList"></div></div></div></section><section class="view" id="v-journal" aria-labelledby="vjHeading">
+  <div class="vj-edition"><span>Woman in progress / Visual Journal</span><span>Collected. Noticed. Lived.</span></div>
+  <header class="vj-cover"><div><p class="vj-kicker">THE LIFE I SEE. THE LIFE I’M CREATING.</p><h2 id="vjHeading" tabindex="-1">Life, in<br>pictures<span>.</span></h2><p class="vj-intro">The spaces, details and moments I want to keep.</p></div><div class="vj-upload"><label class="btn file-button">+ Add photos or videos<input id="journalUpload" type="file" accept="image/*,video/*" multiple></label><p>Your photographs and the words behind them, together.</p><button class="vj-link" type="button" data-go="backups">Media backups ↗</button></div></header>
+  <div class="vj-toolbar"><div id="vjFilters" role="group" aria-label="Show visual entries"><button type="button" data-vj-filter="all" aria-pressed="true">Everything</button><button type="button" data-vj-filter="notes" aria-pressed="false">With my words</button><button type="button" data-vj-filter="photos" aria-pressed="false">Photographs</button><button type="button" data-vj-filter="videos" aria-pressed="false">Videos</button></div><label class="vj-search"><span>Find a moment</span><input id="vjSearch" type="text" placeholder="Search names or notes…"></label></div>
+  <div class="vj-caption-row"><p id="vjCount" aria-live="polite"></p><p>Open a photograph to read or add its story.</p></div><p id="mediaStatus" role="status" class="vj-status"></p><div id="journalGallery" class="vj-gallery"></div>
+  <dialog id="vjDialog" aria-labelledby="vjTitle"><div class="vj-dialog-bar"><span id="vjPosition"></span><div class="buttons"><button type="button" class="vj-link" id="vjPrevious" aria-label="Previous visual entry">←</button><button type="button" class="vj-link" id="vjNext" aria-label="Next visual entry">→</button><button type="button" class="vj-link" id="vjClose">Close ×</button></div></div><div class="vj-story"><div id="vjMedia"></div><div class="vj-story-copy"><p class="vj-kicker" id="vjSource"></p><h3 id="vjTitle"></h3><p id="vjReadNote"></p><details id="vjEdit"><summary id="vjEditLabel">Add my words</summary><label class="field"><span>What do I want to remember?</span><textarea id="vjNote" rows="7" placeholder="What drew me here? How does this connect with my life?"></textarea></label><button type="button" class="btn" id="vjSaveNote">Save note</button></details><p id="vjNoteStatus" role="status"></p><details class="vj-file-options"><summary>Original file &amp; options</summary><p id="vjFilename"></p><div class="buttons"><a class="vj-link" id="vjDownload">Download original ↗</a><button type="button" class="vj-link" id="vjRemove">Remove file</button></div></details></div></div></dialog>
+</section>
+<section class="view today-layout" id="v-pages" aria-labelledby="lwHeading">
   <header class="lw-masthead">
     <p class="lw-running">Arlette’s personal journal</p>
     <div class="lw-name">WOMAN IN PROGRESS</div>
@@ -489,6 +559,7 @@ function dateStr(d){return d.toLocaleDateString('en-GB',{weekday:'long',day:'num
   view=v;
   document.body.classList.toggle('life-word-open', v==='pages');
   document.body.classList.toggle('weekly-plan-open', v==='weekAhead');
+  document.body.classList.toggle('visual-journal-open', v==='journal');
   document.querySelectorAll('.view').forEach(el=>el.classList.toggle('active',el.id==='v-'+v));
   document.querySelectorAll('[data-main]').forEach(button=>{
     const active=button.dataset.main===section.id;
@@ -501,7 +572,7 @@ function dateStr(d){return d.toLocaleDateString('en-GB',{weekday:'long',day:'num
   $('heroTitle').textContent=section.label;
   $('heroText').textContent=section.description;
   render();
-  (v==='pages' ? $('lwHeading') : v==='weekAhead' ? $('wpHeading') : $('heroTitle')).focus({preventScroll:true});
+  (v==='pages' ? $('lwHeading') : v==='weekAhead' ? $('wpHeading') : v==='journal' ? $('vjHeading') : $('heroTitle')).focus({preventScroll:true});
   window.scrollTo(0,0);
 }
 function renderNav(){
@@ -2780,13 +2851,173 @@ async function upload(files,idea){
       saved++;
     }
     await render();
-    status(saved===1?'File saved. Add a note beneath it.':saved+' files saved. Add notes beneath them.',idea);
+    status(saved===1?'Moment saved. Open it to add your words.':saved+' moments saved. Open a photograph to add its story.',idea);
   }catch(error){
     if(saved)await render().catch(()=>{});
     status(saved+' of '+files.length+' files saved. '+error.message,idea);
   }
 }
-function card(r,compact){const box=document.createElement('div');box.className=compact?'project':'card c6';const url=URL.createObjectURL(r.blob);urls.push(url);const media=document.createElement(r.type.startsWith('video/')?'video':'img');media.src=url;media.style.cssText='width:100%;max-height:360px;object-fit:contain;border-radius:10px;background:var(--light)';if(media.tagName==='VIDEO'){media.controls=true;media.preload='metadata';media.playsInline=true}else{media.alt=r.name;media.loading='lazy'}box.append(media);const title=document.createElement('p');title.className='small';title.textContent=r.name;box.append(title);if(r.idea){const badge=document.createElement('p');badge.className='tiny muted';badge.textContent=r.idea.startsWith('living-')?'The Living Edit photograph':'Honey Pot attachment';box.append(badge)}const label=document.createElement('label');label.className='field';const caption=document.createElement('span');caption.textContent='Your note';const note=document.createElement('textarea');note.dataset.mediaNote=r.id;
+// The gallery changes presentation only; originals and notes retain their existing IDs and storage.
+let visualRows = [], visualFilter = 'all', visualQuery = '', visualSelectedId = '';
+let visualURLs = [], visualDialogURL = '';
+
+function visualName(name) {
+  return String(name || 'Untitled moment').replace(/\.[a-z0-9]{2,5}$/i,'').replace(/_/g,' ').trim() || 'Untitled moment';
+}
+
+function visualMatches(rows) {
+  const query = visualQuery.trim().toLocaleLowerCase();
+  return rows.filter(row => {
+    const note = noteDrafts.get(row.id) ?? row.note ?? '';
+    return (visualFilter !== 'notes' || !!note.trim()) &&
+      (visualFilter !== 'photos' || row.type.startsWith('image/')) &&
+      (visualFilter !== 'videos' || row.type.startsWith('video/')) &&
+      (!query || (row.name+' '+note).toLocaleLowerCase().includes(query));
+  });
+}
+
+function visualElement(tag, className, text) {
+  const element = document.createElement(tag);
+  if (className) element.className = className;
+  if (text !== undefined) element.textContent = text;
+  return element;
+}
+
+function visualCard(row) {
+  const tile = visualElement('article','vj-tile');
+  const open = visualElement('button','vj-open');
+  open.type = 'button';
+  open.dataset.vjId = row.id;
+  open.setAttribute('aria-label','Open '+visualName(row.name));
+  const video = row.type.startsWith('video/');
+  const media = document.createElement(video ? 'video' : 'img');
+  const url = URL.createObjectURL(row.blob);
+  visualURLs.push(url);
+  media.src = url;
+  if (video) {media.muted=true;media.preload='metadata';media.playsInline=true;media.setAttribute('aria-hidden','true')}
+  else {media.alt=row.name;media.loading='lazy'}
+  open.append(media,visualElement('h3','',visualName(row.name)));
+  const note = noteDrafts.get(row.id) ?? row.note ?? '';
+  if (note.trim()) open.append(visualElement('p','',note.length > 170 ? note.slice(0,170)+'…' : note));
+  const caption = noteDrafts.has(row.id) ? 'Unsaved words · open to finish' : video ? 'Video · open moment ↗' : note.trim() ? 'Read the story ↗' : 'Open moment ↗';
+  open.append(visualElement('p','vj-tile-meta',caption));
+  open.onclick = () => visualOpen(row.id);
+  tile.append(open);
+  return tile;
+}
+
+function visualRenderGallery(rows=visualRows) {
+  visualRows = rows;
+  visualURLs.forEach(url => URL.revokeObjectURL(url));
+  visualURLs = [];
+  const matches = visualMatches(rows), gallery = $('journalGallery');
+  gallery.replaceChildren();
+  $('vjCount').textContent = matches.length === rows.length ? rows.length+' saved '+(rows.length === 1 ? 'moment' : 'moments') : matches.length+' of '+rows.length+' moments';
+  if (!matches.length) gallery.append(visualElement('div','vj-empty',rows.length ? 'No moments match this view. Try Everything or a different search.' : 'Your first photograph can start the story. Add a moment you want to keep.'));
+  matches.forEach(row => gallery.append(visualCard(row)));
+}
+
+function visualOpen(id) {
+  const row = visualRows.find(item => item.id === id);
+  if (!row) return;
+  visualSelectedId = id;
+  if (visualDialogURL) URL.revokeObjectURL(visualDialogURL);
+  visualDialogURL = URL.createObjectURL(row.blob);
+  const media = document.createElement(row.type.startsWith('video/') ? 'video' : 'img');
+  media.src = visualDialogURL;
+  if (media.tagName === 'VIDEO') {media.controls=true;media.preload='metadata';media.playsInline=true}
+  else media.alt = row.name;
+  $('vjMedia').replaceChildren(media);
+  $('vjTitle').textContent = visualName(row.name);
+  $('vjSource').textContent = row.idea ? (row.idea.startsWith('living-') ? 'FROM MY LIVING EDIT' : 'FROM MY HONEY POT') : 'MY VISUAL JOURNAL';
+  $('vjReadNote').textContent = row.note || 'There’s room for the story behind this moment.';
+  $('vjFilename').textContent = row.name;
+  $('vjDownload').href = visualDialogURL;
+  $('vjDownload').download = row.name;
+  $('vjNote').dataset.mediaNote = id;
+  $('vjNote').value = noteDrafts.get(id) ?? row.note ?? '';
+  $('vjEditLabel').textContent = row.note ? 'Edit my words' : 'Add my words';
+  $('vjEdit').open = noteDrafts.has(id);
+  $('vjNoteStatus').textContent = noteDrafts.has(id) ? 'Your unsaved words are still here. Save note to keep them.' : '';
+  const matches = visualMatches(visualRows), index = matches.findIndex(item => item.id === id);
+  $('vjPosition').textContent = (index+1)+' / '+matches.length+' moments';
+  $('vjPrevious').disabled = index <= 0;
+  $('vjNext').disabled = index < 0 || index >= matches.length-1;
+  if (!$('vjDialog').open) $('vjDialog').showModal();
+}
+
+async function visualSaveNote(id, value) {
+  // Read the latest record inside the transaction so unrelated metadata and the original file survive.
+  await transaction('readwrite', store => {
+    const request = store.get(id);
+    request.onsuccess = () => {
+      if (!request.result) {request.transaction.abort();return}
+      store.put({...request.result,note:value});
+    };
+  });
+  mediaChanged();
+  if (noteDrafts.get(id) === value) noteDrafts.delete(id);
+  const row = visualRows.find(item => item.id === id);
+  if (row) row.note = value;
+}
+
+function initVisualJournal() {
+  $('vjFilters').addEventListener('click', event => {
+    const button = event.target.closest('[data-vj-filter]');
+    if (!button) return;
+    visualFilter = button.dataset.vjFilter;
+    $('vjFilters').querySelectorAll('button').forEach(item => item.setAttribute('aria-pressed',item === button ? 'true' : 'false'));
+    visualRenderGallery();
+  });
+  $('vjSearch').oninput = event => {visualQuery=event.target.value;visualRenderGallery()};
+  $('vjClose').onclick = () => $('vjDialog').close();
+  $('vjDialog').addEventListener('close', () => {
+    const id = visualSelectedId;
+    $('vjMedia').replaceChildren();
+    if (visualDialogURL) URL.revokeObjectURL(visualDialogURL);
+    visualDialogURL = '';
+    render().then(() => {
+      if (document.activeElement !== document.body && !$('vjDialog').contains(document.activeElement)) return;
+      [...$('journalGallery').querySelectorAll('[data-vj-id]')].find(button => button.dataset.vjId === id)?.focus({preventScroll:true});
+    }).catch(error => status('Unable to refresh the gallery: '+error.message));
+  });
+  for (const [button,offset] of [['vjPrevious',-1],['vjNext',1]]) $(button).onclick = () => {
+    const matches = visualMatches(visualRows), index = matches.findIndex(row => row.id === visualSelectedId);
+    const next = matches[index+offset];
+    if (next) visualOpen(next.id);
+  };
+  $('vjNote').oninput = event => {
+    const id = visualSelectedId, value = event.target.value;
+    noteDrafts.set(id,value);
+    for (const other of document.querySelectorAll('[data-media-note]')) {
+      if (other !== event.target && other.dataset.mediaNote === id) other.value=value;
+    }
+    $('vjNoteStatus').textContent = 'Unsaved words. Choose Save note to keep them.';
+  };
+  $('vjSaveNote').onclick = async () => {
+    const id = visualSelectedId, value = $('vjNote').value;
+    $('vjSaveNote').disabled = true;
+    try {
+      await visualSaveNote(id,value);
+      if (visualSelectedId === id) {
+        $('vjReadNote').textContent = value || 'There’s room for the story behind this moment.';
+        $('vjEditLabel').textContent = value ? 'Edit my words' : 'Add my words';
+        $('vjNoteStatus').textContent = noteDrafts.has(id) ? 'Your newer edits are still unsaved.' : 'Note saved. Check the cloud status before closing the app.';
+      }
+      visualRenderGallery();
+    } catch(error) {$('vjNoteStatus').textContent='Unable to save. Your words are still here. '+error.message}
+    finally {$('vjSaveNote').disabled=false}
+  };
+  $('vjRemove').onclick = async () => {
+    const id = visualSelectedId;
+    if (!confirm('Remove this uploaded file and its note?')) return;
+    try {await remove(id);noteDrafts.delete(id);$('vjDialog').close()}
+    catch(error) {$('vjNoteStatus').textContent='Unable to remove: '+error.message}
+  };
+}
+initVisualJournal();
+
+function card(r,compact){if(!compact)return visualCard(r);const box=document.createElement('div');box.className=compact?'project':'card c6';const url=URL.createObjectURL(r.blob);urls.push(url);const media=document.createElement(r.type.startsWith('video/')?'video':'img');media.src=url;media.style.cssText='width:100%;max-height:360px;object-fit:contain;border-radius:10px;background:var(--light)';if(media.tagName==='VIDEO'){media.controls=true;media.preload='metadata';media.playsInline=true}else{media.alt=r.name;media.loading='lazy'}box.append(media);const title=document.createElement('p');title.className='small';title.textContent=r.name;box.append(title);if(r.idea){const badge=document.createElement('p');badge.className='tiny muted';badge.textContent=r.idea.startsWith('living-')?'The Living Edit photograph':'Honey Pot attachment';box.append(badge)}const label=document.createElement('label');label.className='field';const caption=document.createElement('span');caption.textContent='Your note';const note=document.createElement('textarea');note.dataset.mediaNote=r.id;
 note.value=noteDrafts.get(r.id)??r.note??'';
 note.oninput=()=>{
   noteDrafts.set(r.id,note.value);
@@ -2811,7 +3042,7 @@ async function render(){
 let rows=[];
 try{rows=(await all()).sort((a,b)=>b.created.localeCompare(a.created))}
 catch(error){status('Media storage unavailable: '+error.message)}
-urls.forEach(u=>URL.revokeObjectURL(u));urls=[];const gallery=$('journalGallery');gallery.replaceChildren();if(!rows.length){const empty=document.createElement('div');empty.className='empty c12';empty.textContent='Your visual journal is ready for its first moment.';gallery.append(empty)}rows.forEach(r=>gallery.append(card(r,false)));document.querySelectorAll('[data-media-idea]').forEach(article=>{let area=article.querySelector('.media-area');if(!area){area=document.createElement('div');area.className='media-area';article.append(area)}area.replaceChildren();const label=document.createElement('label');label.className='field';const span=document.createElement('span');span.textContent='Attach photos or videos to this idea';const input=document.createElement('input');input.type='file';input.accept='image/*,video/*';input.multiple=true;input.onchange=async()=>{await upload([...input.files],article.dataset.mediaIdea);input.value=''};label.append(span,input);const feedback=document.createElement('p');
+urls.forEach(u=>URL.revokeObjectURL(u));urls=[];visualRenderGallery(rows);document.querySelectorAll('[data-media-idea]').forEach(article=>{let area=article.querySelector('.media-area');if(!area){area=document.createElement('div');area.className='media-area';article.append(area)}area.replaceChildren();const label=document.createElement('label');label.className='field';const span=document.createElement('span');span.textContent='Attach photos or videos to this idea';const input=document.createElement('input');input.type='file';input.accept='image/*,video/*';input.multiple=true;input.onchange=async()=>{await upload([...input.files],article.dataset.mediaIdea);input.value=''};label.append(span,input);const feedback=document.createElement('p');
 feedback.className='small muted';
 feedback.setAttribute('role','status');
 feedback.dataset.attachmentStatus=article.dataset.mediaIdea;
@@ -2866,4 +3097,5 @@ if('serviceWorker' in navigator&&location.protocol==='https:'){
   navigator.serviceWorker.register('./service-worker.js',{scope:'./'}).catch(()=>{});
 }
 </script></body></html>
+
 
