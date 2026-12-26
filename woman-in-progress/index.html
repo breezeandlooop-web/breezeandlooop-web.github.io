@@ -2378,7 +2378,16 @@ function initCloudMorning(){
       headers.Prefer='return=representation';
     }
     const response=await fetch(endpoint+path,{method,headers,body:payload===undefined?undefined:JSON.stringify(payload)});
-    if(!response.ok)throw Error('Cloud request failed ('+response.status+').');
+    if(!response.ok){
+      let detail={};
+      try{detail=await response.json()}catch(error){}
+      const code=typeof detail.code==='string' ? detail.code.slice(0,40) : '';
+      const message=typeof detail.message==='string' ? detail.message.slice(0,250) : '';
+      const operation=path.startsWith(table) ? 'Diary '+method : 'Recovery '+method;
+      const error=Error(operation+' failed ('+response.status+(code ? ' / '+code : '')+').'+(message ? ' '+message : ''));
+      error.status=response.status;error.code=code;
+      throw error;
+    }
     return response.json();
   }
   async function write(kind,payload){
@@ -2418,7 +2427,7 @@ function initCloudMorning(){
         try{
           const generation=generations[kind];
           const payload=kind==='records'
-            ? {app:'woman-in-progress',version:3,data}
+            ? {app:'woman-in-progress',version:3,data:JSON.parse(JSON.stringify(data))}
             : await $('mediaImport').exportDiaryMedia();
           await queueLocal();
           const saved=await write(kind,payload);
@@ -2485,6 +2494,15 @@ function initCloudMorning(){
     const {error}=await client.auth.resetPasswordForEmail(email,{redirectTo:location.origin+location.pathname});
     status.textContent=error?error.message:'Recovery email requested. Follow the newest link to set your password.';
   };
+  const recoveryTools=document.createElement('div');
+  recoveryTools.className='buttons';
+  const recordsCopy=document.createElement('button');
+  recordsCopy.type='button';recordsCopy.className='btn outline';recordsCopy.textContent='Download records backup';
+  recordsCopy.onclick=()=>{if($('export').onclick)$('export').onclick()};
+  const mediaCopy=document.createElement('button');
+  mediaCopy.type='button';mediaCopy.className='btn outline';mediaCopy.textContent='Download photos & videos backup';
+  mediaCopy.onclick=()=>{if($('mediaExport').onclick)$('mediaExport').onclick()};
+  recoveryTools.append(recordsCopy,mediaCopy);panel.append(recoveryTools);
   retry.onclick=flush;
   window.addEventListener('online',flush);
   window.addEventListener('beforeunload',event=>{
@@ -2531,8 +2549,8 @@ function initCloudMorning(){
         await write(kind,payload);
         existing.set(kind,{payload});
       }
-      const records=existing.get('records').payload;
-      if(records.app!=='woman-in-progress'||!records.data||typeof records.data!=='object')throw Error('The cloud records file is invalid.');
+      const receivedRecords=existing.get('records').payload;
+      if(receivedRecords.app!=='woman-in-progress'||!receivedRecords.data||typeof receivedRecords.data!=='object')throw Error('The cloud records file is invalid.');
       if(pending&&pending.user_id!==user.id)throw Error('This browser has pending edits for another account. Export them before continuing.');
       if(pending&&navigator.onLine){
         if(!cached)throw Error('Unsynced edits need recovery. Export your local records and media before continuing.');
@@ -2545,6 +2563,12 @@ function initCloudMorning(){
         }
       }
       {
+        // Save a separate, immutable recovery point before applying anything from the cloud.
+        // This does not replace the merge base or the pending-change marker.
+        const recoveryPoint={app:'woman-in-progress-recovery',version:1,created:new Date().toISOString(),
+          data:JSON.parse(JSON.stringify(data)),media:await $('mediaImport').exportDiaryMedia()};
+        await cache('put','before-sync:'+ownerId,recoveryPoint);
+        const records=existing.get('records').payload;
         await $('mediaImport').restoreDiaryMedia(existing.get('media').payload,false,true);
         localStorage.setItem('living-diary-before-cloud-v1',JSON.stringify(data));
         data={...blank(),...records.data};
@@ -4022,6 +4046,7 @@ if('serviceWorker' in navigator&&location.protocol==='https:'){
   navigator.serviceWorker.register('./service-worker.js',{scope:'./'}).catch(()=>{});
 }
 </script></body></html>
+
 
 
 
