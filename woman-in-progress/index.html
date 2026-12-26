@@ -2423,12 +2423,12 @@ function initCloudMorning(){
     let failed=false;
     try{
       for(const kind of [...dirty]){
-        dirty.delete(kind);
         try{
           const generation=generations[kind];
           const payload=kind==='records'
             ? {app:'woman-in-progress',version:3,data:JSON.parse(JSON.stringify(data))}
             : await $('mediaImport').exportDiaryMedia();
+          persistPending();
           await queueLocal();
           const saved=await write(kind,payload);
           if(generations[kind]===generation){
@@ -2438,6 +2438,7 @@ function initCloudMorning(){
             }else{
               await $('mediaImport').restoreDiaryMedia(saved,false,true);
             }
+            dirty.delete(kind);
           }else dirty.add(kind);
           persistPending();
           await queueLocal();
@@ -2494,15 +2495,21 @@ function initCloudMorning(){
     const {error}=await client.auth.resetPasswordForEmail(email,{redirectTo:location.origin+location.pathname});
     status.textContent=error?error.message:'Recovery email requested. Follow the newest link to set your password.';
   };
-  const recoveryTools=document.createElement('div');
-  recoveryTools.className='buttons';
+  const recoveryTools=document.createElement('details');
+  recoveryTools.className='diary-recovery-tools';
+  const recoverySummary=document.createElement('summary');
+  recoverySummary.textContent='Backups & recovery';
+  recoveryTools.append(recoverySummary);
   const recordsCopy=document.createElement('button');
   recordsCopy.type='button';recordsCopy.className='btn outline';recordsCopy.textContent='Download records backup';
   recordsCopy.onclick=()=>{if($('export').onclick)$('export').onclick()};
   const mediaCopy=document.createElement('button');
   mediaCopy.type='button';mediaCopy.className='btn outline';mediaCopy.textContent='Download photos & videos backup';
   mediaCopy.onclick=()=>{if($('mediaExport').onclick)$('mediaExport').onclick()};
-  recoveryTools.append(recordsCopy,mediaCopy);panel.append(recoveryTools);
+  const restorePhotos=document.createElement('button');
+  restorePhotos.type='button';restorePhotos.className='btn outline';restorePhotos.textContent='Restore photos & videos backup';
+  restorePhotos.onclick=()=>$('mediaImport').click();
+  recoveryTools.append(recordsCopy,mediaCopy,restorePhotos);panel.append(recoveryTools);
   retry.onclick=flush;
   window.addEventListener('online',flush);
   window.addEventListener('beforeunload',event=>{
@@ -2518,11 +2525,12 @@ function initCloudMorning(){
     try{
       if(session)await useSession(session);else await login(credentials,'password');
       const pendingRaw=localStorage.getItem(pendingKey);
-      const pending=pendingRaw?JSON.parse(pendingRaw):null;
+      let pending=pendingRaw?JSON.parse(pendingRaw):null;
       const user=!navigator.onLine&&session?.user?session.user:(await client.auth.getUser()).data.user;
       if(!user)throw Error('Your sign-in expired.');
       ownerId=user.id;
       const cached=await cache('get',ownerId);
+      if(!pending&&cached?.dirty?.length)pending={user_id:ownerId,dirty:[...cached.dirty]};
       if(!navigator.onLine&&!cached)throw Error('Open this diary online once before using it offline.');
       const states=navigator.onLine
         ? await request('/rest/v1/rpc/read_living_diary_state')
