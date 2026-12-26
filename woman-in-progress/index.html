@@ -2383,7 +2383,7 @@ function initCloudMorning(){
       try{detail=await response.json()}catch(error){}
       const code=typeof detail.code==='string' ? detail.code.slice(0,40) : '';
       const message=typeof detail.message==='string' ? detail.message.slice(0,250) : '';
-      const operation=path.startsWith(table) ? 'Diary '+method : 'Recovery '+method;
+      const operation=path.startsWith(table)||path.startsWith('/rest/v1/rpc/') ? 'Diary '+method : 'Recovery '+method;
       const error=Error(operation+' failed ('+response.status+(code ? ' / '+code : '')+').'+(message ? ' '+message : ''));
       error.status=response.status;error.code=code;
       throw error;
@@ -2393,17 +2393,15 @@ function initCloudMorning(){
   async function write(kind,payload){
     for(let attempt=0;attempt<3;attempt++){
       const revision=revisions[kind]||0;
-      let rows;
-      try{rows=revision
-        ? await request(table+'?kind=eq.'+kind+'&revision=eq.'+revision+'&select=revision','PATCH',{revision:revision+1,payload})
-        : await request(table+'?select=revision','POST',{kind,revision:1,payload});
-      }catch(error){if(revision||error.status!==409)throw error;rows=[]}
+      const rows=await request('/rest/v1/rpc/save_living_diary_state','POST',{
+        p_kind:kind,p_expected_revision:revision,p_payload:payload
+      });
       if(rows.length===1){
         revisions[kind]=rows[0].revision;
         bases[kind]=JSON.parse(JSON.stringify(payload));
         return payload;
       }
-      const current=await request(table+'?kind=eq.'+kind+'&select=revision,payload');
+      const current=await request('/rest/v1/rpc/read_living_diary_state?requested_kind='+kind);
       if(current.length!==1)throw Error('Cannot find the current cloud diary.');
       payload=mergeDiaryValues(bases[kind],payload,current[0].payload,kind);
       revisions[kind]=current[0].revision;
@@ -2527,7 +2525,7 @@ function initCloudMorning(){
       const cached=await cache('get',ownerId);
       if(!navigator.onLine&&!cached)throw Error('Open this diary online once before using it offline.');
       const states=navigator.onLine
-        ? await request(table+'?select=kind,revision,payload')
+        ? await request('/rest/v1/rpc/read_living_diary_state')
         : ['records','media'].map(kind=>({kind,revision:cached.revisions[kind],payload:cached.bases?.[kind] ?? (kind==='records'?{app:'woman-in-progress',version:3,data:cached.data}:cached.media)}));
       const existing=new Map(states.map(row=>[row.kind,row]));
       for(const kind of ['records','media']){
@@ -2631,7 +2629,7 @@ function initCloudMorning(){
       const changed=[];
       for(const marker of markers){
         if(revisions[marker.kind]===marker.revision)continue;
-        const rows=await request(table+'?kind=eq.'+marker.kind+'&select=kind,revision,payload');
+        const rows=await request('/rest/v1/rpc/read_living_diary_state?requested_kind='+marker.kind);
         if(rows.length!==1)throw Error('Cannot find the latest cloud diary.');
         changed.push(rows[0]);
       }
