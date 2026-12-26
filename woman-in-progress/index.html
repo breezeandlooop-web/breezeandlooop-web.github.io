@@ -395,8 +395,127 @@ body.honey-pot-open .diary-sync-panel[data-diary-open="true"] button{font-size:1
 @media(max-width:1150px){.hp-spread{grid-template-columns:minmax(270px,.8fr) minmax(0,1.2fr);gap:25px}.hp-ideas{columns:1}.hp-capture{padding:22px}.hp-cover>p{font-size:12px}}
 @media(max-width:680px){.hp-cover{align-items:start;flex-direction:column;gap:16px;padding:25px 0;margin-bottom:25px}.hp-cover>p br{display:none}.hp-cover>p{font-size:13px}#v-honey #hpHeading{font-size:76px}.hp-edition{font-size:8px;letter-spacing:.05em}.hp-spread{grid-template-columns:1fr;gap:32px}.hp-capture{position:static;padding:22px 18px}#v-honey #honeyNote{min-height:185px}.hp-tools{grid-template-columns:minmax(0,1fr) 140px;gap:10px}.hp-collection-head{align-items:start}#v-honey .hp-collection-head h3{font-size:30px}.hp-ideas{columns:1}}
 
+</style><style>
+body.today-hub-open{--green:#793447;--sage:#79646c;--paper:#fff;--ivory:#fff;--ink:#793447;--muted:#75676d;--line:#ded5d9;--gold:#793447;background:#fff}
+body.today-hub-open .hero{display:none}
+body.today-hub-open .container{max-width:1250px;padding:24px 38px 60px}
+body.today-hub-open .sidebar,body.today-hub-open .mobile{background:#793447}
+body.today-hub-open .logo{font-family:'Archivo Narrow',Arial,sans-serif;font-weight:600}
+body.today-hub-open .logo em,body.today-hub-open .subtitle,body.today-hub-open .foot{color:#f0dfe4}
+body.today-hub-open .section-nav button{border-radius:0;background:transparent;border:0;border-bottom:2px solid transparent}
+body.today-hub-open .section-nav button.active{border-bottom-color:#793447;color:#793447}
+body.today-hub-open .diary-sync-panel[data-diary-open="true"]{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin:0;padding:10px 24px;border:0;border-bottom:1px solid #ded5d9;border-radius:0;box-shadow:none}
+body.today-hub-open .diary-sync-panel[data-diary-open="true"] h2{font:500 14px 'DM Sans',Arial,sans-serif;margin:0}
+body.today-hub-open .diary-sync-panel[data-diary-open="true"] #diarySyncStatus{min-height:0;font-size:12px;margin:0;flex:1}
+body.today-hub-open .diary-sync-panel[data-diary-open="true"] button{font-size:12px;padding:6px 11px;border-radius:0}
+#v-today{max-width:none;font:14px/1.6 'DM Sans',Arial,sans-serif;color:#63575d}
+#v-today h2,#v-today h3,#v-today h4{font-family:'Archivo Narrow',Arial,sans-serif;font-weight:500;color:#793447}
+#v-today .btn{border-radius:0;min-height:44px;padding:10px 15px;font:600 12px 'DM Sans',Arial,sans-serif}
+#v-today input,#v-today textarea,#v-today select{border-radius:0;color:#63575d;border-color:#d5c7cd;background:#fff;accent-color:#793447}
+#v-today input:focus-visible,#v-today button:focus-visible,#v-today textarea:focus-visible,#v-today summary:focus-visible{outline:2px solid #b98092;outline-offset:3px}
+.td-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.td-edition{display:flex;justify-content:space-between;gap:12px;border-top:3px solid #793447;border-bottom:1px solid #ded5d9;padding:9px 0;font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:#793447}
+.td-kicker{margin:0 0 9px;font-size:10px;font-weight:700;letter-spacing:.12em;color:#793447}
+.td-welcome{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:28px;background:#793447;color:#fff;padding:27px 30px;margin:20px 0}
+#v-today .td-welcome h2{font-size:clamp(36px,3.6vw,53px);line-height:1.04;letter-spacing:-.02em;color:#fff;margin:14px 0 11px;outline:none}
+.td-welcome .td-kicker{color:#f0dfe4;font-size:9px}
+.td-welcome-line{font-size:12px;color:#f0dfe4;margin:0}
+.td-anchor{border-left:1px solid #b98a9a;padding-left:25px}
+#v-today .td-anchor h3{font-size:27px;line-height:1.15;color:#fff;margin:10px 0}
+.td-anchor p:not(.td-kicker){font-size:12px;line-height:1.7;white-space:pre-wrap;margin:0;color:#f0dfe4}
+#v-today .td-anchor .td-link{color:#fff;font-size:10px}
+#v-today .td-link{border:0;background:transparent;color:#793447;font:500 11px 'DM Sans',Arial,sans-serif;min-height:44px;padding:9px 0;cursor:pointer;text-decoration:underline;text-underline-offset:5px;display:inline-flex;align-items:center;gap:6px}
+.td-week-bar{display:flex;gap:22px;align-items:center;flex-wrap:wrap;border-bottom:1px solid #793447;padding-bottom:19px;margin-bottom:24px}
+.td-week{flex:1;display:grid;grid-template-columns:repeat(7,minmax(38px,1fr));gap:6px}
+.td-week button{display:grid;place-items:center;gap:2px;min-height:76px;background:#fff;color:#793447;border:1px solid #ded5d9;cursor:pointer;padding:8px 5px;font:500 10px 'DM Sans',Arial,sans-serif}
+.td-week button strong{font:500 24px 'Archivo Narrow',Arial,sans-serif}
+.td-week button small{font-size:8px;color:#75676d}
+.td-week button[aria-pressed="true"]{background:#f8f0f3;border:1px solid #793447;box-shadow:inset 0 -3px 0 #793447}
+.td-date-controls{display:flex;align-items:center;gap:14px}
+.td-date-controls input{width:137px;min-height:44px;font-size:10px;padding:8px}
+.td-layout{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(260px,1fr);gap:25px;align-items:start}
+.td-main,.td-rail{display:grid;gap:24px;min-width:0}
+.td-panel{border:1px solid #ded5d9;padding:24px;min-width:0;background:#fff}
+#v-today .td-panel h3{font-size:31px;line-height:1.08;letter-spacing:-.01em;margin:0 0 20px}
+.td-section-head{display:flex;align-items:start;justify-content:space-between;gap:15px}
+.td-section-head .td-link{flex-shrink:0}
+.td-optional{font-size:9px;color:#75676d}
+.td-checkin-fields{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.td-checkin-fields label,.td-focus,.td-rest label{font-size:10px;color:#75676d;display:block}
+.td-checkin-fields label>span,.td-focus>span,.td-rest label>span{display:block;margin-bottom:6px}
+.td-checkin-fields select{font-size:12px;min-height:44px}
+#v-today summary{font-size:11px;min-height:44px;padding:12px 0;cursor:pointer;color:#793447}
+.td-checkin-note{margin-top:7px}
+.td-checkin-note textarea{font-size:13px;line-height:1.7}
+.td-status{min-height:17px;font-size:10px;line-height:1.5;color:#793447;margin:7px 0 0}
+.td-focus{border-bottom:1px solid #ded5d9;padding-bottom:12px}
+#tdFocus{border:0;border-bottom:1px solid #b38c9a;padding:10px 0;font-size:14px;min-height:44px}
+.td-list-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:21px;border-top:1px solid #ded5d9;padding-top:15px}
+#v-today .td-list-head h4{font-size:24px;margin:0 0 5px}
+.td-list-head>span{font-size:10px;color:#75676d}
+.td-action-row{border-bottom:1px solid #e8dfe3;padding:11px 0}
+.td-action-row label{display:flex;align-items:start;gap:12px;min-height:44px;cursor:pointer}
+.td-action-row input{width:21px;height:21px;margin:3px 0;flex-shrink:0}
+.td-action-row strong{display:block;font-size:14px;font-weight:500;color:#793447;overflow-wrap:anywhere}
+.td-action-row small{display:block;font-size:10px;color:#75676d;margin-top:4px}
+.td-action-row input:checked+span>strong{text-decoration:line-through;color:#8d7881}
+.td-action-row input:disabled{cursor:default}
+.td-rest-mark{font-size:10px;color:#75676d;min-width:25px;margin-top:3px}
+.td-task{padding-bottom:7px}
+.td-task>.td-action-row{border:0}
+.td-task details{margin-left:33px}
+.td-task .buttons{gap:20px}
+.td-definition,.td-evidence{font-size:12px;white-space:pre-wrap;overflow-wrap:anywhere;margin:0 0 0 33px;color:#75676d}
+.td-evidence{margin-left:0}
+.td-empty{font-size:12px;color:#75676d;padding:12px 0;margin:0}
+.td-care-links{display:grid;grid-template-columns:1fr 1fr;gap:0 20px}
+.td-care-links button{background:transparent;color:#793447;text-align:left;border:0;border-top:1px solid #ded5d9;min-height:80px;padding:14px 0;cursor:pointer;font:inherit}
+.td-care-links strong{display:block;font-size:14px;font-weight:500}
+.td-care-links span{font-size:10px;color:#75676d;display:block;margin-top:5px}
+.td-rest{border-top:1px solid #ded5d9;margin-top:15px;padding-top:5px}
+.td-rest p{font-size:11px;color:#75676d}
+.td-rest .buttons{margin-top:12px}
+.td-momentum{background:#f8f2f4;border-color:#e6d9df}
+#tdScores{display:grid;grid-template-columns:1fr 1fr;gap:14px;border-block:1px solid #ded5d9;padding:15px 0;margin:8px 0 15px}
+.td-score>span:first-child{font-size:10px;display:block;color:#75676d}
+.td-score>strong{font:500 37px/1.2 'Archivo Narrow',Arial,sans-serif;display:block;color:#793447;margin:7px 0}
+#v-today .td-score .sc-badge{font-size:9px;border-radius:0;padding:3px 6px}
+.td-momentum>p:not(.td-kicker){font-size:11px;line-height:1.7}
+.td-small{font-size:10px;color:#75676d;line-height:1.6}
+.td-capture{border-top:3px solid #793447}
+#tdIdea{font-size:13px;line-height:1.8;min-height:110px;resize:vertical;padding:12px}
+.td-capture-buttons{display:flex;gap:16px;align-items:center;flex-wrap:wrap;margin-top:12px}
+.td-resume{display:block;width:100%;background:transparent;text-align:left;border:0;border-top:1px solid #ded5d9;padding:17px 0 5px;color:#63575d;cursor:pointer;font:inherit;overflow-wrap:anywhere}
+.td-resume>strong{font:500 24px/1.15 'Archivo Narrow',Arial,sans-serif;color:#793447;display:block;margin:9px 0}
+.td-resume>span{display:block;font-size:11px;line-height:1.7}
+.td-visual{margin-top:16px}
+#tdVisualPhoto{display:block;width:100%;height:155px;object-fit:cover;margin-bottom:13px;background:#f8f2f4}
+#tdEarlier{margin-top:35px;border-top:1px solid #ded5d9;padding-top:10px;font-size:12px}
+#tdEarlier .card{border-radius:0;box-shadow:none}
+#tdEarlier .day-strip h2{font-size:25px}
+#tdDialog{width:min(540px,calc(100% - 24px));max-height:87dvh;overflow:auto;border:1px solid #b4909d;background:#fff;color:#63575d;padding:26px}
+#tdDialog::backdrop{background:#39273199}
+#v-today #tdDialogHeading{font-size:33px;line-height:1.1;margin:0 0 20px}
+#tdDialog .buttons{margin-top:17px;gap:22px}
+@media(max-width:1100px){body.today-hub-open .container{padding:22px 25px 50px}.td-layout{grid-template-columns:minmax(0,1.45fr) minmax(245px,1fr);gap:20px}.td-panel{padding:21px}.td-week{flex-basis:100%}.td-date-controls{margin-left:auto}.td-welcome{padding:25px;gap:23px}}
+@media(max-width:680px){body.today-hub-open .container{padding:18px 16px 40px}.td-welcome{grid-template-columns:1fr;gap:24px;padding:23px 20px}.td-anchor{padding:19px 0 0;border-left:0;border-top:1px solid #b98a9a}.td-welcome-line{font-size:12px}#v-today .td-welcome h2{font-size:43px}.td-layout{grid-template-columns:1fr;gap:24px}.td-week-bar{gap:10px}.td-date-controls{gap:15px}.td-week{gap:4px}.td-week button{min-height:72px}.td-edition{font-size:8px;letter-spacing:.06em}.td-panel{padding:22px 18px}.td-main,.td-rail{gap:20px}.td-section-head{flex-wrap:wrap;gap:2px}.td-section-head .td-link{margin-top:-10px;margin-bottom:7px}#v-today .td-panel h3{font-size:31px}.td-checkin-fields{gap:12px}.td-care-links{column-gap:15px}.td-score>strong{font-size:39px}#tdDialog{padding:23px 18px}.td-list-head{gap:8px}#v-today .td-list-head h4{font-size:23px}}
+
 </style></head><body><div class="app"><aside class="sidebar"><div class="logo">The Woman<br><em>in Progress.</em></div><div class="subtitle">75 DAYS OF BECOMING</div><nav class="nav" id="nav" aria-label="Main sections"></nav><div class="foot">OCT 25, 2026 — JAN 7, 2027<p>A life built through action, not perfection.</p></div></aside><main><nav class="mobile" id="mobile" aria-label="Main sections"></nav><header class="hero"><div class="hero-inner"><div class="eyebrow">THE WOMAN IN PROGRESS</div><h1 id="heroTitle" tabindex="-1">Today</h1><p id="heroText">Make a little room for what matters.</p></div></header><div class="container"><nav class="tabs section-nav" id="sectionNav" aria-label="Within this section" hidden></nav>
-<section class="view active today-layout" id="v-today">
+<section class="view active" id="v-today" aria-labelledby="tdHeading">
+  <div class="td-edition"><span>Woman in progress / My daily hub</span><span id="tdEditionDate"></span></div>
+  <header class="td-welcome"><div><p class="td-kicker" id="tdDateLabel"></p><h2 id="tdHeading" tabindex="-1"></h2><p class="td-welcome-line">A little room for the life you’re building.</p></div><div class="td-anchor"><p class="td-kicker">A WORD TO CARRY WITH ME</p><h3 id="tdPassage"></h3><p id="tdReflection"></p><button type="button" class="td-link" id="tdStudyOpen">Open Kingdom Living ↗</button></div></header>
+  <div class="td-week-bar"><div class="td-week" id="tdWeek" role="group" aria-label="Choose a day"></div><div class="td-date-controls"><button type="button" class="td-link" id="tdPreviousWeek" aria-label="Previous week">←</button><button type="button" class="td-link" id="tdActualToday">Today</button><button type="button" class="td-link" id="tdNextWeek" aria-label="Next week">→</button><label><span class="td-sr">Go to date</span><input type="date" id="tdJump" aria-label="Go to date"></label></div></div>
+  <div class="td-layout"><div class="td-main">
+    <section class="td-panel td-checkin" aria-labelledby="tdCheckHeading"><div class="td-section-head"><div><p class="td-kicker">01 / ARRIVE</p><h3 id="tdCheckHeading">How am I arriving today?</h3></div><span class="td-optional">Optional</span></div><div class="td-checkin-fields"><label><span>My mood</span><select id="tdMood"><option value="">Choose if you’d like</option><option>Grounded</option><option>Hopeful</option><option>Content</option><option>Uneasy</option><option>Low</option><option>Mixed</option></select></label><label><span>My energy</span><select id="tdEnergy"><option value="">Choose if you’d like</option><option>Low</option><option>Steady</option><option>High</option></select></label></div><details class="td-checkin-note"><summary>A sentence about where I am</summary><label><span class="td-sr">My check-in note</span><textarea id="tdCheckNote" rows="2" placeholder="What do I need to acknowledge or make room for?"></textarea></label></details><p class="td-status" role="status" id="tdCheckStatus"></p></section>
+    <section class="td-panel td-plan" aria-labelledby="tdPlanHeading"><div class="td-section-head"><div><p class="td-kicker">02 / SHOW UP</p><h3 id="tdPlanHeading">What I’m showing up for.</h3></div><button type="button" class="td-link" id="tdPlanOpen">My weekly Plan ↗</button></div><label class="td-focus"><span>What matters to me today?</span><input type="text" id="tdFocus" maxlength="220" placeholder="Choose a focus for this day…"></label><p id="tdFocusStatus" role="status" class="td-status"></p><div class="td-list-head"><h4>My practices</h4><span id="tdHabitTally"></span></div><div id="tdHabits"></div><div class="td-list-head"><h4>Things to move forward</h4><button type="button" class="td-link" id="tdAddAction">+ Choose an action</button></div><div id="tdTasks"></div><p id="tdActionStatus" role="status" class="td-status"></p></section>
+    <section class="td-panel td-care" aria-labelledby="tdCareHeading"><p class="td-kicker">03 / MAKE ROOM FOR MYSELF</p><h3 id="tdCareHeading">Care belongs in the day.</h3><div class="td-care-links"><button type="button" data-td-care="study"><strong>Kingdom Living</strong><span>Read, reflect, apply ↗</span></button><button type="button" data-td-care="movement"><strong>Movement</strong><span>Log what I did ↗</span></button><button type="button" data-td-care="meals"><strong>Nourishment</strong><span>Meals & what I’m eating ↗</span></button><button type="button" data-td-care="outside"><strong>Time outside</strong><span>My places & experiences ↗</span></button></div><details class="td-rest"><summary id="tdRestLabel">Make this an intentional rest day</summary><p>Planned rest excludes this day’s habits and foundations from the behaviour score. Separate chosen commitments still count. Your check-offs stay in their records.</p><form id="tdRestForm"><label><span>A reason for rest</span><input type="text" id="tdRestReason" maxlength="300" placeholder="What am I making room for?"></label><div class="buttons"><button class="btn" id="tdRestSave">Keep this rest day</button><button class="td-link" type="button" id="tdRestUndo" hidden>Return to my planned habits</button></div></form><p role="status" id="tdRestStatus" class="td-status"></p></details></section>
+  </div><aside class="td-rail">
+    <section class="td-panel td-momentum" aria-labelledby="tdMomentumHeading"><p class="td-kicker">MY MOMENTUM / LAST 7 DAYS</p><h3 id="tdMomentumHeading">The evidence of showing up.</h3><div id="tdScores"></div><p id="tdAssessment"></p><p id="tdTrend" class="td-small"></p><p id="tdRecovery" class="td-small" hidden></p><button type="button" class="td-link" id="tdReviewOpen">Open my scorecard ↗</button></section>
+    <section class="td-panel td-capture" aria-labelledby="tdCaptureHeading"><p class="td-kicker">CATCH THE THOUGHT</p><h3 id="tdCaptureHeading">A little Honey Pot.</h3><form id="tdIdeaForm"><label><span class="td-sr">My quick idea</span><textarea id="tdIdea" rows="3" placeholder="An idea just came to me…"></textarea></label><div class="td-capture-buttons"><button type="submit" class="btn">Keep idea ↗</button><button type="button" class="td-link" id="tdHoneyOpen">Open Honey Pot</button></div><p id="tdIdeaStatus" role="status" class="td-status"></p></form></section>
+    <section class="td-panel td-return" aria-labelledby="tdReturnHeading"><p class="td-kicker">PICK UP WHERE I LEFT OFF</p><h3 id="tdReturnHeading">A thread to return to.</h3><button type="button" id="tdJournalResume" class="td-resume"><span class="td-small" id="tdJournalDate"></span><strong id="tdJournalTitle"></strong><span id="tdJournalPreview"></span><span class="td-link">Open my journal ↗</span></button><button type="button" data-go="journal" class="td-resume td-visual"><img id="tdVisualPhoto" alt="" hidden><strong id="tdVisualTitle">My visual collection</strong><span class="td-link">Open Visual Journal ↗</span></button></section>
+  </aside></div>
+  <dialog id="tdDialog" aria-labelledby="tdDialogHeading"><form id="tdDialogForm"><h3 id="tdDialogHeading"></h3><div id="tdDialogFields"></div><div class="buttons"><button type="submit" class="btn" id="tdDialogSave">Save</button><button type="button" class="td-link" id="tdDialogCancel">Cancel</button></div><p id="tdDialogStatus" role="status" class="td-status"></p></form></dialog>
+<details id="tdEarlier"><summary>Earlier daily workspace &amp; foundations</summary>
 <div class="day-strip"><div><p class="eyebrow" id="phase"></p><h2 id="dayName"></h2></div><div class="buttons" aria-label="Change day"><button class="btn outline" id="prev" aria-label="Previous day">←</button><button class="btn outline" data-current>Today</button><button class="btn outline" id="next" aria-label="Next day">→</button></div></div>
 <div class="card priority-card"><div class="eyebrow">YOUR PLAN FOR THE DAY</div><h3>My priorities</h3><p class="muted">Choose one thing worth doing. Add up to three if you have room.</p>
 <ul id="priorityList" class="priority-list"></ul><form id="quickPriority" class="priority-form"><label class="field"><span id="priorityLabel">What will I do?</span><input type="text" id="priorityTitle" required placeholder="Name one concrete action"></label><button class="btn" id="prioritySave">Add priority</button><button class="btn outline" type="button" id="priorityCancel" hidden>Cancel</button></form><p id="priorityStatus" class="small muted" role="status"></p>
@@ -406,7 +525,8 @@ body.honey-pot-open .diary-sync-panel[data-diary-open="true"] button{font-size:1
 <div class="card compact"><h3>Quick links</h3><div class="buttons"><button class="btn outline" data-go="pages">Life &amp; the Word</button><button class="btn outline" data-go="honey">Capture an idea</button></div></div>
 </div>
 <details id="legacyDaily" class="card compact" hidden><summary>Earlier daily assignments</summary><p class="small muted">Your previous check-ins and notes for this date.</p><div id="assignments"></div></details>
-</section>
+</details></section>
+
 <section class="view" id="v-weekAhead" aria-labelledby="wpHeading">
   <div class="wp-edition"><span>Woman in progress / Plan</span><span id="wpEdition"></span></div>
   <header class="wp-masthead">
@@ -612,7 +732,7 @@ body.honey-pot-open .diary-sync-panel[data-diary-open="true"] button{font-size:1
 <div class="card"><h3>Records backup</h3><p>Includes priorities, journal writing, finances, projects and other text records.</p><div class="buttons"><button class="btn" id="export">Export records backup</button><label class="btn outline file-button">Restore records backup<input type="file" id="import" accept=".json,application/json"></label></div><p id="status" class="small muted" role="status"></p></div>
 <div class="card"><h3>Media backup</h3><p>Includes uploaded photos, videos, captions and Honey Pot attachments.</p><div class="buttons"><button class="btn outline" id="mediaExport">Export media backup</button><label class="btn outline file-button">Restore media backup<input id="mediaImport" type="file" accept="application/json"></label></div><p id="mediaBackupStatus" class="small muted" role="status"></p></div><p class="small muted">Backups contain private information. Keep them somewhere secure. Local file copies may have separate browser storage.</p></section><section class="view" id="v-areas"><h2>Life areas</h2><div id="areaCards" class="area-grid"></div></section><div class="footer">THE WOMAN IN PROGRESS · YOUR LIFE, IN MOTION.</div></div></main></div>
 <script>
-(()=>{'use strict';const KEY='woman-progress-75-v3';const start=new Date(2026,9,25);const days=Array.from({length:75},(_,i)=>{let d=new Date(start);d.setDate(start.getDate()+i);return d});const now=new Date();now.setHours(0,0,0,0);const current=Math.max(0,Math.min(74,Math.round((now-start)/86400000)));let selected=current,view='today',tab='home',currency='BBD';
+(()=>{'use strict';const KEY='woman-progress-75-v3';const start=new Date(2026,9,25);const days=Array.from({length:75},(_,i)=>{let d=new Date(start);d.setDate(start.getDate()+i);return d});const now=new Date();now.setHours(0,0,0,0);const current=Math.max(0,Math.min(74,Math.round((now-start)/86400000)));let tdDate='';let selected=current,view='today',tab='home',currency='BBD';
 const blank=()=>({checks:{},projects:{},notes:{},jobs:[],leads:[],fin:[],obligations:[],experiences:[],passport:[],podcasts:[],films:[],substackPosts:[],books:[],lessons:[],french:[],behaviour:{bridges:[],patterns:[],evidence:[],relationships:[]}});let data=blank();try{let x=JSON.parse(localStorage.getItem(KEY)||'null');if(x&&typeof x==='object'){data={...data,...x}}}catch(e){};const $=id=>document.getElementById(id);const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));function save(){localStorage.setItem(KEY,JSON.stringify(data));diaryCloudChanged("records")}
 const sections=[
   {id:'today', label:'Today', icon:'⌂', description:'Make a little room for what matters.', pages:[['today','Today']]},
@@ -632,6 +752,7 @@ function dateStr(d){return d.toLocaleDateString('en-GB',{weekday:'long',day:'num
   document.body.classList.toggle('weekly-plan-open', v==='weekAhead');
   document.body.classList.toggle('visual-journal-open', v==='journal');
   document.body.classList.toggle('honey-pot-open', v==='honey');
+  document.body.classList.toggle('today-hub-open', v==='today');
   document.querySelectorAll('.view').forEach(el=>el.classList.toggle('active',el.id==='v-'+v));
   document.querySelectorAll('[data-main]').forEach(button=>{
     const active=button.dataset.main===section.id;
@@ -644,7 +765,7 @@ function dateStr(d){return d.toLocaleDateString('en-GB',{weekday:'long',day:'num
   $('heroTitle').textContent=section.label;
   $('heroText').textContent=section.description;
   render();
-  (v==='pages' ? $('lwHeading') : v==='weekAhead' ? $('wpHeading') : v==='journal' ? $('vjHeading') : v==='honey' ? $('hpHeading') : $('heroTitle')).focus({preventScroll:true});
+  (v==='pages' ? $('lwHeading') : v==='weekAhead' ? $('wpHeading') : v==='journal' ? $('vjHeading') : v==='honey' ? $('hpHeading') : v==='today' ? $('tdHeading') : $('heroTitle')).focus({preventScroll:true});
   window.scrollTo(0,0);
 }
 function renderNav(){
@@ -722,7 +843,277 @@ function renderPriorityList(){
     $('priorityTitle').focus();
   });
 }
-function renderToday(){
+const tdPending = new Map();
+let tdIdeaPending;
+let tdFormDate = '';
+let tdOperation = null;
+
+function tdDay() {return tdDate || careerToday()}
+function tdDaily(date=tdDay()) {return data.todayHub?.days?.[date] || {}}
+function tdValue(field,date=tdDay()) {return tdPending.get(date+':'+field)?.value ?? tdDaily(date)[field] ?? ''}
+
+function tdSaveField(field,value,status) {
+  const date=tdDay(), key=date+':'+field;
+  tdPending.set(key,{date,field,value});
+  const saved=projectWrite(() => {
+    data.todayHub ??= {days:{}};
+    data.todayHub.days ??= {};
+    data.todayHub.days[date] ??= {};
+    data.todayHub.days[date][field]=value;
+  },status);
+  if(saved)tdPending.delete(key);
+  return saved;
+}
+
+function tdScheduledHabits(date=tdDay()) {
+  return wpWeek(actionWeek(date)).habits.filter(habit => habit.dates.includes(date));
+}
+
+function tdScheduledTasks(date=tdDay()) {
+  return wpRecords(actionWeek(date)).filter(task => task.date===date && !task.planDecision && !['Stopped','Outside my control'].includes(task.status));
+}
+
+function tdHabitCheck(id,date,done) {
+  wpCheckHabit(actionWeek(date),id,date,done);
+}
+
+function tdSetRest(date,reason,restore=false) {
+  if(!planValidDate(date)||date>careerToday())throw Error('Record rest for today or an earlier date.');
+  if(!restore&&!reason.trim())throw Error('Add a short reason for rest.');
+  data.scorecard ??= {rest:{},history:[]};
+  data.scorecard.rest ??= {};
+  data.scorecard.history ??= [];
+  const previous=data.scorecard.rest[date] || null;
+  data.scorecard.history.push({date,previous,reason:reason.trim(),restored:restore,at:new Date().toISOString()});
+  if(restore)delete data.scorecard.rest[date];
+  else data.scorecard.rest[date]={reason:reason.trim(),at:new Date().toISOString()};
+}
+
+function tdStudy(date=tdDay()) {
+  const dates=Object.keys(data.lifeWordStudy || {}).filter(key => key<=date && String(data.lifeWordStudy[key]?.passage || '').trim()).sort().reverse();
+  const chosen=dates[0];
+  return chosen ? {date:chosen,...data.lifeWordStudy[chosen]} : null;
+}
+
+function tdMomentum(date=tdDay()) {
+  const end=date>careerToday() ? careerToday() : date;
+  const current=scRange(7,end),previous=scRange(7,scShift(end,-7));
+  const first=scRows().filter(row => !row.excluded).map(row => row.date).sort()[0];
+  const comparable=!!first&&first<=previous.from&&current.behaviour!==null&&previous.behaviour!==null;
+  return {end,current,previous,delta:comparable ? current.behaviour-previous.behaviour : null};
+}
+
+function tdIdeaDraft() {
+  return {...(data.honeyDrafts?.capture || {}),note:tdIdeaPending ?? data.honeyDrafts?.capture?.note ?? ''};
+}
+
+function tdRememberIdea(value) {
+  tdIdeaPending=value;
+  const saved=projectWrite(() => {
+    data.honeyDrafts ??= {};
+    data.honeyDrafts.capture={...(data.honeyDrafts.capture || {}),note:value};
+  },$('tdIdeaStatus'));
+  if(saved)tdIdeaPending=undefined;
+  $('tdIdeaStatus').textContent=saved ? 'Draft kept in Honey Pot.' : 'Your thought is still here. Saving failed; copy it before closing.';
+  return saved;
+}
+
+function tdKeepIdea() {
+  const fields=tdIdeaDraft();
+  hpIdeaValues(fields);
+  return hpCommitIdea(fields,null);
+}
+
+function tdChooseDate(date) {
+  if(!planValidDate(date))return;
+  if($('priorityTitle').value.trim()&&!confirm('Change days and discard this unsaved priority edit?'))return;
+  tdDate=date;
+  const index=planDayIndex(date);
+  if(index>=0)selected=index;
+  resetPriorityForm();
+  actionFormDate='';
+  render();
+}
+
+function tdDialog(title,fields,operation,label='Save') {
+  $('tdDialogHeading').textContent=title;
+  $('tdDialogFields').innerHTML=fields;
+  $('tdDialogSave').textContent=label;
+  $('tdDialogStatus').textContent='';
+  tdOperation=operation;
+  $('tdDialog').showModal();
+}
+
+function tdTaskResult(task,reopen=false) {
+  if(reopen) {
+    tdDialog('Reopen this commitment?','<p>'+esc(task.Title)+'</p>',() => projectWrite(() => {
+      const row=actionData().commitments.find(item => item.id===task.id);
+      row.status='In progress';planHistory(row,'Reopened from Today.');
+    },$('tdDialogStatus')) ? '' : $('tdDialogStatus').textContent,'Reopen');
+    return;
+  }
+  tdDialog('Keep the evidence of what I did.','<p>'+esc(task.Title)+'</p>'+(task.Done ? '<p class="td-small">Done means: '+esc(task.Done)+'</p>' : '')+
+    '<label class="field"><span>What did I finish?</span><textarea name="evidence" rows="3" required></textarea></label>',
+    fields => saveCommitmentOutcome(task.id,'Completed',fields.get('evidence'),''),'Save result');
+}
+
+function tdRenderWeek() {
+  const date=tdDay(),monday=actionWeek(date);
+  $('tdWeek').innerHTML=wpDates(monday).map(day => {
+    const habits=tdScheduledHabits(day),tasks=tdScheduledTasks(day);
+    const done=habits.filter(habit => habit.checks?.[day]?.status==='done').length+tasks.filter(task => task.status==='Completed').length;
+    const count=habits.length+tasks.length;
+    return '<button type="button" data-td-date="'+day+'" aria-pressed="'+(day===date)+'" '+(day===careerToday() ? 'aria-current="date"' : '')+' aria-label="'+esc(dateStr(new Date(day+'T12:00:00'))+', '+done+' of '+count+' planned actions checked off')+'"><span>'+new Date(day+'T12:00:00').toLocaleDateString('en-GB',{weekday:'short'})+'</span><strong>'+Number(day.slice(-2))+'</strong><small>'+(count ? done+'/'+count : 'Open')+'</small></button>';
+  }).join('');
+  $('tdJump').value=date;
+}
+
+function tdRenderActions() {
+  const date=tdDay(),habits=tdScheduledHabits(date),tasks=tdScheduledTasks(date),future=date>careerToday();
+  $('tdHabitTally').textContent=habits.length ? habits.filter(habit => habit.checks?.[date]?.status==='done').length+' / '+habits.filter(habit => habit.checks?.[date]?.status!=='rest').length+' kept' : '';
+  $('tdHabits').innerHTML=habits.length ? habits.map(habit => {
+    const state=habit.checks?.[date]?.status;
+    return '<div class="td-action-row"><label>'+(state==='rest' ? '<span class="td-rest-mark">Rest</span>' : '<input type="checkbox" data-td-habit="'+esc(habit.id)+'" '+(state==='done' ? 'checked' : '')+' '+(future ? 'disabled' : '')+'>')+'<span><strong>'+esc(habit.title)+'</strong><small>'+esc(wpAreaLabel(habit.area))+'</small></span></label></div>';
+  }).join('') : '<p class="td-empty">No habits scheduled for this day. Choose the practices and days that fit you in Plan.</p>';
+  $('tdTasks').innerHTML=tasks.length ? tasks.map(task => '<article class="td-task"><div class="td-action-row"><label><input type="checkbox" data-td-task="'+esc(task.id)+'" '+(task.status==='Completed' ? 'checked' : '')+' '+(future ? 'disabled' : '')+'><span><strong>'+esc(task.Title)+'</strong><small>'+esc(wpAreaLabel(wpArea(task))+' · '+(task.status || 'Committed'))+'</small></span></label></div>'+
+    (task.Done ? '<p class="td-definition">'+esc(task.Done)+'</p>' : '')+'<details><summary>Details & progress</summary>'+(task.evidence ? '<p class="td-evidence">'+esc(task.evidence)+'</p>' : '')+
+    '<div class="buttons">'+(task.status!=='Completed'&&!future ? '<button type="button" class="td-link" data-td-progress="'+esc(task.id)+'">Record progress</button>' : '')+'<button type="button" class="td-link" data-td-plan-task="'+esc(task.id)+'">Open in Plan ↗</button></div></details></article>').join('') : '<p class="td-empty">There’s room here. Choose an action, or leave this day open.</p>';
+}
+
+function tdRenderMomentum() {
+  const {end,current,previous,delta}=tdMomentum();
+  $('tdScores').innerHTML=[['Behaviour',current.behaviour],['Accomplishment',current.accomplishment]].map(([label,value]) =>
+    '<div class="td-score '+scStatus(value)[0]+'"><span>'+label+'</span><strong>'+scNumber(value)+'</strong>'+scBadge(value)+'</div>').join('');
+  $('tdAssessment').textContent=current.total ? current.done+' of '+current.total+' due practices and commitments show follow-through. '+current.finished+' of '+current.priorities.length+' chosen results finished.' : 'No eligible records in these seven days. Your score is not assessed yet.';
+  $('tdTrend').textContent=(delta===null ? 'More earlier coverage is needed to show a fair trend.' : 'Behaviour: '+scNumber(previous.behaviour)+' → '+scNumber(current.behaviour)+' ('+(delta>0 ? '+' : '')+Math.round(delta)+' points).')+' Through '+end+'. Today is provisional.';
+  const recovery=scRecovery(end);
+  $('tdRecovery').hidden=!recovery.startsWith('Recovering');
+  $('tdRecovery').textContent=recovery.startsWith('Recovering') ? recovery : '';
+}
+
+function tdRenderHub() {
+  const date=tdDay(),today=careerToday(),isToday=date===today;
+  const hour=new Date().getHours();
+  $('tdHeading').textContent=isToday ? (hour<12 ? 'Good morning' : hour<18 ? 'Good afternoon' : 'Good evening')+', Arlette.' : 'A day in your life, Arlette.';
+  $('tdDateLabel').textContent=dateStr(new Date(date+'T12:00:00'));
+  $('tdEditionDate').textContent=isToday ? 'Here, today.' : date;
+  const study=tdStudy();
+  $('tdPassage').textContent=study?.passage || 'A little space for the Word.';
+  const reflection=study && (study.practice || study.connection || study.observation);
+  $('tdReflection').textContent=reflection ? String(reflection).slice(0,220)+(String(reflection).length>220 ? '…' : '') : 'Choose a passage or return to a reflection in Kingdom Living.';
+  $('tdStudyOpen').textContent=study ? 'Return to my study · '+study.date+' ↗' : 'Open Kingdom Living ↗';
+  for(const [id,field] of [['tdFocus','focus'],['tdMood','mood'],['tdEnergy','energy'],['tdCheckNote','note']]) {
+    if(tdFormDate!==date||document.activeElement!==$(id))$(id).value=tdValue(field,date);
+  }
+  if(tdFormDate!==date){$('tdCheckStatus').textContent='';$('tdFocusStatus').textContent='';$('tdActionStatus').textContent='';$('tdRestStatus').textContent=''}
+  tdFormDate=date;
+  if(document.activeElement!==$('tdIdea'))$('tdIdea').value=tdIdeaDraft().note || '';
+  const rest=scStore().rest?.[date];
+  $('tdRestLabel').textContent=rest ? 'Intentional rest recorded for this day' : 'Make this an intentional rest day';
+  if(document.activeElement!==$('tdRestReason'))$('tdRestReason').value=rest?.reason || '';
+  $('tdRestUndo').hidden=!rest;
+  $('tdRestSave').disabled=date>today;
+  $('tdRestReason').disabled=date>today;
+  const entry=lifeWordEntries().find(day => day<=date);
+  $('tdJournalDate').textContent=entry || 'Life & the Word';
+  $('tdJournalTitle').textContent=entry ? lifeWordValue(entry,'title') || 'A page from my life.' : 'A page for this day.';
+  const writing=entry ? String(lifeWordValue(entry,'writing')) : '';
+  $('tdJournalPreview').textContent=writing ? writing.slice(0,125)+(writing.length>125 ? '…' : '') : 'There’s room for what’s on your mind.';
+  $('tdJournalResume').dataset.date=entry || date;
+  tdRenderWeek();tdRenderActions();tdRenderMomentum();
+}
+
+function renderToday() {
+  const index=planDayIndex(tdDay());
+  $('tdEarlier').hidden=index<0;
+  if(index>=0){selected=index;renderEarlierToday()}
+  tdRenderHub();
+}
+
+function tdOpenStudy() {
+  archivePage=tdStudy()?.date || tdDay();
+  lifeWordTab='Study';goto('pages');
+}
+
+function initTodayHub() {
+  $('tdPreviousWeek').onclick=() => tdChooseDate(scShift(tdDay(),-7));
+  $('tdNextWeek').onclick=() => tdChooseDate(scShift(tdDay(),7));
+  $('tdActualToday').onclick=() => tdChooseDate(careerToday());
+  $('tdJump').onchange=event => tdChooseDate(event.target.value);
+  $('tdWeek').addEventListener('click',event => {const button=event.target.closest('[data-td-date]');if(button)tdChooseDate(button.dataset.tdDate)});
+  for(const [id,field,status] of [['tdFocus','focus','tdFocusStatus'],['tdMood','mood','tdCheckStatus'],['tdEnergy','energy','tdCheckStatus'],['tdCheckNote','note','tdCheckStatus']]) {
+    $(id).addEventListener(id==='tdMood'||id==='tdEnergy' ? 'change' : 'input',event => tdSaveField(field,event.target.value,$(status)));
+  }
+  $('tdStudyOpen').onclick=tdOpenStudy;
+  $('tdJournalResume').onclick=() => {archivePage=$('tdJournalResume').dataset.date;lifeWordTab=lifeWordEntries().includes(archivePage) ? 'Read' : 'Write';goto('pages')};
+  $('tdPlanOpen').onclick=() => {planDate=tdDay();goto('weekAhead')};
+  $('tdReviewOpen').onclick=() => {scEnd=tdMomentum().end;scWindow=7;goto('weekly');renderBehaviourScorecard()};
+  $('tdHoneyOpen').onclick=() => {if(hpFormLoaded&&!hpDraftPending)hpLoadForm(honeyEditing);goto('honey')};
+  $('tdIdea').oninput=event => tdRememberIdea(event.target.value);
+  $('tdIdeaForm').onsubmit=event => {
+    event.preventDefault();
+    try {hpIdeaValues(tdIdeaDraft())}catch(error){$('tdIdeaStatus').textContent=error.message;return}
+    if(!projectWrite(tdKeepIdea,$('tdIdeaStatus')))return;
+    tdIdeaPending=undefined;$('tdIdea').value='';
+    if(hpFormLoaded&&!hpDraftPending)hpLoadForm(honeyEditing);
+    $('tdIdeaStatus').textContent='Idea kept in Honey Pot.';
+  };
+  $('tdRestForm').onsubmit=event => {
+    event.preventDefault();
+    const date=tdDay(),reason=$('tdRestReason').value;
+    if(date>careerToday()||!reason.trim()){$('tdRestStatus').textContent='Add a reason for rest on today or an earlier date.';return}
+    if(projectWrite(() => tdSetRest(date,reason),$('tdRestStatus')))tdRenderHub();
+  };
+  $('tdRestUndo').onclick=() => {if(projectWrite(() => tdSetRest(tdDay(),'',true),$('tdRestStatus')))tdRenderHub()};
+  $('tdDialogCancel').onclick=() => $('tdDialog').close();
+  $('tdDialogForm').onsubmit=event => {
+    event.preventDefault();
+    const error=tdOperation(new FormData(event.currentTarget));
+    if(error){$('tdDialogStatus').textContent=error;return}
+    $('tdDialog').close();render();
+  };
+  $('tdAddAction').onclick=() => {
+    const date=tdDay(),monday=actionWeek(date);
+    tdDialog('One action worth making room for.',planField('What will I finish or move forward?','title','','text',true)+wpAreaField()+
+      '<label class="field"><span>What counts as done? (optional)</span><textarea name="done" rows="2"></textarea></label><p class="td-small">Planned for '+esc(date)+'. It will appear in this week’s Plan.</p>',fields => {
+        const values={...Object.fromEntries(fields),date};
+        try{wpTaskValues(monday,values)}catch(error){return error.message}
+        return projectWrite(() => wpApplyTask(monday,values),$('tdDialogStatus')) ? '' : $('tdDialogStatus').textContent;
+      },'Keep this action');
+  };
+  $('v-today').addEventListener('change',event => {
+    const input=event.target,date=tdDay();
+    if(input.dataset.tdHabit){
+      const done=input.checked;
+      if(!projectWrite(() => tdHabitCheck(input.dataset.tdHabit,date,done),$('tdActionStatus'))){input.checked=!done;return}
+      tdRenderHub();
+      [...$('tdHabits').querySelectorAll('input')].find(item => item.dataset.tdHabit===input.dataset.tdHabit)?.focus({preventScroll:true});
+    }
+    if(input.dataset.tdTask){
+      const task=tdScheduledTasks().find(item => item.id===input.dataset.tdTask);
+      if(!task)return;
+      input.checked=task.status==='Completed';tdTaskResult(task,task.status==='Completed');
+    }
+  });
+  $('v-today').addEventListener('click',event => {
+    const button=event.target.closest('button');if(!button)return;
+    if(button.dataset.tdPlanTask){planDate=tdDay();goto('weekAhead')}
+    if(button.dataset.tdProgress){
+      const task=tdScheduledTasks().find(item => item.id===button.dataset.tdProgress);if(!task)return;
+      tdDialog('Keep the action I took.','<p>'+esc(task.Title)+'</p><label class="field"><span>What did I actually do or advance?</span><textarea name="evidence" rows="3" required>'+esc(task.evidence || '')+'</textarea></label>',fields => saveCommitmentOutcome(task.id,'In progress',fields.get('evidence'),''),'Save progress');
+    }
+    if(button.dataset.tdCare){
+      const care=button.dataset.tdCare;
+      if(care==='study'){tdOpenStudy();return}
+      if(care==='outside'){goto('experience');return}
+      const date=tdDay();goto('health');$('healthDate').value=date;$('healthMealDate').value=date;
+      $(care==='meals' ? 'healthMealTitle' : 'healthType').scrollIntoView({block:'center',behavior:'smooth'});
+    }
+  });
+  window.addEventListener('beforeunload',event => {if(tdPending.size||tdIdeaPending!==undefined){event.preventDefault();event.returnValue=''}});
+}
+
+function renderEarlierToday(){
   $('dayName').textContent=dateStr(days[selected]);
   $('phase').textContent='Day '+(selected+1)+' of 75 · '+phase(selected);
   $('prev').disabled=selected===0;
@@ -744,6 +1135,7 @@ function renderToday(){
   bindProjectWriting('assignments');
 }
 function chooseDay(index){
+  if(!Number.isInteger(index)||index<0||index>=days.length)return false;
   if(selected!==index){
     if($('priorityTitle').value.trim()&&!confirm('Change days and discard this unsaved priority edit?'))return false;
     selected=index;
@@ -751,6 +1143,7 @@ function chooseDay(index){
     resetPriorityForm();
     $('legacyDaily').open=false;
   }
+  tdDate=actionDate(days[index]);
   return true;
 }
 function initToday(){
@@ -1222,7 +1615,7 @@ function actionData(){return data.actionSystem||{direction:{},weeks:{},commitmen
 function actionSave(change,status){const before=JSON.stringify(data);try{if(!data.actionSystem)data.actionSystem={direction:{},weeks:{},commitments:[],reviews:[],decisions:[]};change(data.actionSystem);save();if(status)$(status).textContent='Saved on this device. Cloud status appears above.';return true}catch(e){data=JSON.parse(before);if(status)$(status).textContent='Unable to save. Copy your writing before closing.';return false}}
 function actionDate(d){return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
 function actionWeek(date){const d=new Date(date+'T12:00:00');d.setDate(d.getDate()-((d.getDay()+6)%7));return actionDate(d)}
-function actionSelected(){return actionDate(days[selected])}
+function actionSelected(){return view==='today' ? tdDay() : actionDate(days[selected])}
 function actionId(){return Date.now().toString(36)+Math.random().toString(36).slice(2)}
 const actionFields=['Title','Area','Done','Block','Due','Trade','Source'];
 function actionClear(){if(data.actionSystem?.drafts?.[actionSelected()])actionSave(a=>delete a.drafts[actionSelected()]);actionFields.forEach(k=>$('commit'+k).value='');$('commitArea').selectedIndex=0;$('commitId').value=''}
@@ -1264,7 +1657,8 @@ function saveCommitmentOutcome(id,status,evidence,correction) {
 function renderActionLists(){const a=actionData(),date=actionSelected();if(view==='today')renderPriorityList();$('commitmentList').innerHTML=a.commitments.filter(c=>c.date===date).map(actionCard).join('')||'<div class="empty">No personal commitments saved for this day.</div>';bindActionCards('commitmentList');
 const week=actionWeek($('accountWeek').value||careerToday()),rows=a.commitments.filter(c=>actionWeek(c.date)===week);$('accountSummary').textContent='Week beginning '+week+' · '+rows.length+' commitments · '+rows.filter(c=>c.status==='Completed').length+' completed · '+rows.filter(c=>!['Completed','Stopped'].includes(c.status)).length+' unfinished · '+rows.filter(c=>c.status==='Stopped').length+' stopped. Outcomes do not change your original daily check-ins.';$('accountCommitments').innerHTML=rows.map(actionCard).join('')||'<p class="muted small">No commitments for this week.</p>';bindActionCards('accountCommitments');renderWeekActivity(week,rows);
 $('honestReviewHistory').innerHTML=a.reviews.filter(r=>r.week===week).slice().reverse().map(r=>'<details class="project"><summary>Weekly review · '+esc(r.created)+'</summary>'+Object.entries(r.answers).map(([k,v])=>'<p style="white-space:pre-wrap"><strong>'+esc(k)+':</strong> '+esc(v)+'</p>').join('')+'<p class="small">At this review: '+r.snapshot.filter(c=>c.status==='Completed').length+' of '+r.snapshot.length+' commitments completed.</p></details>').join('');
-$('decisionHistory').innerHTML=a.decisions.slice().reverse().map(r=>'<details class="project"><summary>Decision experiment · '+esc(r.created)+'</summary>'+Object.entries(r.answers).map(([k,v])=>'<p style="white-space:pre-wrap"><strong>'+esc(k)+':</strong> '+esc(v)+'</p>').join('')+'</details>').join('');}
+$('decisionHistory').innerHTML=a.decisions.slice().reverse().map(r=>'<details class="project"><summary>Decision experiment · '+esc(r.created)+'</summary>'+Object.entries(r.answers).map(([k,v])=>'<p style="white-space:pre-wrap"><strong>'+esc(k)+':</strong> '+esc(v)+'</p>').join('')+'</details>').join('');  if(view==='today')tdRenderHub();
+}
 let actionFormDate='';
 function renderActionSystem(){const date=actionSelected();if(actionFormDate!==date){actionLoadForms();actionFields.forEach(k=>$('commit'+k).value='');$('commitArea').selectedIndex=0;$('commitId').value='';const draft=actionData().drafts?.[date];if(draft){actionFields.forEach(k=>$('commit'+k).value=draft[k]||'');$('commitId').value=draft.id||'';$('commitmentFormStatus').textContent='Your saved draft is restored. Save commitment when it is ready.'}actionFormDate=date}renderActionLists()}
 function initActionSystem(){
@@ -2925,7 +3319,7 @@ function initWeekAhead() {
   });
 }
 
-initWeekAhead();initWeeklyPlan();initLiving();renderNav();initToday();$('openDay').onclick=()=>goto('today');initCareer();$('passportAdd').onclick=()=>{let place=$('passportPlace').value.trim(),date=$('passportDate').value,video=$('passportVideo').value.trim(),cost=$('passportCost').value;if(!place||!date){alert('Enter a place and date visited.');return}if(video&&!safeUrl(video)){alert('Use a valid YouTube URL or leave the link blank.');return}if(cost!==''&&(!Number.isFinite(Number(cost))||Number(cost)<0)){alert('Enter a valid non-negative outing cost.');return}data.passport=data.passport||[];data.passport.push({place,date,type:$('passportType').value,story:$('passportStory').value.trim(),shot:$('passportShot').value.trim(),video,photo:$('passportPhoto').value.trim(),cost});save();['passportPlace','passportDate','passportStory','passportShot','passportVideo','passportPhoto','passportCost'].forEach(id=>$(id).value='');renderExperience()};$('substackAdd').onclick=()=>{const url=$('substackUrl').value.trim();if(url){try{const u=new URL(url);if(u.protocol!=='https:'&&u.protocol!=='http:')throw Error('invalid')}catch(e){alert('Enter a valid http or https post URL.');return}}if(!Array.isArray(data.substackPosts))data.substackPosts=[];addRecord('substackPosts',{title:'substackTitle',stage:'substackStage',note:'substackNote',url:'substackUrl'})};$('podAdd').onclick=()=>addRecord('podcasts',{title:'podTitle',note:'podNote',stage:'podStage'});$('filmAdd').onclick=()=>{if($('filmUrl').value.trim()&&!safeUrl($('filmUrl').value.trim())){alert('Enter a valid YouTube URL or leave it blank.');return}addRecord('films',{title:'filmTitle',url:'filmUrl',stage:'filmStage'})};document.querySelectorAll('[data-cur]').forEach(b=>b.onclick=()=>{currency=b.dataset.cur;renderMoney()});$('billAdd').onclick=()=>{let title=$('billName').value.trim(),due=$('billDue').value,raw=$('billAmount').value,amount=Number(raw);if(!title||!due||raw===''||!Number.isFinite(amount)||amount<0){alert('Enter a bill name, expected amount and due date.');return}data.obligations.push({title,due,amount,currency,frequency:$('billFrequency').value,status:$('billStatus').value});save();$('billName').value='';$('billDue').value='';$('billAmount').value='';renderBills()};$('finType').addEventListener('change',()=>{$('finHelp').textContent=$('finType').value==='trade'?'Trading gains and losses are always saved in USD, regardless of the selected currency tab. Enter a negative number for a realized loss.':'Debt totals combine BBD and USD with a clearly displayed conversion. Use matching debt names for balances and repayments.'});$('finAdd').onclick=()=>{let amount=Number($('finAmount').value),title=$('finLabel').value.trim(),type=$('finType').value;if(!title||!$('finAmount').value||!Number.isFinite(amount)||((type!=='trade')&&amount<0)){alert('Enter a description and valid amount. Use a negative amount only for a realized trading loss.');return}data.fin.push({title,amount,type,currency:type==='trade'?'USD':currency,created:new Date().toISOString()});save();$('finLabel').value='';$('finAmount').value='';renderMoney()};document.querySelectorAll('[data-note]').forEach(el=>el.addEventListener('input',()=>{data.notes[el.dataset.note]=el.value;save()}));function downloadRecords(records,suffix=''){
+initWeekAhead();initWeeklyPlan();initLiving();renderNav();initToday();initTodayHub();$('openDay').onclick=()=>goto('today');initCareer();$('passportAdd').onclick=()=>{let place=$('passportPlace').value.trim(),date=$('passportDate').value,video=$('passportVideo').value.trim(),cost=$('passportCost').value;if(!place||!date){alert('Enter a place and date visited.');return}if(video&&!safeUrl(video)){alert('Use a valid YouTube URL or leave the link blank.');return}if(cost!==''&&(!Number.isFinite(Number(cost))||Number(cost)<0)){alert('Enter a valid non-negative outing cost.');return}data.passport=data.passport||[];data.passport.push({place,date,type:$('passportType').value,story:$('passportStory').value.trim(),shot:$('passportShot').value.trim(),video,photo:$('passportPhoto').value.trim(),cost});save();['passportPlace','passportDate','passportStory','passportShot','passportVideo','passportPhoto','passportCost'].forEach(id=>$(id).value='');renderExperience()};$('substackAdd').onclick=()=>{const url=$('substackUrl').value.trim();if(url){try{const u=new URL(url);if(u.protocol!=='https:'&&u.protocol!=='http:')throw Error('invalid')}catch(e){alert('Enter a valid http or https post URL.');return}}if(!Array.isArray(data.substackPosts))data.substackPosts=[];addRecord('substackPosts',{title:'substackTitle',stage:'substackStage',note:'substackNote',url:'substackUrl'})};$('podAdd').onclick=()=>addRecord('podcasts',{title:'podTitle',note:'podNote',stage:'podStage'});$('filmAdd').onclick=()=>{if($('filmUrl').value.trim()&&!safeUrl($('filmUrl').value.trim())){alert('Enter a valid YouTube URL or leave it blank.');return}addRecord('films',{title:'filmTitle',url:'filmUrl',stage:'filmStage'})};document.querySelectorAll('[data-cur]').forEach(b=>b.onclick=()=>{currency=b.dataset.cur;renderMoney()});$('billAdd').onclick=()=>{let title=$('billName').value.trim(),due=$('billDue').value,raw=$('billAmount').value,amount=Number(raw);if(!title||!due||raw===''||!Number.isFinite(amount)||amount<0){alert('Enter a bill name, expected amount and due date.');return}data.obligations.push({title,due,amount,currency,frequency:$('billFrequency').value,status:$('billStatus').value});save();$('billName').value='';$('billDue').value='';$('billAmount').value='';renderBills()};$('finType').addEventListener('change',()=>{$('finHelp').textContent=$('finType').value==='trade'?'Trading gains and losses are always saved in USD, regardless of the selected currency tab. Enter a negative number for a realized loss.':'Debt totals combine BBD and USD with a clearly displayed conversion. Use matching debt names for balances and repayments.'});$('finAdd').onclick=()=>{let amount=Number($('finAmount').value),title=$('finLabel').value.trim(),type=$('finType').value;if(!title||!$('finAmount').value||!Number.isFinite(amount)||((type!=='trade')&&amount<0)){alert('Enter a description and valid amount. Use a negative amount only for a realized trading loss.');return}data.fin.push({title,amount,type,currency:type==='trade'?'USD':currency,created:new Date().toISOString()});save();$('finLabel').value='';$('finAmount').value='';renderMoney()};document.querySelectorAll('[data-note]').forEach(el=>el.addEventListener('input',()=>{data.notes[el.dataset.note]=el.value;save()}));function downloadRecords(records,suffix=''){
   const backup={app:'woman-in-progress',version:3,exported:new Date().toISOString(),data:records};
   const blob=new Blob([JSON.stringify(backup,null,2)],{type:'application/json'});
   const url=URL.createObjectURL(blob);
@@ -3227,11 +3621,25 @@ note.oninput=()=>{
   if(noteDrafts.get(r.id)===value)noteDrafts.delete(r.id);
   msg.textContent=noteDrafts.has(r.id)?'New edits are unsaved.':'Note saved.';
 }catch(e){msg.textContent='Unable to save note: '+e.message}};const download=document.createElement('a');download.className='btn outline';download.href=url;download.download=r.name;download.textContent='Download original';const del=document.createElement('button');del.className='btn outline';del.textContent='Remove';del.onclick=async()=>{if(!confirm('Remove this uploaded file and its note?'))return;try{await remove(r.id);noteDrafts.delete(r.id);await render()}catch(e){msg.textContent='Unable to remove: '+e.message}};buttons.append(save,download,del);box.append(buttons,msg);return box}
+// A read-only preview of an existing private upload. No media is copied or rewritten.
+let todayPreviewURL='';
+function renderTodayMediaPreview(rows) {
+  const image=$('tdVisualPhoto'),title=$('tdVisualTitle');
+  if(!image||!title)return;
+  const row=rows.find(item => item.type.startsWith('image/'));
+  if(todayPreviewURL)URL.revokeObjectURL(todayPreviewURL);
+  todayPreviewURL='';
+  if(!row){image.hidden=true;image.removeAttribute('src');title.textContent='My visual collection';return}
+  todayPreviewURL=URL.createObjectURL(row.blob);
+  image.src=todayPreviewURL;image.alt=row.name;image.hidden=false;
+  title.textContent=visualName(row.name);
+}
+
 async function render(){
 let rows=[];
 try{rows=(await all()).sort((a,b)=>b.created.localeCompare(a.created))}
 catch(error){status('Media storage unavailable: '+error.message)}
-urls.forEach(u=>URL.revokeObjectURL(u));urls=[];visualRenderGallery(rows);document.querySelectorAll('[data-media-idea]').forEach(article=>{let area=article.querySelector('.media-area');if(!area){area=document.createElement('div');area.className='media-area';article.append(area)}area.replaceChildren();const label=document.createElement('label');label.className='field';const span=document.createElement('span');span.textContent='Attach photos or videos to this idea';const input=document.createElement('input');input.type='file';input.accept='image/*,video/*';input.multiple=true;input.onchange=async()=>{await upload([...input.files],article.dataset.mediaIdea);input.value=''};label.append(span,input);const feedback=document.createElement('p');
+urls.forEach(u=>URL.revokeObjectURL(u));urls=[];visualRenderGallery(rows);renderTodayMediaPreview(rows);document.querySelectorAll('[data-media-idea]').forEach(article=>{let area=article.querySelector('.media-area');if(!area){area=document.createElement('div');area.className='media-area';article.append(area)}area.replaceChildren();const label=document.createElement('label');label.className='field';const span=document.createElement('span');span.textContent='Attach photos or videos to this idea';const input=document.createElement('input');input.type='file';input.accept='image/*,video/*';input.multiple=true;input.onchange=async()=>{await upload([...input.files],article.dataset.mediaIdea);input.value=''};label.append(span,input);const feedback=document.createElement('p');
 feedback.className='small muted';
 feedback.setAttribute('role','status');
 feedback.dataset.attachmentStatus=article.dataset.mediaIdea;
@@ -3286,6 +3694,7 @@ if('serviceWorker' in navigator&&location.protocol==='https:'){
   navigator.serviceWorker.register('./service-worker.js',{scope:'./'}).catch(()=>{});
 }
 </script></body></html>
+
 
 
 
