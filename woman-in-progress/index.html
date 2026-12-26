@@ -2393,9 +2393,11 @@ function initCloudMorning(){
   async function write(kind,payload){
     for(let attempt=0;attempt<3;attempt++){
       const revision=revisions[kind]||0;
-      const rows=revision
-        ? await request(table+'?kind=eq.'+kind+'&revision=eq.'+revision,'PATCH',{revision:revision+1,payload})
-        : await request(table,'POST',{kind,revision:1,payload});
+      let rows;
+      try{rows=revision
+        ? await request(table+'?kind=eq.'+kind+'&revision=eq.'+revision+'&select=revision','PATCH',{revision:revision+1,payload})
+        : await request(table+'?select=revision','POST',{kind,revision:1,payload});
+      }catch(error){if(revision||error.status!==409)throw error;rows=[]}
       if(rows.length===1){
         revisions[kind]=rows[0].revision;
         bases[kind]=JSON.parse(JSON.stringify(payload));
@@ -2444,7 +2446,7 @@ function initCloudMorning(){
         }catch(error){dirty.add(kind);persistPending();throw error}
       }
       if(!dirty.size)localStorage.removeItem(pendingKey);
-      status.textContent='Saved to Supabase.';
+      status.textContent=dirty.size ? 'Newer changes are waiting to sync…' : 'All entries, photos & videos saved to your cloud diary.';
     }catch(error){
       failed=true;
       retry.hidden=false;
@@ -2526,7 +2528,7 @@ function initCloudMorning(){
       if(!navigator.onLine&&!cached)throw Error('Open this diary online once before using it offline.');
       const states=navigator.onLine
         ? await request(table+'?select=kind,revision,payload')
-        : ['records','media'].map(kind=>({kind,revision:cached.revisions[kind],payload:kind==='records'?{app:'woman-in-progress',version:3,data:cached.data}:cached.media}));
+        : ['records','media'].map(kind=>({kind,revision:cached.revisions[kind],payload:cached.bases?.[kind] ?? (kind==='records'?{app:'woman-in-progress',version:3,data:cached.data}:cached.media)}));
       const existing=new Map(states.map(row=>[row.kind,row]));
       for(const kind of ['records','media']){
         const row=existing.get(kind);
@@ -2552,7 +2554,7 @@ function initCloudMorning(){
       const receivedRecords=existing.get('records').payload;
       if(receivedRecords.app!=='woman-in-progress'||!receivedRecords.data||typeof receivedRecords.data!=='object')throw Error('The cloud records file is invalid.');
       if(pending&&pending.user_id!==user.id)throw Error('This browser has pending edits for another account. Export them before continuing.');
-      if(pending&&navigator.onLine){
+      if(pending){
         if(!cached)throw Error('Unsynced edits need recovery. Export your local records and media before continuing.');
         const localRecords={app:'woman-in-progress',version:3,data};
         const localMedia=await $('mediaImport').exportDiaryMedia();
@@ -2624,22 +2626,29 @@ function initCloudMorning(){
     if(!ownerId||busy||dirty.size||document.hidden||cloudEditorActive())return;
     busy=true;
     try{
-      const rows=await request(table+'?select=kind,revision,payload');
+      // Check revision markers before fetching changed records or photos.
+      const markers=await request(table+'?select=kind,revision');
+      const changed=[];
+      for(const marker of markers){
+        if(revisions[marker.kind]===marker.revision)continue;
+        const rows=await request(table+'?kind=eq.'+marker.kind+'&select=kind,revision,payload');
+        if(rows.length!==1)throw Error('Cannot find the latest cloud diary.');
+        changed.push(rows[0]);
+      }
       if(dirty.size||cloudEditorActive())return;
-      let changed=false;
-      for(const row of rows){
-        if(revisions[row.kind]===row.revision)continue;
+      for(const row of changed){
         if(row.kind==='records'){
+          if(row.payload?.app!=='woman-in-progress'||!row.payload.data||Array.isArray(row.payload.data))throw Error('The cloud records file is invalid.');
           data={...blank(),...row.payload.data};
           localStorage.setItem(KEY,JSON.stringify(data));
-        }else await $('mediaImport').restoreDiaryMedia(row.payload,false,true);
+        }else if(row.kind==='media')await $('mediaImport').restoreDiaryMedia(row.payload,false,true);
+        else continue;
         revisions[row.kind]=row.revision;
         bases[row.kind]=row.payload;
-        changed=true;
       }
-      if(changed){render();await queueLocal();status.textContent='Updated from Supabase.'}
+      if(changed.length){render();await queueLocal();status.textContent='Updated from your cloud diary.'}
     }catch(error){status.textContent='Cloud refresh unavailable. Your local copy is available.'}
-    finally{busy=false}
+    finally{busy=false;if(dirty.size)schedule()}
   }
   window.addEventListener('focus',refreshCloud);
   setInterval(refreshCloud,30000);
