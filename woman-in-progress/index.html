@@ -846,7 +846,15 @@ body.life-areas-open .section-nav button{font-size:11px;padding:9px 0}
 <div class="card"><h3>Media backup</h3><p>Includes uploaded photos, videos, captions and Honey Pot attachments.</p><div class="buttons"><button class="btn outline" id="mediaExport">Export media backup</button><label class="btn outline file-button">Restore media backup<input id="mediaImport" type="file" accept="application/json"></label></div><p id="mediaBackupStatus" class="small muted" role="status"></p></div><p class="small muted">Backups contain private information. Keep them somewhere secure. Local file copies may have separate browser storage.</p></section><section class="view la-page" id="v-areas" aria-labelledby="laHeading"><div class="la-edition"><span>Woman in progress / Life Areas</span><span>A life I’m making my own</span></div><header class="la-cover"><p class="la-kicker">CARE. STABILITY. WORK. DISCOVERY.</p><h2 id="laHeading" tabindex="-1">Life Areas<span>.</span></h2><p>The parts of my life I’m caring for, creating and making my own.</p></header><div id="areaCards" class="la-area-grid"></div><details class="la-earlier"><summary>Earlier workspaces &amp; saved records</summary><p>All your earlier pages are still available here.</p><div class="la-links"><button type="button" data-go="career">Paid job &amp; earlier opportunity records ↗</button><button type="button" data-go="future">Earlier independence plans ↗</button><button type="button" data-go="skills">Earlier skills &amp; creative projects ↗</button><button type="button" data-go="projects">My wardrobe &amp; Living Edit ↗</button></div></details></section>
 <section class="view la-page" id="v-work" aria-labelledby="laWorkHeading"><div class="la-edition"><span>Life Areas / My Work</span><span>What I’m bringing into the world</span></div><header class="la-cover"><p class="la-kicker">THE WORK I’M CREATING</p><h2 id="laWorkHeading" tabindex="-1">My Work<span>.</span></h2><p>Two brands. Their own direction, projects and room to grow.</p></header><div id="laBrands" class="la-brand-grid"></div><details class="la-earlier"><summary>Earlier business &amp; opportunity records</summary><p>Your saved prospects, proposals, projects and job records remain in their original workspace.</p><button type="button" class="la-link" data-go="career">Open those saved records ↗</button><button type="button" class="la-link" data-go="skills">Earlier service &amp; creative projects ↗</button></details></section>
 <section class="view la-page" id="v-brand" aria-labelledby="laBrandHeading"><div class="la-edition"><span>Life Areas / My Work</span><button type="button" class="la-link" data-go="work">Both brands ↗</button></div><header class="la-cover"><p class="la-kicker" id="laBrandKicker"></p><h2 id="laBrandHeading" tabindex="-1"></h2><p id="laBrandIntro"></p></header><div class="la-work-spread"><div><section class="la-writing"><h3>The direction I’m choosing.</h3><label class="field"><span>What am I building with this brand?</span><textarea id="laDirection" rows="3" placeholder="My intention, in my own words…"></textarea></label><label class="field"><span>My next meaningful milestone</span><input type="text" id="laMilestone" placeholder="A result I want to work toward"></label><details><summary>Working notes</summary><label class="field"><span>Thoughts, decisions and things I’m figuring out</span><textarea id="laBrandNotes" rows="5"></textarea></label></details><p id="laBrandStatus" class="la-status" role="status"></p></section><section class="la-section"><div class="la-section-head"><h3>Projects taking shape.</h3><button type="button" class="btn" id="laProjectAdd">+ Add a project</button></div><label class="la-archive-toggle"><input type="checkbox" id="laProjectArchived"> Show projects put aside</label><div id="laProjects"></div></section></div><aside><section class="la-side"><p class="la-kicker">ACTION &amp; EVIDENCE</p><h3>The steps I’ve chosen.</h3><div id="laBrandActions"></div><button type="button" class="la-link" id="laBrandPlan">Choose a next step in Plan ↗</button></section><section class="la-side"><p class="la-kicker">IDEAS TO RETURN TO</p><h3>From my Honey Pot.</h3><p class="la-small">Ideas tagged for this brand appear here.</p><div id="laBrandIdeas"></div><button type="button" class="la-link" data-go="honey">Open Honey Pot ↗</button></section></aside></div></section>
-<section class="view la-page" id="v-world" aria-labelledby="laWorldHeading"><div class="la-edition"><span>Life Areas / My World</span><span>Curiosity. Pleasure. Expression.</span></div><header class="la-cover"><p class="la-kicker">A LIFE THAT FEELS LIKE MINE</p><h2 id="laWorldHeading" tabindex="-1">My World<span>.</span></h2><p>What I read, where I go, what I try and what I make.</p></header><section class="la-world-intention"><label class="field"><span>What do I want more of in my life?</span><textarea id="laWorldDirection" rows="2" placeholder="Follow what interests me…"></textarea></label><p id="laWorldStatus" class="la-status" role="status"></p></section><div id="laWorldDoors" class="la-world-grid"></div><div class="la-links la-world-links"><button type="button" data-go="future">My earlier independence plans ↗</button><button type="button" data-go="skills">My earlier skill projects ↗</button><button type="button" data-go="journal">My visual collection ↗</button></div></section>
+<section class="view la-page" id="v-world" aria-labelledby="laWorldHeading"><div class="la-edition"><span>Life Areas / My World</span><span>Curiosity. Pleasure. Expression.</span></div><header class="la-cover"><p class="la-kicker">A LIFE THAT FEELS LIKE MINE</p><h2 id="laWorldHeading" tabindex="-1">My World<span>.</span></h2><p>What I read, where I go, what I try and what I make.</p></header><section class="la-world-intention"><label class="field"><span>What do I want more of in my life?</span><textarea id="laWorldDirection" rows="2" placeholder="Follow what interests me…"></textarea></label><p id="laWorldStatus" class="la-status" role="status"></p></section><section class="la-world-intention" id="tripShelf" style="display:block">
+<p class="la-kicker">MY TRAVEL DIARY</p><h3 style="font:normal 30px Georgia,serif;margin:8px 0">Places I’ve been</h3>
+<div style="display:flex;gap:12px;flex-wrap:wrap;align-items:end">
+<label class="field" style="flex:2 1 190px;min-width:0"><span>Trip or place</span><input id="tripName" maxlength="90" placeholder="Name this outing"></label>
+<label class="field" style="flex:1 1 145px;min-width:0"><span>Date visited</span><input id="tripDate" type="date" style="max-width:100%"></label>
+<button type="button" id="tripAdd" style="background:#793447;color:white;border:0;padding:14px 18px;border-radius:24px;cursor:pointer">＋ Add photos or videos</button>
+<input hidden style="display:none" type="file" id="tripFiles" accept="image/*,video/*" multiple></div>
+<p class="small" id="tripStatus" role="status">Choose several at once. Saved in your Visual Journal too. Tap a moment to add your story.</p>
+<div id="tripAlbums"></div></section><div id="laWorldDoors" class="la-world-grid"></div><div class="la-links la-world-links"><button type="button" data-go="future">My earlier independence plans ↗</button><button type="button" data-go="skills">My earlier skill projects ↗</button><button type="button" data-go="journal">My visual collection ↗</button></div></section>
 <section class="view la-page" id="v-beauty" aria-labelledby="laBeautyHeading"><div class="la-edition"><span>Life Areas / Beauty &amp; Maintenance</span><span>Care I choose for myself</span></div><header class="la-cover"><p class="la-kicker">FEELING CARED FOR</p><h2 id="laBeautyHeading" tabindex="-1">Beauty &amp;<br>Maintenance<span>.</span></h2><p>Skin, hair, nails, grooming and the little things I want to keep up with.</p></header><div class="la-beauty-bar"><button type="button" class="btn" id="laBeautyAdd">+ Add something to care for</button><button type="button" class="la-link" data-go="projects">My wardrobe &amp; personal style ↗</button><button type="button" class="la-link" id="laBeautyPlan">Make room in Plan ↗</button></div><label class="la-archive-toggle"><input type="checkbox" id="laBeautyArchived"> Show care records put aside</label><p id="laBeautyStatus" class="la-status" role="status"></p><div id="laBeautyRecords" class="la-beauty-grid"></div></section>
 <dialog id="laDialog" class="la-dialog" aria-labelledby="laDialogHeading"><form id="laDialogForm"><h3 id="laDialogHeading"></h3><div id="laDialogFields"></div><div class="buttons"><button type="submit" class="btn" id="laDialogSave">Save</button><button type="button" class="la-link" id="laDialogCancel">Cancel</button></div><p id="laDialogStatus" class="la-status" role="status"></p></form></dialog>
 <div class="footer">THE WOMAN IN PROGRESS · YOUR LIFE, IN MOTION.</div></div></main></div>
@@ -3914,10 +3922,59 @@ function visualCard(row) {
   return tile;
 }
 
+let tripKey=null;
+const tripGroup=r=>JSON.stringify([r.tripDate,r.tripName]);
+const viewerRows=()=>tripKey?visualRows.filter(r=>tripGroup(r)===tripKey):visualMatches(visualRows);
+const tripParams=new URLSearchParams(location.hash.slice(1));
+$('tripName').value=(tripParams.get('outing')||'').slice(0,90);
+const todayTrip=new Date();
+$('tripDate').value=tripParams.get('visited')||new Date(todayTrip-todayTrip.getTimezoneOffset()*60000).toISOString().slice(0,10);
+if(tripParams.has('outing'))window.addEventListener('load',()=>goto('world'),{once:true});
+$('tripAdd').onclick=()=>{
+ if(!$('tripName').value.trim()||!$('tripDate').value){$('tripStatus').textContent='Enter a place and date first.';return}
+ $('tripFiles').click();
+};
+$('tripFiles').onchange=async e=>{
+ const files=[...e.target.files],tripName=$('tripName').value.trim(),tripDate=$('tripDate').value;
+ e.target.value='';
+ if(!files.length||!tripName||!tripDate)return;
+ $('tripAdd').disabled=true;
+ let n=0;
+ try{
+ for(const file of files){
+ $('tripStatus').textContent='Saving '+(n+1)+' of '+files.length+'…';
+ if(!/^(image|video)\//.test(file.type))throw Error('Unsupported file: '+file.name);
+ await put({id:crypto.randomUUID(),idea:'',tripName,tripDate,name:file.name,type:file.type,blob:file,note:'',created:new Date().toISOString()});n++;
+ }
+ $('tripStatus').textContent=n+' saved to '+tripName+'. Tap a moment to add your story.';
+ }catch(err){$('tripStatus').textContent=n+' of '+files.length+' saved. '+err.message}
+ finally{$('tripAdd').disabled=false;await render()}
+};
+function showTrips(rows){
+ const root=$('tripAlbums');root.replaceChildren();
+ const groups=new Map();
+ for(const r of rows.filter(r=>r.tripName&&r.tripDate).sort((a,b)=>b.tripDate.localeCompare(a.tripDate))){
+ const key=tripGroup(r);
+ if(!groups.has(key)){
+ const heading=visualElement('h4','',r.tripName);
+ const more=visualElement('button','',new Date(r.tripDate+'T12:00:00').toLocaleDateString('en-GB',{dateStyle:'medium'})+' · Add more');
+ more.type='button';more.onclick=()=>{$('tripName').value=r.tripName;$('tripDate').value=r.tripDate;$('tripAdd').click()};
+ const grid=document.createElement('div');grid.style.cssText='display:grid;grid-template-columns:repeat(auto-fill,minmax(min(135px,100%),1fr));gap:9px;margin:12px 0 22px';
+ root.append(heading,more,grid);groups.set(key,grid);
+ }
+ const btn=visualElement('button','');btn.type='button';btn.style.cssText='position:relative;padding:0;border:0;overflow:hidden;aspect-ratio:1;cursor:pointer;border-radius:10px';
+ const video=r.type.startsWith('video/'),el=document.createElement(video?'video':'img');
+ const url=URL.createObjectURL(r.blob);visualURLs.push(url);
+ if(video){el.muted=true;el.playsInline=true;el.preload='metadata';const play=visualElement('span','','▶');play.style.cssText='position:absolute;bottom:8px;left:8px;background:#0009;color:white;padding:5px';btn.append(play)}else{el.loading='lazy';el.alt=r.name}
+ el.src=url;el.style.cssText='width:100%;height:100%;object-fit:cover;display:block';
+ btn.setAttribute('aria-label','Open '+r.name);btn.append(el);btn.onclick=()=>{tripKey=key;visualOpen(r.id)};groups.get(key).append(btn);
+ }
+}
 function visualRenderGallery(rows=visualRows) {
   visualRows = rows;
   visualURLs.forEach(url => URL.revokeObjectURL(url));
   visualURLs = [];
+  showTrips(rows);
   const matches = visualMatches(rows), gallery = $('journalGallery');
   gallery.replaceChildren();
   $('vjCount').textContent = matches.length === rows.length ? rows.length+' saved '+(rows.length === 1 ? 'moment' : 'moments') : matches.length+' of '+rows.length+' moments';
@@ -3937,7 +3994,7 @@ function visualOpen(id) {
   else media.alt = row.name;
   $('vjMedia').replaceChildren(media);
   $('vjTitle').textContent = visualName(row.name);
-  $('vjSource').textContent = row.idea ? (row.idea.startsWith('living-') ? 'FROM MY LIVING EDIT' : 'FROM MY HONEY POT') : 'MY VISUAL JOURNAL';
+  $('vjSource').textContent = row.tripName ? row.tripName+' · '+row.tripDate : row.idea ? (row.idea.startsWith('living-') ? 'FROM MY LIVING EDIT' : 'FROM MY HONEY POT') : 'MY VISUAL JOURNAL';
   $('vjReadNote').textContent = row.note || 'There’s room for the story behind this moment.';
   $('vjFilename').textContent = row.name;
   $('vjDownload').href = visualDialogURL;
@@ -3947,7 +4004,7 @@ function visualOpen(id) {
   $('vjEditLabel').textContent = row.note ? 'Edit my words' : 'Add my words';
   $('vjEdit').open = noteDrafts.has(id);
   $('vjNoteStatus').textContent = noteDrafts.has(id) ? 'Your unsaved words are still here. Save note to keep them.' : '';
-  const matches = visualMatches(visualRows), index = matches.findIndex(item => item.id === id);
+  const matches = viewerRows(), index = matches.findIndex(item => item.id === id);
   $('vjPosition').textContent = (index+1)+' / '+matches.length+' moments';
   $('vjPrevious').disabled = index <= 0;
   $('vjNext').disabled = index < 0 || index >= matches.length-1;
@@ -3979,7 +4036,7 @@ function initVisualJournal() {
   });
   $('vjSearch').oninput = event => {visualQuery=event.target.value;visualRenderGallery()};
   $('vjClose').onclick = () => $('vjDialog').close();
-  $('vjDialog').addEventListener('close', () => {
+  $('vjDialog').addEventListener('close', () => {tripKey=null;
     const id = visualSelectedId;
     $('vjMedia').replaceChildren();
     if (visualDialogURL) URL.revokeObjectURL(visualDialogURL);
@@ -3990,7 +4047,7 @@ function initVisualJournal() {
     }).catch(error => status('Unable to refresh the gallery: '+error.message));
   });
   for (const [button,offset] of [['vjPrevious',-1],['vjNext',1]]) $(button).onclick = () => {
-    const matches = visualMatches(visualRows), index = matches.findIndex(row => row.id === visualSelectedId);
+    const matches = viewerRows(), index = matches.findIndex(row => row.id === visualSelectedId);
     const next = matches[index+offset];
     if (next) visualOpen(next.id);
   };
@@ -4076,7 +4133,7 @@ $('mediaExport').onclick=async()=>{if(busy)return;busy=true;status('Preparing me
 async function restoreDiaryMedia(backup,ask=true,replace=false){
 if(busy)throw Error('Please wait for the current media operation.');
 busy=true;
-try{if(backup.app!=='woman-progress-media'||!Array.isArray(backup.items))throw Error('Not a media backup');const rows=backup.items.map(r=>{if(typeof r.id!=='string'||typeof r.name!=='string'||typeof r.created!=='string'||!/^image\/|^video\//.test(r.type)||typeof r.file!=='string')throw Error('Invalid media entry');const match=r.file.match(/^data:([^;,]+);base64,([A-Za-z0-9+/=\r\n]*)$/);if(!match||match[1]!==r.type)throw Error('Invalid media data');const raw=atob(match[2]);return {id:r.id,name:r.name,type:r.type,created:r.created,idea:typeof r.idea==='string'?r.idea:'',note:typeof r.note==='string'?r.note:'',blob:new Blob([Uint8Array.from(raw,c=>c.charCodeAt(0))],{type:r.type})}});if(ask&&!confirm('Restore '+rows.length+' files? Existing files and their notes will be kept.'))return null;
+try{if(backup.app!=='woman-progress-media'||!Array.isArray(backup.items))throw Error('Not a media backup');const rows=backup.items.map(r=>{if(typeof r.id!=='string'||typeof r.name!=='string'||typeof r.created!=='string'||!/^image\/|^video\//.test(r.type)||typeof r.file!=='string')throw Error('Invalid media entry');const match=r.file.match(/^data:([^;,]+);base64,([A-Za-z0-9+/=\r\n]*)$/);if(!match||match[1]!==r.type)throw Error('Invalid media data');const raw=atob(match[2]);return {id:r.id,name:r.name,type:r.type,created:r.created,tripName:typeof r.tripName==='string'?r.tripName:'',tripDate:typeof r.tripDate==='string'?r.tripDate:'',idea:typeof r.idea==='string'?r.idea:'',note:typeof r.note==='string'?r.note:'',blob:new Blob([Uint8Array.from(raw,c=>c.charCodeAt(0))],{type:r.type})}});if(ask&&!confirm('Restore '+rows.length+' files? Existing files and their notes will be kept.'))return null;
 let added=0,skipped=0;
 await transaction('readwrite',store=>{
 if(replace)store.clear();
