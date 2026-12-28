@@ -615,6 +615,10 @@ body.life-areas-open .section-nav button{font-size:11px;padding:9px 0}
 .trip-picker{width:min(850px,92vw);max-height:88vh;box-sizing:border-box;border:1px solid #d4bcc5;padding:24px;color:#713447;background:#fff}.trip-picker::backdrop{background:#35162299}.trip-picker header,.trip-picker footer{display:flex;gap:16px;align-items:center;justify-content:space-between;flex-wrap:wrap}.trip-picker header h3{font:600 32px/1.05 'Archivo Narrow',sans-serif;margin:8px 0}.trip-picker-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin:20px 0}.trip-pick{display:block;position:relative;padding:8px;border:1px solid #ded3d6;cursor:pointer;min-width:0}.trip-pick:has(input:checked){outline:2px solid #793447;background:#faf3f5}.trip-pick input{position:absolute;top:15px;left:15px;width:22px;height:22px;accent-color:#793447;z-index:1}.trip-pick img,.trip-pick video{width:100%;height:130px;object-fit:cover;display:block}.trip-pick span{display:block;font-size:12px;margin-top:8px;overflow-wrap:anywhere}.trip-picker footer{position:sticky;bottom:-24px;background:#fff;border-top:1px solid #ded3d6;padding:14px 0}.trip-picker footer p{font-size:13px;margin:0}
 @media(max-width:650px){.trip-compose{grid-template-columns:minmax(0,1fr);padding:16px}.trip-covers{gap:20px;grid-template-columns:minmax(0,1fr)}.trip-cover img,.trip-cover video{height:240px}.trip-photo-grid,.trip-picker-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.trip-photo-grid img,.trip-photo-grid video{height:160px}.trip-picker{padding:16px}.trip-picker footer{bottom:-16px}.trip-pick img,.trip-pick video{height:110px}.trip-topline{align-items:flex-start}.trip-topline .la-kicker{max-width:200px}}
 
+</style><style>
+.la-care-media{margin:0 0 20px}.la-care-photos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:0 0 14px}.la-care-photo-open{display:block;padding:0;border:0;background:#faf4f6;cursor:pointer;min-width:0}.la-care-photo-open img{display:block;width:100%;height:86px;object-fit:cover}.la-care-cover{grid-column:1/-1}.la-care-cover img{height:auto;max-height:420px;object-fit:contain}.la-care-add{font-size:12px!important;min-height:40px!important;padding:9px 12px!important;cursor:pointer}.la-care-photo-field input{width:100%;font:inherit;padding:12px 0}.la-care-photo-field small{font-size:12px;line-height:1.5;color:#75676d}.la-care-photo-preview{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.la-care-photo-preview img{display:block;width:100%;height:160px;object-fit:contain;background:#faf4f6}.la-dialog[open]{max-height:90dvh;overflow:auto}.la-care-photo-open:focus-visible{outline:2px solid #793447;outline-offset:3px}
+@media(max-width:680px){.la-care-cover img{max-height:390px}.la-care-photo-preview img{height:135px}}
+
 </style></head><body><div class="app"><aside class="sidebar"><div class="logo">The Woman<br><em>in Progress.</em></div><div class="subtitle">75 DAYS OF BECOMING</div><nav class="nav" id="nav" aria-label="Main sections"></nav><div class="foot">OCT 25, 2026 — JAN 7, 2027<p>A life built through action, not perfection.</p></div></aside><main><nav class="mobile" id="mobile" aria-label="Main sections"></nav><header class="hero"><div class="hero-inner"><div class="eyebrow">THE WOMAN IN PROGRESS</div><h1 id="heroTitle" tabindex="-1">Today</h1><p id="heroText">Make a little room for what matters.</p></div></header><div class="container"><nav class="tabs section-nav" id="sectionNav" aria-label="Within this section" hidden></nav>
 <div id="laTrail" hidden></div><section class="view active" id="v-today" aria-labelledby="tdHeading">
   <div class="td-edition"><span>Woman in progress / My daily hub</span><span id="tdEditionDate"></span></div>
@@ -1030,7 +1034,7 @@ function renderLifeAreaCards() {
 
 function laRecordHTML(row,kind) {
   const archive=row.archived;
-  return '<article class="la-record"><p class="la-kicker">'+esc(kind==='projects' ? row.status : row.category+' / '+row.kind)+(archive ? ' / PUT ASIDE' : '')+'</p><h4>'+esc(row.title)+'</h4>'+
+  return '<article class="la-record">'+(kind==='beauty'?'<div class="la-care-media" data-beauty-media="'+esc(row.id)+'" data-beauty-title="'+esc(row.title)+'"></div>':'')+'<p class="la-kicker">'+esc(kind==='projects' ? row.status : row.category+' / '+row.kind)+(archive ? ' / PUT ASIDE' : '')+'</p><h4>'+esc(row.title)+'</h4>'+
     (row.date ? '<p class="la-small">'+(kind==='projects' ? 'Target date: ' : 'Planned date: ')+esc(row.date)+'</p>' : '')+
     (row.rhythm ? '<p class="la-small">'+esc(row.rhythm)+'</p>' : '')+
     (row.note ? '<p class="la-record-note">'+esc(row.note)+'</p>' : '')+
@@ -1080,19 +1084,41 @@ function laSelect(label,name,values,selected) {
   return '<label class="field"><span>'+esc(label)+'</span><select name="'+name+'">'+values.map(value=>'<option '+(value===selected ? 'selected' : '')+'>'+esc(value)+'</option>').join('')+'</select></label>';
 }
 
+let laCarePreviewURLs=[],laSaving=false;
+function laClearCarePreview(){laCarePreviewURLs.forEach(url=>URL.revokeObjectURL(url));laCarePreviewURLs=[];}
+function laCarePhotoField(){return '<label class="field la-care-photo-field"><span>Photos (optional)</span><input type="file" name="carePhotos" accept="image/*" multiple><small>A treatment reference, product photo or something I want to remember.</small></label><div id="laCarePhotoPreview" class="la-care-photo-preview"></div><p class="la-small">Photos already added stay with this record.</p>';}
+function laPreviewCareFiles(files){
+  laClearCarePreview();const root=$('laCarePhotoPreview');if(!root)return;root.replaceChildren();
+  for(const file of [...files].slice(0,4)){
+    if(!file.type.startsWith('image/'))continue;
+    const image=document.createElement('img'),url=URL.createObjectURL(file);laCarePreviewURLs.push(url);image.src=url;image.alt=file.name;root.append(image);
+  }
+}
 function laItemDialog(kind,id) {
-  const row=laRows(kind).find(item=>item.id===id),project=kind==='projects';
+  const row=laRows(kind).find(item=>item.id===id),project=kind==='projects';laClearCarePreview();
   const fields=planField(project ? 'Project name' : 'What am I caring for?','title',row?.title || '','text',true)+
     (project ? laSelect('Stage','status',['Idea','In progress','Finished'],row?.status || 'Idea') : laSelect('Type','kind',['Routine','Appointment','To replenish'],row?.kind || 'Routine')+laSelect('Care area','category',['Skin','Hair','Nails','Grooming','Other'],row?.category || 'Skin')+planField('When / how often? (optional)','rhythm',row?.rhythm || ''))+
     planField(project ? 'Target date (optional)' : 'Planned date (optional)','date',row?.date || '','date')+
-    '<label class="field"><span>'+(project ? 'What am I creating or working toward?' : 'Notes, products or appointment details (optional)')+'</span><textarea name="note" rows="4">'+esc(row?.note || '')+'</textarea></label>';
+    '<label class="field"><span>'+(project ? 'What am I creating or working toward?' : 'Notes, products or appointment details (optional)')+'</span><textarea name="note" rows="4">'+esc(row?.note || '')+'</textarea></label>'+(project?'':laCarePhotoField());
   const brand=laBrand;
-  laDialog(row ? 'Return to this record.' : project ? 'A project taking shape.' : 'A little care to keep.',fields,values=>{
-    const input={...Object.fromEntries(values),brand};
-    try{laCleanItem(kind,input)}catch(error){return error.message}
-    return projectWrite(()=>laSaveItem(kind,input,id),$('laDialogStatus')) ? '' : $('laDialogStatus').textContent;
+  laDialog(row ? 'Return to this record.' : project ? 'A project taking shape.' : 'A little care to keep.',fields,async values=>{
+    const input={...Object.fromEntries(values),brand},photos=project?[]:values.getAll('carePhotos').filter(file=>file&&file.size);
+    try{laCleanItem(kind,input);if(photos.some(file=>!file.type.startsWith('image/')))throw Error('Choose image files for your care photos.')}catch(error){return error.message}
+    let saved;
+    if(!projectWrite(()=>{saved=laSaveItem(kind,input,id)},$('laDialogStatus')))return $('laDialogStatus').textContent;
+    id=saved.id; // A photo retry edits this same saved entry instead of creating another one.
+    if(photos.length){
+      $('laDialogStatus').textContent='Care record saved. Adding your photos…';
+      try{
+        if(typeof $('mediaImport').attachCarePhotos!=='function')throw Error('Photo storage is still opening.');
+        await $('mediaImport').attachCarePhotos(id,photos);
+      }catch(error){return 'Your care record is saved. The photos could not be added: '+error.message+' Retry Save, or add them from the care card.'}
+    }
+    return '';
   });
+  const picker=$('laDialogFields').querySelector('[name="carePhotos"]');if(picker)picker.onchange=()=>laPreviewCareFiles(picker.files);
 }
+
 
 function initLifeAreas() {
   for(const [id,field] of [['laDirection','direction'],['laMilestone','milestone'],['laBrandNotes','notes']])$(id).oninput=event=>laWriteField('work',field,event.target.value,$('laBrandStatus'));
@@ -1102,7 +1128,15 @@ function initLifeAreas() {
   $('laBrandPlan').onclick=()=>{wpFilter=laBrand;planDate=careerToday();goto('weekAhead')};
   $('laBeautyPlan').onclick=()=>{wpFilter='care';planDate=careerToday();goto('weekAhead')};
   $('laDialogCancel').onclick=()=>$('laDialog').close();
-  $('laDialogForm').onsubmit=event=>{event.preventDefault();const error=laOperation(new FormData(event.currentTarget));if(error){$('laDialogStatus').textContent=error;return}$('laDialog').close();renderLifeAreas()};
+  $('laDialog').addEventListener('close',laClearCarePreview);
+  $('laDialog').addEventListener('cancel',event=>{if(laSaving)event.preventDefault()});
+  $('laDialogForm').onsubmit=async event=>{
+    event.preventDefault();if(laSaving)return;
+    const values=new FormData(event.currentTarget),controls=[...event.currentTarget.elements].filter(control=>!control.disabled);laSaving=true;controls.forEach(control=>control.disabled=true);
+    try{const error=await laOperation(values);if(error){$('laDialogStatus').textContent=error;return}$('laDialog').close();renderLifeAreas()}
+    catch(error){$('laDialogStatus').textContent='Unable to finish saving: '+error.message}
+    finally{laSaving=false;controls.forEach(control=>control.disabled=false)}
+  };
   document.addEventListener('click',event=>{
     const button=event.target.closest('button');if(!button)return;
     if(button.dataset.laBrand){laBrand=button.dataset.laBrand;if(laBrands[laBrand]){$('laBrandStatus').textContent='';goto('brand')}}
@@ -3953,6 +3987,52 @@ function visualCard(row) {
   return tile;
 }
 
+let careKey=null;
+const careMediaKey=id=>'beauty-care:'+id;
+function carePhotoRows(rows,id){return rows.filter(row=>row.idea===careMediaKey(id)&&row.type.startsWith('image/'));}
+async function attachCarePhotos(id,files){
+  if(busy)throw Error('Your photo collection is updating. Please try again in a moment.');
+  if(typeof id!=='string'||!id.trim())throw Error('Save the care record first.');
+  files=[...files];if(!files.length)return [];
+  if(files.some(file=>!file.type.startsWith('image/')))throw Error('Choose photo files.');
+  busy=true;let rows;
+  try{
+    rows=files.map(file=>({id:crypto.randomUUID(),idea:careMediaKey(id),name:file.name,type:file.type,blob:file,note:'',created:new Date().toISOString()}));
+    await transaction('readwrite',store=>rows.forEach(row=>store.add(row)));
+    mediaChanged();
+  }finally{busy=false}
+  await render().catch(error=>status('Photos are saved; the preview could not refresh. '+error.message,careMediaKey(id)));
+  return rows.map(row=>row.id);
+}
+function renderCarePhotos(rows){
+  for(const area of document.querySelectorAll('[data-beauty-media]')){
+    const id=area.dataset.beautyMedia,title=area.dataset.beautyTitle||'my care record',photos=carePhotoRows(rows,id);area.replaceChildren();
+    if(photos.length){
+      const gallery=document.createElement('div');gallery.className='la-care-photos';
+      for(const [index,row] of photos.slice(0,4).entries()){
+        const open=document.createElement('button'),image=document.createElement('img'),url=URL.createObjectURL(row.blob);urls.push(url);
+        open.type='button';open.className=index===0?'la-care-photo-open la-care-cover':'la-care-photo-open';open.setAttribute('aria-label','Open '+row.name+' for '+title);
+        image.src=url;image.alt=row.name;image.loading='lazy';open.append(image);
+        open.onclick=()=>{careKey=id;tripKey=null;visualOpen(row.id)};gallery.append(open);
+      }
+      area.append(gallery);
+      if(photos.length>1){const count=document.createElement('p');count.className='la-small';count.textContent=photos.length+' photos · open a photo to browse';area.append(count)}
+    }
+    const label=document.createElement('label'),input=document.createElement('input'),feedback=document.createElement('p');
+    label.className='btn outline file-button la-care-add';label.append(document.createTextNode(photos.length?'+ Add more photos':'+ Add a photo'));
+    input.type='file';input.accept='image/*';input.multiple=true;input.setAttribute('aria-label','Add photos to '+title);label.append(input);
+    feedback.className='la-small';feedback.dataset.attachmentStatus=careMediaKey(id);feedback.setAttribute('role','status');feedback.textContent=attachmentMessages.get(careMediaKey(id))||'';
+    input.onchange=async()=>{
+      const files=[...input.files];if(!files.length)return;input.disabled=true;
+      try{await attachCarePhotos(id,files);status('Photos added. Check cloud status above before closing.',careMediaKey(id))}
+      catch(error){status('Unable to add photos: '+error.message,careMediaKey(id))}
+      finally{input.value='';input.disabled=false}
+    };
+    area.append(label,feedback);
+  }
+}
+$('mediaImport').attachCarePhotos=attachCarePhotos;
+
 let tripKey=null,tripAlbumKey=null,tripTarget=null,tripSaving=false,tripPickerURLs=[];
 function tripValidDate(date){return date===''||(/^\d{4}-\d{2}-\d{2}$/.test(date)&&!Number.isNaN(new Date(date+'T12:00:00Z').valueOf())&&new Date(date+'T12:00:00Z').toISOString().slice(0,10)===date)}
 function tripReference(name,date=''){
@@ -3969,7 +4049,7 @@ function tripReferences(row){
 }
 const tripGroup=r=>JSON.stringify([r.tripDate||'',r.tripName]);
 const tripRefKey=ref=>JSON.stringify([ref.date,ref.name]);
-const viewerRows=()=>tripKey?visualRows.filter(row=>tripReferences(row).some(ref=>tripRefKey(ref)===tripKey)):visualMatches(visualRows);
+const viewerRows=()=>careKey?carePhotoRows(visualRows,careKey):tripKey?visualRows.filter(row=>tripReferences(row).some(ref=>tripRefKey(ref)===tripKey)):visualMatches(visualRows);
 function tripGroups(rows){
   const groups=new Map();
   for(const row of rows)for(const ref of tripReferences(row)){
@@ -4104,7 +4184,7 @@ function visualOpen(id) {
   $('vjMedia').replaceChildren(media);
   $('vjTitle').textContent = visualName(row.name);
   const currentTrip=tripKey&&tripReferences(row).find(ref=>tripRefKey(ref)===tripKey);
-  $('vjSource').textContent = currentTrip ? currentTrip.name+(currentTrip.date?' · '+currentTrip.date:'') : row.tripName ? row.tripName+(row.tripDate?' · '+row.tripDate:'') : row.idea ? (row.idea.startsWith('living-') ? 'FROM MY LIVING EDIT' : 'FROM MY HONEY POT') : 'MY VISUAL JOURNAL';
+  $('vjSource').textContent = currentTrip ? currentTrip.name+(currentTrip.date?' · '+currentTrip.date:'') : row.tripName ? row.tripName+(row.tripDate?' · '+row.tripDate:'') : row.idea ? (row.idea.startsWith('beauty-care:') ? 'BEAUTY & MAINTENANCE' : row.idea.startsWith('living-') ? 'FROM MY LIVING EDIT' : 'FROM MY HONEY POT') : 'MY VISUAL JOURNAL';
   $('vjReadNote').textContent = row.note || 'There’s room for the story behind this moment.';
   $('vjFilename').textContent = row.name;
   $('vjDownload').href = visualDialogURL;
@@ -4146,7 +4226,7 @@ function initVisualJournal() {
   });
   $('vjSearch').oninput = event => {visualQuery=event.target.value;visualRenderGallery()};
   $('vjClose').onclick = () => $('vjDialog').close();
-  $('vjDialog').addEventListener('close', () => {tripKey=null;
+  $('vjDialog').addEventListener('close', () => {tripKey=null;careKey=null;
     const id = visualSelectedId;
     $('vjMedia').replaceChildren();
     if (visualDialogURL) URL.revokeObjectURL(visualDialogURL);
@@ -4192,7 +4272,7 @@ function initVisualJournal() {
 }
 initVisualJournal();
 
-function card(r,compact){if(!compact)return visualCard(r);const box=document.createElement('div');box.className=compact?'project':'card c6';const url=URL.createObjectURL(r.blob);urls.push(url);const media=document.createElement(r.type.startsWith('video/')?'video':'img');media.src=url;media.style.cssText='width:100%;max-height:360px;object-fit:contain;border-radius:10px;background:var(--light)';if(media.tagName==='VIDEO'){media.controls=true;media.preload='metadata';media.playsInline=true}else{media.alt=r.name;media.loading='lazy'}box.append(media);const title=document.createElement('p');title.className='small';title.textContent=r.name;box.append(title);if(r.idea){const badge=document.createElement('p');badge.className='tiny muted';badge.textContent=r.idea.startsWith('living-')?'The Living Edit photograph':'Honey Pot attachment';box.append(badge)}const label=document.createElement('label');label.className='field';const caption=document.createElement('span');caption.textContent='Your note';const note=document.createElement('textarea');note.dataset.mediaNote=r.id;
+function card(r,compact){if(!compact)return visualCard(r);const box=document.createElement('div');box.className=compact?'project':'card c6';const url=URL.createObjectURL(r.blob);urls.push(url);const media=document.createElement(r.type.startsWith('video/')?'video':'img');media.src=url;media.style.cssText='width:100%;max-height:360px;object-fit:contain;border-radius:10px;background:var(--light)';if(media.tagName==='VIDEO'){media.controls=true;media.preload='metadata';media.playsInline=true}else{media.alt=r.name;media.loading='lazy'}box.append(media);const title=document.createElement('p');title.className='small';title.textContent=r.name;box.append(title);if(r.idea){const badge=document.createElement('p');badge.className='tiny muted';badge.textContent=r.idea.startsWith('beauty-care:')?'Beauty & Maintenance photograph':r.idea.startsWith('living-')?'The Living Edit photograph':'Honey Pot attachment';box.append(badge)}const label=document.createElement('label');label.className='field';const caption=document.createElement('span');caption.textContent='Your note';const note=document.createElement('textarea');note.dataset.mediaNote=r.id;
 note.value=noteDrafts.get(r.id)??r.note??'';
 note.oninput=()=>{
   noteDrafts.set(r.id,note.value);
@@ -4231,7 +4311,7 @@ async function render(){
 let rows=[];
 try{rows=(await all()).sort((a,b)=>b.created.localeCompare(a.created))}
 catch(error){status('Media storage unavailable: '+error.message)}
-urls.forEach(u=>URL.revokeObjectURL(u));urls=[];visualRenderGallery(rows);renderTodayMediaPreview(rows);document.querySelectorAll('[data-media-idea]').forEach(article=>{let area=article.querySelector('.media-area');if(!area){area=document.createElement('div');area.className='media-area';article.append(area)}area.replaceChildren();const label=document.createElement('label');label.className='field';const span=document.createElement('span');span.textContent='Attach photos or videos to this idea';const input=document.createElement('input');input.type='file';input.accept='image/*,video/*';input.multiple=true;input.onchange=async()=>{await upload([...input.files],article.dataset.mediaIdea);input.value=''};label.append(span,input);const feedback=document.createElement('p');
+urls.forEach(u=>URL.revokeObjectURL(u));urls=[];visualRenderGallery(rows);renderCarePhotos(rows);renderTodayMediaPreview(rows);document.querySelectorAll('[data-media-idea]').forEach(article=>{let area=article.querySelector('.media-area');if(!area){area=document.createElement('div');area.className='media-area';article.append(area)}area.replaceChildren();const label=document.createElement('label');label.className='field';const span=document.createElement('span');span.textContent='Attach photos or videos to this idea';const input=document.createElement('input');input.type='file';input.accept='image/*,video/*';input.multiple=true;input.onchange=async()=>{await upload([...input.files],article.dataset.mediaIdea);input.value=''};label.append(span,input);const feedback=document.createElement('p');
 feedback.className='small muted';
 feedback.setAttribute('role','status');
 feedback.dataset.attachmentStatus=article.dataset.mediaIdea;
@@ -4282,7 +4362,7 @@ $('mediaImport').onchange=async event=>{
     if(result)status('Restored '+result.added+' files. Kept '+result.skipped+' existing files with matching IDs.');
   }catch(error){status('Unable to restore: '+error.message)}
 };
-const observer=new MutationObserver(()=>{render().catch(e=>status('Media unavailable: '+e.message))});observer.observe($('honeyList'),{childList:true});observer.observe($('leCollection'),{childList:true});ready.then(render).catch(e=>status('Media storage unavailable in this browser: '+e.message));
+const observer=new MutationObserver(()=>{render().catch(e=>status('Media unavailable: '+e.message))});observer.observe($('honeyList'),{childList:true});observer.observe($('leCollection'),{childList:true});observer.observe($('laBeautyRecords'),{childList:true});ready.then(render).catch(e=>status('Media storage unavailable in this browser: '+e.message));
 })();
 </script>
 <script>
@@ -4290,6 +4370,7 @@ if('serviceWorker' in navigator&&location.protocol==='https:'){
   navigator.serviceWorker.register('./service-worker.js',{scope:'./'}).catch(()=>{});
 }
 </script></body></html>
+
 
 
 
