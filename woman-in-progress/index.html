@@ -2553,7 +2553,7 @@ function initCloudMorning(){
     status.textContent='Saving to Supabase…';
     let failed=false;
     try{
-      for(const kind of [...dirty]){
+      for(const kind of ['records','media'].filter(kind=>dirty.has(kind))){
         try{
           const generation=generations[kind];
           const payload=kind==='records'
@@ -2653,19 +2653,35 @@ function initCloudMorning(){
     busy=true;
     form.elements.password.value='';
     status.textContent='Opening your private diary…';
+    let openedOnline=navigator.onLine;
     try{
       if(session)await useSession(session);else await login(credentials,'password');
       const pendingRaw=localStorage.getItem(pendingKey);
       let pending=pendingRaw?JSON.parse(pendingRaw):null;
-      const user=!navigator.onLine&&session?.user?session.user:(await client.auth.getUser()).data.user;
+      let user;
+      if(!openedOnline&&session?.user)user=session.user;
+      else{
+        const verified=await client.auth.getUser();
+        if(verified.error){
+          const networkError=verified.error.name==='AuthRetryableFetchError'||verified.error.name==='TypeError'||verified.error.status===0||verified.error.status>=500;
+          if(!networkError||!session?.user||session.expires_at*1000<=Date.now())throw verified.error;
+          user=session.user;openedOnline=false;
+        }else user=verified.data.user;
+      }
       if(!user)throw Error('Your sign-in expired.');
       ownerId=user.id;
       const cached=await cache('get',ownerId);
       if(!pending&&cached?.dirty?.length)pending={user_id:ownerId,dirty:[...cached.dirty]};
-      if(!navigator.onLine&&!cached)throw Error('Open this diary online once before using it offline.');
-      const states=navigator.onLine
-        ? await request('/rest/v1/rpc/read_living_diary_state')
-        : ['records','media'].map(kind=>({kind,revision:cached.revisions[kind],payload:cached.bases?.[kind] ?? (kind==='records'?{app:'woman-in-progress',version:3,data:cached.data}:cached.media)}));
+      if(!openedOnline&&!cached)throw Error('Open this diary online once before using its saved copy.');
+      const savedStates=()=>['records','media'].map(kind=>({kind,revision:cached.revisions[kind],payload:cached.bases?.[kind] ?? (kind==='records'?{app:'woman-in-progress',version:3,data:cached.data}:cached.media)}));
+      let states;
+      if(openedOnline){
+        try{states=await request('/rest/v1/rpc/read_living_diary_state')}
+        catch(error){
+          if(!cached||(error.status&&error.status<500))throw error;
+          openedOnline=false;states=savedStates();
+        }
+      }else states=savedStates();
       const existing=new Map(states.map(row=>[row.kind,row]));
       for(const kind of ['records','media']){
         const row=existing.get(kind);
@@ -2732,11 +2748,11 @@ function initCloudMorning(){
       out.hidden=false;
       $('diaryRecovery').hidden=true;
       if(root)root.hidden=false;
-      status.textContent=navigator.onLine?'Connected to Supabase.':'Offline. Your saved diary is available on this device.';
-      if(dirty.size)schedule();
+      status.textContent=openedOnline?'Connected to Supabase.':'Cloud unavailable. Your saved copy is open; changes stay on this device until sync succeeds.';
+      if(dirty.size&&openedOnline)schedule();
       await queueLocal();
     }catch(error){status.textContent=error.message}
-    finally{busy=false;if(dirty.size)schedule()}
+    finally{busy=false;if(dirty.size&&openedOnline)schedule()}
   };
   form.onsubmit=event=>{
     event.preventDefault();
