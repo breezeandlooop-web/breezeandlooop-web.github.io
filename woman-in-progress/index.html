@@ -601,7 +601,21 @@ body.life-areas-open .section-nav button{font-size:11px;padding:9px 0}
 #ndDate{max-width:100%;min-width:0}
 #nourishDaily .row{flex-wrap:wrap;gap:8px}
 </style>
-</head><body><div class="app"><aside class="sidebar"><div class="logo">The Woman<br><em>in Progress.</em></div><div class="subtitle">75 DAYS OF BECOMING</div><nav class="nav" id="nav" aria-label="Main sections"></nav><div class="foot">OCT 25, 2026 — JAN 7, 2027<p>A life built through action, not perfection.</p></div></aside><main><nav class="mobile" id="mobile" aria-label="Main sections"></nav><header class="hero"><div class="hero-inner"><div class="eyebrow">THE WOMAN IN PROGRESS</div><h1 id="heroTitle" tabindex="-1">Today</h1><p id="heroText">Make a little room for what matters.</p></div></header><div class="container"><nav class="tabs section-nav" id="sectionNav" aria-label="Within this section" hidden></nav>
+<style>
+#tripShelf{display:block;background:#fff;border-top:3px solid #793447;border-bottom:1px solid #ded3d6;padding:28px 0;margin:28px 0 40px;color:#713447}
+.trip-topline{display:flex;justify-content:space-between;align-items:center;gap:12px;font-size:12px}.trip-topline p{margin:0}
+#tripHeading{font:600 clamp(36px,5vw,65px)/1 'Archivo Narrow',sans-serif;letter-spacing:-.025em;margin:20px 0 12px;color:#793447}#tripHeading span{color:#bc96a4}
+.trip-intro{color:#716b6d;max-width:620px;margin-bottom:20px}.trip-shortcuts{display:flex;gap:12px;align-items:center;flex-wrap:wrap;font-size:13px;margin:20px 0}.trip-shortcuts span{color:#716b6d}.trip-shortcuts button{border:0;border-bottom:1px solid #b5939f;padding:6px 0;background:transparent;color:#793447;cursor:pointer;font:inherit}
+.trip-compose{display:grid;grid-template-columns:minmax(180px,2fr) minmax(155px,1fr);gap:16px;align-items:end;background:#faf6f7;padding:20px}.trip-compose label{margin:0;min-width:0}.trip-compose input{width:100%;min-width:0;box-sizing:border-box}.trip-compose .btn{min-height:44px;white-space:normal}.trip-feedback{font-size:13px;color:#716b6d;margin:14px 0 26px}
+.trip-compose input{min-height:46px;border:1px solid #d4bcc5;border-radius:0;background:#fff;color:#713447;padding:12px;font:inherit}.trip-compose .btn{border-radius:0}
+.trip-covers{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}.trip-cover{min-width:0;display:block;padding:0;border:0;background:#fff;text-align:left;color:#793447;cursor:pointer;font:inherit}.trip-cover img,.trip-cover video{width:100%;height:260px;display:block;object-fit:cover;background:#f3eaed}.trip-cover h4{font:600 30px/1.05 'Archivo Narrow',sans-serif;margin:14px 0 8px;overflow-wrap:anywhere}.trip-cover p{font-size:12px;color:#716b6d;margin:0 0 12px}.trip-cover>span{font-size:13px;border-bottom:1px solid #d4bcc5;padding-bottom:4px}
+.trip-album-header{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;margin:12px 0 22px}.trip-album-header h4{font:600 34px/1.1 'Archivo Narrow',sans-serif;margin:10px 0;color:#793447;overflow-wrap:anywhere}.trip-album-header p{font-size:13px;color:#716b6d}.trip-photo-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}.trip-photo-grid .vj-open{width:100%;box-sizing:border-box}.trip-photo-grid img,.trip-photo-grid video{width:100%;height:225px;object-fit:cover}.trip-photo-grid h3{font-size:20px}
+#tripShelf .vj-open{display:block;padding:0;border:0;background:transparent;text-align:left;color:#793447;cursor:pointer;font:inherit}#tripShelf .vj-open h3{font:600 22px/1.1 'Archivo Narrow',sans-serif;overflow-wrap:anywhere}#tripShelf .vj-open p{font-size:12px;color:#716b6d}
+#vjDialog #vjTitle{font:500 38px/1.03 'Archivo Narrow',sans-serif;margin:10px 0 20px;color:#793447;overflow-wrap:anywhere}#vjDialog .vj-link{border:0;background:transparent;color:#793447;font:500 12px 'DM Sans',sans-serif;min-height:44px;padding:10px 0;cursor:pointer;text-decoration:underline;text-underline-offset:5px;display:inline-flex;align-items:center;gap:8px}
+.trip-picker{width:min(850px,92vw);max-height:88vh;box-sizing:border-box;border:1px solid #d4bcc5;padding:24px;color:#713447;background:#fff}.trip-picker::backdrop{background:#35162299}.trip-picker header,.trip-picker footer{display:flex;gap:16px;align-items:center;justify-content:space-between;flex-wrap:wrap}.trip-picker header h3{font:600 32px/1.05 'Archivo Narrow',sans-serif;margin:8px 0}.trip-picker-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin:20px 0}.trip-pick{display:block;position:relative;padding:8px;border:1px solid #ded3d6;cursor:pointer;min-width:0}.trip-pick:has(input:checked){outline:2px solid #793447;background:#faf3f5}.trip-pick input{position:absolute;top:15px;left:15px;width:22px;height:22px;accent-color:#793447;z-index:1}.trip-pick img,.trip-pick video{width:100%;height:130px;object-fit:cover;display:block}.trip-pick span{display:block;font-size:12px;margin-top:8px;overflow-wrap:anywhere}.trip-picker footer{position:sticky;bottom:-24px;background:#fff;border-top:1px solid #ded3d6;padding:14px 0}.trip-picker footer p{font-size:13px;margin:0}
+@media(max-width:650px){.trip-compose{grid-template-columns:minmax(0,1fr);padding:16px}.trip-covers{gap:20px;grid-template-columns:minmax(0,1fr)}.trip-cover img,.trip-cover video{height:240px}.trip-photo-grid,.trip-picker-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.trip-photo-grid img,.trip-photo-grid video{height:160px}.trip-picker{padding:16px}.trip-picker footer{bottom:-16px}.trip-pick img,.trip-pick video{height:110px}.trip-topline{align-items:flex-start}.trip-topline .la-kicker{max-width:200px}}
+
+</style></head><body><div class="app"><aside class="sidebar"><div class="logo">The Woman<br><em>in Progress.</em></div><div class="subtitle">75 DAYS OF BECOMING</div><nav class="nav" id="nav" aria-label="Main sections"></nav><div class="foot">OCT 25, 2026 — JAN 7, 2027<p>A life built through action, not perfection.</p></div></aside><main><nav class="mobile" id="mobile" aria-label="Main sections"></nav><header class="hero"><div class="hero-inner"><div class="eyebrow">THE WOMAN IN PROGRESS</div><h1 id="heroTitle" tabindex="-1">Today</h1><p id="heroText">Make a little room for what matters.</p></div></header><div class="container"><nav class="tabs section-nav" id="sectionNav" aria-label="Within this section" hidden></nav>
 <div id="laTrail" hidden></div><section class="view active" id="v-today" aria-labelledby="tdHeading">
   <div class="td-edition"><span>Woman in progress / My daily hub</span><span id="tdEditionDate"></span></div>
   <header class="td-welcome"><div><p class="td-kicker" id="tdDateLabel"></p><h2 id="tdHeading" tabindex="-1"></h2><p class="td-welcome-line">A little room for the life you’re building.</p></div><div class="td-anchor"><p class="td-kicker">A WORD TO CARRY WITH ME</p><h3 id="tdPassage"></h3><p id="tdReflection"></p><button type="button" class="td-link" id="tdStudyOpen">Open Kingdom Living ↗</button></div></header>
@@ -762,7 +776,7 @@ body.life-areas-open .section-nav button{font-size:11px;padding:9px 0}
   <header class="vj-cover"><div><p class="vj-kicker">THE LIFE I SEE. THE LIFE I’M CREATING.</p><h2 id="vjHeading" tabindex="-1">Life, in<br>pictures<span>.</span></h2><p class="vj-intro">The spaces, details and moments I want to keep.</p></div><div class="vj-upload"><label class="btn file-button">+ Add photos or videos<input id="journalUpload" type="file" accept="image/*,video/*" multiple></label><p>Your photographs and the words behind them, together.</p><button class="vj-link" type="button" data-go="backups">Media backups ↗</button></div></header>
   <div class="vj-toolbar"><div id="vjFilters" role="group" aria-label="Show visual entries"><button type="button" data-vj-filter="all" aria-pressed="true">Everything</button><button type="button" data-vj-filter="notes" aria-pressed="false">With my words</button><button type="button" data-vj-filter="photos" aria-pressed="false">Photographs</button><button type="button" data-vj-filter="videos" aria-pressed="false">Videos</button></div><label class="vj-search"><span>Find a moment</span><input id="vjSearch" type="text" placeholder="Search names or notes…"></label></div>
   <div class="vj-caption-row"><p id="vjCount" aria-live="polite"></p><p>Open a photograph to read or add its story.</p></div><p id="mediaStatus" role="status" class="vj-status"></p><div id="journalGallery" class="vj-gallery"></div>
-  <dialog id="vjDialog" aria-labelledby="vjTitle"><div class="vj-dialog-bar"><span id="vjPosition"></span><div class="buttons"><button type="button" class="vj-link" id="vjPrevious" aria-label="Previous visual entry">←</button><button type="button" class="vj-link" id="vjNext" aria-label="Next visual entry">→</button><button type="button" class="vj-link" id="vjClose">Close ×</button></div></div><div class="vj-story"><div id="vjMedia"></div><div class="vj-story-copy"><p class="vj-kicker" id="vjSource"></p><h3 id="vjTitle"></h3><p id="vjReadNote"></p><details id="vjEdit"><summary id="vjEditLabel">Add my words</summary><label class="field"><span>What do I want to remember?</span><textarea id="vjNote" rows="7" placeholder="What drew me here? How does this connect with my life?"></textarea></label><button type="button" class="btn" id="vjSaveNote">Save note</button></details><p id="vjNoteStatus" role="status"></p><details class="vj-file-options"><summary>Original file &amp; options</summary><p id="vjFilename"></p><div class="buttons"><a class="vj-link" id="vjDownload">Download original ↗</a><button type="button" class="vj-link" id="vjRemove">Remove file</button></div></details></div></div></dialog>
+  
 </section>
 <section class="view today-layout" id="v-pages" aria-labelledby="lwHeading">
   <header class="lw-masthead">
@@ -846,16 +860,31 @@ body.life-areas-open .section-nav button{font-size:11px;padding:9px 0}
 <div class="card"><h3>Media backup</h3><p>Includes uploaded photos, videos, captions and Honey Pot attachments.</p><div class="buttons"><button class="btn outline" id="mediaExport">Export media backup</button><label class="btn outline file-button">Restore media backup<input id="mediaImport" type="file" accept="application/json"></label></div><p id="mediaBackupStatus" class="small muted" role="status"></p></div><p class="small muted">Backups contain private information. Keep them somewhere secure. Local file copies may have separate browser storage.</p></section><section class="view la-page" id="v-areas" aria-labelledby="laHeading"><div class="la-edition"><span>Woman in progress / Life Areas</span><span>A life I’m making my own</span></div><header class="la-cover"><p class="la-kicker">CARE. STABILITY. WORK. DISCOVERY.</p><h2 id="laHeading" tabindex="-1">Life Areas<span>.</span></h2><p>The parts of my life I’m caring for, creating and making my own.</p></header><div id="areaCards" class="la-area-grid"></div><details class="la-earlier"><summary>Earlier workspaces &amp; saved records</summary><p>All your earlier pages are still available here.</p><div class="la-links"><button type="button" data-go="career">Paid job &amp; earlier opportunity records ↗</button><button type="button" data-go="future">Earlier independence plans ↗</button><button type="button" data-go="skills">Earlier skills &amp; creative projects ↗</button><button type="button" data-go="projects">My wardrobe &amp; Living Edit ↗</button></div></details></section>
 <section class="view la-page" id="v-work" aria-labelledby="laWorkHeading"><div class="la-edition"><span>Life Areas / My Work</span><span>What I’m bringing into the world</span></div><header class="la-cover"><p class="la-kicker">THE WORK I’M CREATING</p><h2 id="laWorkHeading" tabindex="-1">My Work<span>.</span></h2><p>Two brands. Their own direction, projects and room to grow.</p></header><div id="laBrands" class="la-brand-grid"></div><details class="la-earlier"><summary>Earlier business &amp; opportunity records</summary><p>Your saved prospects, proposals, projects and job records remain in their original workspace.</p><button type="button" class="la-link" data-go="career">Open those saved records ↗</button><button type="button" class="la-link" data-go="skills">Earlier service &amp; creative projects ↗</button></details></section>
 <section class="view la-page" id="v-brand" aria-labelledby="laBrandHeading"><div class="la-edition"><span>Life Areas / My Work</span><button type="button" class="la-link" data-go="work">Both brands ↗</button></div><header class="la-cover"><p class="la-kicker" id="laBrandKicker"></p><h2 id="laBrandHeading" tabindex="-1"></h2><p id="laBrandIntro"></p></header><div class="la-work-spread"><div><section class="la-writing"><h3>The direction I’m choosing.</h3><label class="field"><span>What am I building with this brand?</span><textarea id="laDirection" rows="3" placeholder="My intention, in my own words…"></textarea></label><label class="field"><span>My next meaningful milestone</span><input type="text" id="laMilestone" placeholder="A result I want to work toward"></label><details><summary>Working notes</summary><label class="field"><span>Thoughts, decisions and things I’m figuring out</span><textarea id="laBrandNotes" rows="5"></textarea></label></details><p id="laBrandStatus" class="la-status" role="status"></p></section><section class="la-section"><div class="la-section-head"><h3>Projects taking shape.</h3><button type="button" class="btn" id="laProjectAdd">+ Add a project</button></div><label class="la-archive-toggle"><input type="checkbox" id="laProjectArchived"> Show projects put aside</label><div id="laProjects"></div></section></div><aside><section class="la-side"><p class="la-kicker">ACTION &amp; EVIDENCE</p><h3>The steps I’ve chosen.</h3><div id="laBrandActions"></div><button type="button" class="la-link" id="laBrandPlan">Choose a next step in Plan ↗</button></section><section class="la-side"><p class="la-kicker">IDEAS TO RETURN TO</p><h3>From my Honey Pot.</h3><p class="la-small">Ideas tagged for this brand appear here.</p><div id="laBrandIdeas"></div><button type="button" class="la-link" data-go="honey">Open Honey Pot ↗</button></section></aside></div></section>
-<section class="view la-page" id="v-world" aria-labelledby="laWorldHeading"><div class="la-edition"><span>Life Areas / My World</span><span>Curiosity. Pleasure. Expression.</span></div><header class="la-cover"><p class="la-kicker">A LIFE THAT FEELS LIKE MINE</p><h2 id="laWorldHeading" tabindex="-1">My World<span>.</span></h2><p>What I read, where I go, what I try and what I make.</p></header><section class="la-world-intention"><label class="field"><span>What do I want more of in my life?</span><textarea id="laWorldDirection" rows="2" placeholder="Follow what interests me…"></textarea></label><p id="laWorldStatus" class="la-status" role="status"></p></section><section class="la-world-intention" id="tripShelf" style="display:block;padding:18px;margin:16px 0;background:#faf4f5;border-radius:14px">
-<p class="la-kicker">MY TRAVEL DIARY</p><h3 style="font:normal 30px Georgia,serif;margin:8px 0">Places I’ve been</h3>
-<div style="display:flex;gap:12px;flex-wrap:wrap;align-items:end">
-<label class="field" style="flex:2 1 190px;min-width:0"><span>Trip or place</span><input id="tripName" maxlength="90" placeholder="Name this outing"></label>
-<label class="field" style="flex:1 1 145px;min-width:0"><span>Date visited</span><input id="tripDate" type="date" style="max-width:100%"></label>
-<button type="button" id="tripAdd" style="background:#793447;color:white;border:0;padding:14px 18px;border-radius:24px;cursor:pointer">＋ Add photos or videos</button>
-<input hidden style="display:none" type="file" id="tripFiles" accept="image/*,video/*" multiple></div>
-<p class="small" id="tripStatus" role="status">Choose several at once. Saved in your Visual Journal too. Tap a moment to add your story.</p>
-<div id="tripAlbums"></div></section><div id="laWorldDoors" class="la-world-grid"></div><div class="la-links la-world-links"><button type="button" data-go="future">My earlier independence plans ↗</button><button type="button" data-go="skills">My earlier skill projects ↗</button><button type="button" data-go="journal">My visual collection ↗</button></div></section>
+<section class="view la-page" id="v-world" aria-labelledby="laWorldHeading"><div class="la-edition"><span>Life Areas / My World</span><span>Curiosity. Pleasure. Expression.</span></div><header class="la-cover"><p class="la-kicker">A LIFE THAT FEELS LIKE MINE</p><h2 id="laWorldHeading" tabindex="-1">My World<span>.</span></h2><p>What I read, where I go, what I try and what I make.</p></header><section class="la-world-intention"><label class="field"><span>What do I want more of in my life?</span><textarea id="laWorldDirection" rows="2" placeholder="Follow what interests me…"></textarea></label><p id="laWorldStatus" class="la-status" role="status"></p></section><section id="tripShelf" class="trip-shelf" aria-labelledby="tripHeading">
+  <div class="trip-topline"><p class="la-kicker">MY ADVENTURES / THE PHOTO ALBUMS</p><span id="tripAlbumCount"></span></div>
+  <h3 id="tripHeading">Places I’ve been<span>.</span></h3>
+  <p class="trip-intro">River days, coastal walks and somewhere new. A little album for each adventure.</p>
+  <div class="trip-shortcuts" aria-label="Choose a place"><span>Start with a place</span><button type="button" data-trip-place="River Bay">River Bay ↗</button><button type="button" data-trip-place="Cove Bay">Cove Bay ↗</button></div>
+  <div class="trip-compose">
+    <label class="field"><span>Trip or place</span><input type="text" id="tripName" maxlength="90" placeholder="River Bay, Cove Bay, or somewhere new"></label>
+    <label class="field"><span>Date visited (optional)</span><input id="tripDate" type="date"></label>
+    <button type="button" class="btn" id="tripAdd">+ Add photos or videos</button>
+    <button type="button" class="btn outline" id="tripChoose">Choose saved moments</button>
+    <input hidden type="file" id="tripFiles" accept="image/*,video/*" multiple>
+  </div>
+  <p class="trip-feedback" id="tripStatus" role="status">Choose several at once. Your originals and captions stay in your Visual Journal too.</p>
+  <div id="tripAlbums"></div>
+</section>
+<div id="laWorldDoors" class="la-world-grid"></div><div class="la-links la-world-links"><button type="button" data-go="future">My earlier independence plans ↗</button><button type="button" data-go="skills">My earlier skill projects ↗</button><button type="button" data-go="journal">My visual collection ↗</button></div></section>
 <section class="view la-page" id="v-beauty" aria-labelledby="laBeautyHeading"><div class="la-edition"><span>Life Areas / Beauty &amp; Maintenance</span><span>Care I choose for myself</span></div><header class="la-cover"><p class="la-kicker">FEELING CARED FOR</p><h2 id="laBeautyHeading" tabindex="-1">Beauty &amp;<br>Maintenance<span>.</span></h2><p>Skin, hair, nails, grooming and the little things I want to keep up with.</p></header><div class="la-beauty-bar"><button type="button" class="btn" id="laBeautyAdd">+ Add something to care for</button><button type="button" class="la-link" data-go="projects">My wardrobe &amp; personal style ↗</button><button type="button" class="la-link" id="laBeautyPlan">Make room in Plan ↗</button></div><label class="la-archive-toggle"><input type="checkbox" id="laBeautyArchived"> Show care records put aside</label><p id="laBeautyStatus" class="la-status" role="status"></p><div id="laBeautyRecords" class="la-beauty-grid"></div></section>
+<dialog id="vjDialog" aria-labelledby="vjTitle"><div class="vj-dialog-bar"><span id="vjPosition"></span><div class="buttons"><button type="button" class="vj-link" id="vjPrevious" aria-label="Previous visual entry">←</button><button type="button" class="vj-link" id="vjNext" aria-label="Next visual entry">→</button><button type="button" class="vj-link" id="vjClose">Close ×</button></div></div><div class="vj-story"><div id="vjMedia"></div><div class="vj-story-copy"><p class="vj-kicker" id="vjSource"></p><h3 id="vjTitle"></h3><p id="vjReadNote"></p><details id="vjEdit"><summary id="vjEditLabel">Add my words</summary><label class="field"><span>What do I want to remember?</span><textarea id="vjNote" rows="7" placeholder="What drew me here? How does this connect with my life?"></textarea></label><button type="button" class="btn" id="vjSaveNote">Save note</button></details><p id="vjNoteStatus" role="status"></p><details class="vj-file-options"><summary>Original file &amp; options</summary><p id="vjFilename"></p><div class="buttons"><a class="vj-link" id="vjDownload">Download original ↗</a><button type="button" class="vj-link" id="vjRemove">Remove file</button></div></details></div></div></dialog>
+<dialog id="tripPicker" class="trip-picker" aria-labelledby="tripPickerHeading">
+  <form id="tripPickerForm"><header><div><p class="la-kicker">FROM MY VISUAL JOURNAL</p><h3 id="tripPickerHeading">Choose saved moments</h3></div><button type="button" class="btn outline" id="tripPickerCancel">Close</button></header>
+    <p id="tripPickerIntro"></p><div id="tripPickerGrid" class="trip-picker-grid"></div>
+    <footer><p id="tripPickerStatus" role="status"></p><button type="submit" class="btn" id="tripPickerSave">Add selected moments</button></footer>
+  </form>
+</dialog>
+
 <dialog id="laDialog" class="la-dialog" aria-labelledby="laDialogHeading"><form id="laDialogForm"><h3 id="laDialogHeading"></h3><div id="laDialogFields"></div><div class="buttons"><button type="submit" class="btn" id="laDialogSave">Save</button><button type="button" class="la-link" id="laDialogCancel">Cancel</button></div><p id="laDialogStatus" class="la-status" role="status"></p></form></dialog>
 <div class="footer">THE WOMAN IN PROGRESS · YOUR LIFE, IN MOTION.</div></div></main></div>
 <script>
@@ -3924,65 +3953,132 @@ function visualCard(row) {
   return tile;
 }
 
-let tripKey=null;
-const tripGroup=r=>JSON.stringify([r.tripDate,r.tripName]);
-const viewerRows=()=>tripKey?visualRows.filter(r=>tripGroup(r)===tripKey):visualMatches(visualRows);
-const tripParams=new URLSearchParams(location.hash.slice(1));
-$('tripName').value=(tripParams.get('outing')||'').slice(0,90);
-const todayTrip=new Date();
-$('tripDate').value=tripParams.get('visited')||new Date(todayTrip-todayTrip.getTimezoneOffset()*60000).toISOString().slice(0,10);
-if(tripParams.has('outing'))window.addEventListener('load',()=>goto('world'),{once:true});
-function visitPhotos(place,date){
- $('tripName').value=$(place).value.trim();
- $('tripDate').value=$(date).value;
- $('tripShelf').scrollIntoView({block:'center'});
- if(!$('tripName').value||!$('tripDate').value){
- $('tripStatus').textContent='Enter the place and actual visit date here, then choose your photos or videos.';
- $(!$('tripName').value?'tripName':'tripDate').focus();return}
- $('tripAdd').click();
+let tripKey=null,tripAlbumKey=null,tripTarget=null,tripSaving=false,tripPickerURLs=[];
+function tripValidDate(date){return date===''||(/^\d{4}-\d{2}-\d{2}$/.test(date)&&!Number.isNaN(new Date(date+'T12:00:00Z').valueOf())&&new Date(date+'T12:00:00Z').toISOString().slice(0,10)===date)}
+function tripReference(name,date=''){
+  name=String(name||'').trim();date=String(date||'');
+  if(!name||name.length>90)throw Error('Give this album a place or trip name.');
+  if(!tripValidDate(date))throw Error('Choose a valid visit date, or leave it blank.');
+  return {name,date};
 }
+function tripReferences(row){
+  const refs=[];
+  if(typeof row.tripName==='string'&&row.tripName.trim())refs.push({name:row.tripName,date:typeof row.tripDate==='string'?row.tripDate:''});
+  if(Array.isArray(row.tripAlbums))for(const ref of row.tripAlbums)if(ref&&typeof ref.name==='string'&&ref.name.trim()&&typeof ref.date==='string')refs.push({name:ref.name,date:ref.date});
+  return [...new Map(refs.map(ref=>[JSON.stringify([ref.date,ref.name]),ref])).values()];
+}
+const tripGroup=r=>JSON.stringify([r.tripDate||'',r.tripName]);
+const tripRefKey=ref=>JSON.stringify([ref.date,ref.name]);
+const viewerRows=()=>tripKey?visualRows.filter(row=>tripReferences(row).some(ref=>tripRefKey(ref)===tripKey)):visualMatches(visualRows);
+function tripGroups(rows){
+  const groups=new Map();
+  for(const row of rows)for(const ref of tripReferences(row)){
+    const key=tripRefKey(ref);if(!groups.has(key))groups.set(key,{...ref,key,rows:[]});
+    groups.get(key).rows.push(row);
+  }
+  return [...groups.values()].sort((a,b)=>b.date.localeCompare(a.date)||a.name.localeCompare(b.name));
+}
+function tripAssign(row,ref){
+  ref=tripReference(ref.name,ref.date);
+  const refs=tripReferences(row);
+  if(refs.some(item=>tripRefKey(item)===tripRefKey(ref)))return row;
+  const updated={...row,tripAlbums:[...(Array.isArray(row.tripAlbums)?row.tripAlbums:[]),{id:tripRefKey(ref),...ref}]};
+  if(!row.tripName)Object.assign(updated,{tripName:ref.name,tripDate:ref.date});
+  return updated;
+}
+function tripLabel(ref){return ref.date&&tripValidDate(ref.date)?new Date(ref.date+'T12:00:00').toLocaleDateString('en-GB',{dateStyle:'medium'}):'Date to remember';}
+function tripForm(){return tripReference($('tripName').value,$('tripDate').value)}
+function tripSetForm(ref){$('tripName').value=ref.name;$('tripDate').value=tripValidDate(ref.date)?ref.date:'';}
+function tripSelectFiles(){
+  if(tripSaving)return;
+  if(busy){$('tripStatus').textContent='Your photo collection is updating. Try adding moments again in a moment.';return}
+  try{tripTarget=tripForm();$('tripFiles').click()}catch(error){$('tripStatus').textContent=error.message;$('tripName').focus()}
+}
+function visitPhotos(place,date){tripSetForm({name:$(place).value.trim(),date:$(date).value});$('tripShelf').scrollIntoView({block:'center'});tripSelectFiles()}
 $('planPhotos').onclick=()=>visitPhotos('visit-place','visit-actual');
 $('passportPhotos').onclick=()=>visitPhotos('passportPlace','passportDate');
-$('tripAdd').onclick=()=>{
- if(!$('tripName').value.trim()||!$('tripDate').value){$('tripStatus').textContent='Enter a place and date first.';return}
- $('tripFiles').click();
+$('tripAdd').onclick=tripSelectFiles;
+for(const button of $('tripShelf').querySelectorAll('[data-trip-place]'))button.onclick=()=>{
+  if(tripSaving)return;tripSetForm({name:button.dataset.tripPlace,date:''});
+  $('tripStatus').textContent=button.dataset.tripPlace+' is ready. Add photos or choose moments you have already saved.';$('tripName').focus();
 };
-$('tripFiles').onchange=async e=>{
- const files=[...e.target.files],tripName=$('tripName').value.trim(),tripDate=$('tripDate').value;
- e.target.value='';
- if(!files.length||!tripName||!tripDate)return;
- $('tripAdd').disabled=true;
- let n=0;
- try{
- for(const file of files){
- $('tripStatus').textContent='Saving '+(n+1)+' of '+files.length+'…';
- if(!/^(image|video)\//.test(file.type))throw Error('Unsupported file: '+file.name);
- await put({id:crypto.randomUUID(),idea:'',tripName,tripDate,name:file.name,type:file.type,blob:file,note:'',created:new Date().toISOString()});n++;
- }
- $('tripStatus').textContent=n+' saved to '+tripName+'. Tap a moment to add your story.';
- }catch(err){$('tripStatus').textContent=n+' of '+files.length+' saved. '+err.message}
- finally{$('tripAdd').disabled=false;await render()}
+$('tripFiles').onchange=async event=>{
+  const files=[...event.target.files],target=tripTarget;event.target.value='';
+  if(!files.length||!target||tripSaving)return;
+  if(busy){$('tripStatus').textContent='Your photo collection is updating. Please choose these files again when it finishes.';return}
+  tripSaving=true;$('tripAdd').disabled=$('tripChoose').disabled=true;
+  try{
+    if(files.some(file=>!/^(image|video)\//.test(file.type)))throw Error('Choose photos or videos. No files were added.');
+    $('tripStatus').textContent='Saving '+files.length+' moments…';
+    const rows=files.map(file=>({id:crypto.randomUUID(),idea:'',tripName:target.name,tripDate:target.date,name:file.name,type:file.type,blob:file,note:'',created:new Date().toISOString()}));
+    await transaction('readwrite',store=>rows.forEach(row=>store.add(row)));
+    mediaChanged();tripAlbumKey=tripRefKey(target);await render();
+    $('tripStatus').textContent=rows.length+' '+(rows.length===1?'moment':'moments')+' added to '+target.name+'. Check cloud status above before closing.';
+  }catch(error){$('tripStatus').textContent='Unable to finish: '+error.message}
+  finally{tripSaving=false;$('tripAdd').disabled=$('tripChoose').disabled=false}
 };
-function showTrips(rows){
- const root=$('tripAlbums');root.replaceChildren();
- const groups=new Map();
- for(const r of rows.filter(r=>r.tripName&&r.tripDate).sort((a,b)=>b.tripDate.localeCompare(a.tripDate))){
- const key=tripGroup(r);
- if(!groups.has(key)){
- const heading=visualElement('h4','',r.tripName);
- const more=visualElement('button','',new Date(r.tripDate+'T12:00:00').toLocaleDateString('en-GB',{dateStyle:'medium'})+' · Add more');
- more.type='button';more.onclick=()=>{$('tripName').value=r.tripName;$('tripDate').value=r.tripDate;$('tripAdd').click()};
- const grid=document.createElement('div');grid.style.cssText='display:grid;grid-template-columns:repeat(auto-fill,minmax(min(135px,100%),1fr));gap:9px;margin:12px 0 22px';
- root.append(heading,more,grid);groups.set(key,grid);
- }
- const btn=visualElement('button','');btn.type='button';btn.style.cssText='position:relative;padding:0;border:0;overflow:hidden;aspect-ratio:1;cursor:pointer;border-radius:10px';
- const video=r.type.startsWith('video/'),el=document.createElement(video?'video':'img');
- const url=URL.createObjectURL(r.blob);visualURLs.push(url);
- if(video){el.muted=true;el.playsInline=true;el.preload='metadata';const play=visualElement('span','','▶');play.style.cssText='position:absolute;bottom:8px;left:8px;background:#0009;color:white;padding:5px';btn.append(play)}else{el.loading='lazy';el.alt=r.name}
- el.src=url;el.style.cssText='width:100%;height:100%;object-fit:cover;display:block';
- btn.setAttribute('aria-label','Open '+r.name);btn.append(el);btn.onclick=()=>{tripKey=key;visualOpen(r.id)};groups.get(key).append(btn);
- }
+function tripImage(row,tracking=visualURLs){
+  const video=row.type.startsWith('video/'),el=document.createElement(video?'video':'img');
+  const url=URL.createObjectURL(row.blob);tracking.push(url);el.src=url;
+  if(video){el.muted=true;el.playsInline=true;el.preload='metadata';el.setAttribute('aria-label',row.name+' · video')}
+  else{el.alt=row.name;el.loading='lazy'}return el;
 }
+function showTrips(rows){
+  const root=$('tripAlbums');root.replaceChildren();const groups=tripGroups(rows);
+  $('tripAlbumCount').textContent=groups.length+' '+(groups.length===1?'album':'albums');
+  const selected=groups.find(group=>group.key===tripAlbumKey);
+  if(selected){
+    const head=visualElement('div','trip-album-header'),text=visualElement('div');
+    const back=visualElement('button','btn outline','← All albums');back.type='button';back.onclick=()=>{tripAlbumKey=null;visualRenderGallery()};
+    text.append(back,visualElement('h4','',selected.name),visualElement('p','',tripLabel(selected)+' · '+selected.rows.length+' saved '+(selected.rows.length===1?'moment':'moments')));
+    const more=visualElement('button','btn','+ Add more');more.type='button';more.onclick=()=>{tripSetForm(selected);tripSelectFiles()};head.append(text,more);root.append(head);
+    const grid=visualElement('div','trip-photo-grid');
+    for(const row of selected.rows){const tile=visualCard(row);tile.querySelector('button').onclick=()=>{tripKey=selected.key;visualOpen(row.id)};grid.append(tile)}root.append(grid);return;
+  }
+  tripAlbumKey=null;
+  if(!groups.length){root.append(visualElement('p','trip-feedback','Your first album starts with a place and a photograph.'));return}
+  const grid=visualElement('div','trip-covers');
+  for(const group of groups){
+    const button=visualElement('button','trip-cover');button.type='button';
+    button.setAttribute('aria-label','Open '+group.name+' album, '+group.rows.length+' '+(group.rows.length===1?'moment':'moments')+(group.date?', '+group.date:''));
+    button.append(tripImage(group.rows.find(row=>row.type.startsWith('image/'))||group.rows[0]),visualElement('h4','',group.name),visualElement('p','',tripLabel(group)+' · '+group.rows.length+' '+(group.rows.length===1?'moment':'moments')),visualElement('span','','Open my album ↗'));
+    button.onclick=()=>{tripAlbumKey=group.key;tripSetForm(group);visualRenderGallery()};grid.append(button);
+  }root.append(grid);
+}
+$('tripChoose').onclick=()=>{
+  if(tripSaving)return;
+  try{tripTarget=tripForm()}catch(error){$('tripStatus').textContent=error.message;$('tripName').focus();return}
+  const grid=$('tripPickerGrid');grid.replaceChildren();tripPickerURLs.forEach(url=>URL.revokeObjectURL(url));tripPickerURLs=[];
+  $('tripPickerIntro').textContent='Add moments to '+tripTarget.name+'. They will stay in their existing albums and Visual Journal.';
+  for(const row of visualRows){
+    const label=visualElement('label','trip-pick'),check=document.createElement('input');check.type='checkbox';check.name='moment';check.value=row.id;
+    const included=tripReferences(row).some(ref=>tripRefKey(ref)===tripRefKey(tripTarget));check.checked=included;check.disabled=included;
+    label.append(check,tripImage(row,tripPickerURLs),visualElement('span','',visualName(row.name)+(included?' · Already in this album':'')));grid.append(label);
+  }
+  $('tripPickerStatus').textContent=visualRows.length?'Choose the moments you want to add.':'No saved moments yet. Close this and use Add photos or videos.';
+  $('tripPickerSave').disabled=!visualRows.length;$('tripPicker').showModal();
+};
+$('tripPickerCancel').onclick=()=>$('tripPicker').close();
+$('tripPicker').addEventListener('close',()=>{tripPickerURLs.forEach(url=>URL.revokeObjectURL(url));tripPickerURLs=[]});
+$('tripPickerForm').onsubmit=async event=>{
+  event.preventDefault();if(tripSaving||!tripTarget)return;
+  if(busy){$('tripPickerStatus').textContent='Your photo collection is updating. Try again in a moment.';return}
+  const ids=[...$('tripPickerGrid').querySelectorAll('input:checked:not(:disabled)')].map(input=>input.value),target=tripTarget;
+  if(!ids.length){$('tripPickerStatus').textContent='Choose at least one new moment.';return}
+  tripSaving=true;$('tripPickerSave').disabled=true;
+  try{
+    await transaction('readwrite',store=>{for(const id of ids){const request=store.get(id);request.onsuccess=()=>{if(!request.result){request.transaction.abort();return}store.put(tripAssign(request.result,target))}}});
+    mediaChanged();tripAlbumKey=tripRefKey(target);$('tripPicker').close();await render();
+    $('tripStatus').textContent=ids.length+' saved '+(ids.length===1?'moment':'moments')+' added to '+target.name+'. The originals and captions are kept.';
+  }catch(error){$('tripPickerStatus').textContent='Unable to add these moments. Your collection is unchanged. '+error.message}
+  finally{tripSaving=false;$('tripPickerSave').disabled=false}
+};
+const tripParams=new URLSearchParams(location.hash.slice(1));
+tripSetForm({name:(tripParams.get('outing')||'').slice(0,90),date:tripParams.get('visited')||''});
+if(tripParams.has('outing'))window.addEventListener('load',()=>{
+  document.querySelector('[data-main="life"]')?.click();document.querySelector('#sectionNav [data-go="world"]')?.click();
+},{once:true});
+
 function visualRenderGallery(rows=visualRows) {
   visualRows = rows;
   visualURLs.forEach(url => URL.revokeObjectURL(url));
@@ -4007,7 +4103,8 @@ function visualOpen(id) {
   else media.alt = row.name;
   $('vjMedia').replaceChildren(media);
   $('vjTitle').textContent = visualName(row.name);
-  $('vjSource').textContent = row.tripName ? row.tripName+' · '+row.tripDate : row.idea ? (row.idea.startsWith('living-') ? 'FROM MY LIVING EDIT' : 'FROM MY HONEY POT') : 'MY VISUAL JOURNAL';
+  const currentTrip=tripKey&&tripReferences(row).find(ref=>tripRefKey(ref)===tripKey);
+  $('vjSource').textContent = currentTrip ? currentTrip.name+(currentTrip.date?' · '+currentTrip.date:'') : row.tripName ? row.tripName+(row.tripDate?' · '+row.tripDate:'') : row.idea ? (row.idea.startsWith('living-') ? 'FROM MY LIVING EDIT' : 'FROM MY HONEY POT') : 'MY VISUAL JOURNAL';
   $('vjReadNote').textContent = row.note || 'There’s room for the story behind this moment.';
   $('vjFilename').textContent = row.name;
   $('vjDownload').href = visualDialogURL;
@@ -4143,10 +4240,14 @@ area.append(label,feedback);rows.filter(r=>r.idea===article.dataset.mediaIdea).f
 $('journalUpload').onchange=async e=>{await upload([...e.target.files],'');e.target.value=''};
 function asData(blob){return new Promise((resolve,reject)=>{const reader=new FileReader();reader.onload=()=>resolve(reader.result);reader.onerror=()=>reject(reader.error);reader.readAsDataURL(blob)})}
 $('mediaExport').onclick=async()=>{if(busy)return;busy=true;status('Preparing media backup. Keep this page open…');try{const rows=await all(),items=[];for(const r of rows){const {blob,...meta}=r;items.push({...meta,file:await asData(blob)})}const url=URL.createObjectURL(new Blob([JSON.stringify({app:'woman-progress-media',version:1,items})],{type:'application/json'}));const a=document.createElement('a');a.href=url;a.download='woman-in-progress-media-'+new Date().toISOString().slice(0,10)+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);status('Media backup prepared. Keep the downloaded file with your app backup.')}catch(e){status('Unable to export: '+e.message)}finally{busy=false}};
+function restoreTripReferences(value){
+  if(!Array.isArray(value)||value.some(ref=>!ref||typeof ref.name!=='string'||typeof ref.date!=='string'))throw Error('Invalid adventure album references');
+  return value.map(value=>{const ref=tripReference(value.name,value.date);return {id:tripRefKey(ref),...ref}});
+}
 async function restoreDiaryMedia(backup,ask=true,replace=false){
 if(busy)throw Error('Please wait for the current media operation.');
 busy=true;
-try{if(backup.app!=='woman-progress-media'||!Array.isArray(backup.items))throw Error('Not a media backup');const rows=backup.items.map(r=>{if(typeof r.id!=='string'||typeof r.name!=='string'||typeof r.created!=='string'||!/^image\/|^video\//.test(r.type)||typeof r.file!=='string')throw Error('Invalid media entry');const match=r.file.match(/^data:([^;,]+);base64,([A-Za-z0-9+/=\r\n]*)$/);if(!match||match[1]!==r.type)throw Error('Invalid media data');const raw=atob(match[2]);return {id:r.id,name:r.name,type:r.type,created:r.created,tripName:typeof r.tripName==='string'?r.tripName:'',tripDate:typeof r.tripDate==='string'?r.tripDate:'',idea:typeof r.idea==='string'?r.idea:'',note:typeof r.note==='string'?r.note:'',blob:new Blob([Uint8Array.from(raw,c=>c.charCodeAt(0))],{type:r.type})}});if(ask&&!confirm('Restore '+rows.length+' files? Existing files and their notes will be kept.'))return null;
+try{if(backup.app!=='woman-progress-media'||!Array.isArray(backup.items))throw Error('Not a media backup');const rows=backup.items.map(r=>{if(typeof r.id!=='string'||typeof r.name!=='string'||typeof r.created!=='string'||!/^image\/|^video\//.test(r.type)||typeof r.file!=='string')throw Error('Invalid media entry');const match=r.file.match(/^data:([^;,]+);base64,([A-Za-z0-9+/=\r\n]*)$/);if(!match||match[1]!==r.type)throw Error('Invalid media data');const raw=atob(match[2]);return {id:r.id,name:r.name,type:r.type,created:r.created,...(r.tripAlbums===undefined?{}:{tripAlbums:restoreTripReferences(r.tripAlbums)}),tripName:typeof r.tripName==='string'?r.tripName:'',tripDate:typeof r.tripDate==='string'?r.tripDate:'',idea:typeof r.idea==='string'?r.idea:'',note:typeof r.note==='string'?r.note:'',blob:new Blob([Uint8Array.from(raw,c=>c.charCodeAt(0))],{type:r.type})}});if(ask&&!confirm('Restore '+rows.length+' files? Existing files and their notes will be kept.'))return null;
 let added=0,skipped=0;
 await transaction('readwrite',store=>{
 if(replace)store.clear();
@@ -4189,6 +4290,7 @@ if('serviceWorker' in navigator&&location.protocol==='https:'){
   navigator.serviceWorker.register('./service-worker.js',{scope:'./'}).catch(()=>{});
 }
 </script></body></html>
+
 
 
 
