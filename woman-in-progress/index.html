@@ -2434,9 +2434,9 @@ function initCloudMorning(){
   panel.className='card diary-sync-panel';
   panel.innerHTML=`<h2>Private diary</h2>
     <form id="diarySignIn">
-      <label class="field">Email <input name="email" type="email" autocomplete="username" required></label>
+      <label class="field">Email <input name="email" type="email" autocomplete="username" autocapitalize="none" spellcheck="false" required></label>
       <label class="field">Password <input name="password" type="password" autocomplete="current-password" required></label>
-      <button class="btn" type="submit">Open diary</button>
+      <button class="btn" id="diaryOpenButton" type="submit">Open diary</button>
     </form>
     <details id="diaryRecovery">
       <summary>Set a password from a recovery email</summary>
@@ -2487,7 +2487,30 @@ function initCloudMorning(){
   const dirty=new Set();
   let persistPending=()=>{};
   let token,refresh,expires=0,busy=false,timer;
-  const client=window.supabase.createClient(endpoint,key);
+  async function diaryFetch(url,options={}){
+    const controller=new AbortController();
+    const external=options.signal;
+    const cancel=()=>controller.abort();
+    if(external?.aborted)cancel();
+    else external?.addEventListener('abort',cancel,{once:true});
+    const deadline=setTimeout(cancel,String(url).includes('/auth/v1/')?15000:45000);
+    try{return await fetch(url,{...options,signal:controller.signal})}
+    catch(error){
+      if(controller.signal.aborted&&!external?.aborted){
+        const timeout=new TypeError('The cloud connection timed out. Please try again.');
+        timeout.code='DIARY_CONNECTION_TIMEOUT';timeout.status=0;throw timeout;
+      }
+      throw error;
+    }finally{clearTimeout(deadline);external?.removeEventListener('abort',cancel)}
+  }
+  function diarySignInError(error){
+    if(error.code==='invalid_credentials')return 'The email or password was not recognised. Check the saved login for this app, or use Reset password.';
+    if(error.status===429||error.code==='over_request_rate_limit')return 'There have been too many sign-in attempts. Wait a few minutes before trying again.';
+    if(error.name==='AuthRetryableFetchError'||error.name==='TypeError'||error.code==='DIARY_CONNECTION_TIMEOUT'||error.status===0||error.status>=500)
+      return 'The cloud sign-in service is not responding. This does not mean your password is wrong. Your saved entries are still on this device. Please try again shortly.';
+    return error.message||'The diary could not open. Please try again.';
+  }
+  const client=window.supabase.createClient(endpoint,key,{global:{fetch:diaryFetch}});
   async function useSession(session){
     token=session.access_token;
     refresh=session.refresh_token;
@@ -2500,6 +2523,7 @@ function initCloudMorning(){
     if(result.error)throw result.error;
     if(!result.data.session)throw Error('Sign in to your diary.');
     await useSession(result.data.session);
+    return result.data.session;
   }
   async function request(path,method='GET',payload){
     if(Date.now()>expires-30000)await login({refresh_token:refresh},'refresh_token');
@@ -2508,7 +2532,7 @@ function initCloudMorning(){
       headers['Content-Type']='application/json';
       headers.Prefer='return=representation';
     }
-    const response=await fetch(endpoint+path,{method,headers,body:payload===undefined?undefined:JSON.stringify(payload)});
+    const response=await diaryFetch(endpoint+path,{method,headers,body:payload===undefined?undefined:JSON.stringify(payload)});
     if(!response.ok){
       let detail={};
       try{detail=await response.json()}catch(error){}
@@ -2651,15 +2675,19 @@ function initCloudMorning(){
   async function openDiary(session,credentials){
     if(busy)return;
     busy=true;
+    const openButton=$('diaryOpenButton');
+    openButton.disabled=true;openButton.textContent='Opening…';
+    form.setAttribute('aria-busy','true');
     form.elements.password.value='';
-    status.textContent='Opening your private diary…';
+    status.textContent=credentials?'Checking your sign-in…':'Reconnecting to your diary…';
     let openedOnline=navigator.onLine;
     try{
-      if(session)await useSession(session);else await login(credentials,'password');
+      if(session)await useSession(session);else session=await login({...credentials,email:credentials.email.trim()},'password');
       const pendingRaw=localStorage.getItem(pendingKey);
       let pending=pendingRaw?JSON.parse(pendingRaw):null;
       let user;
-      if(!openedOnline&&session?.user)user=session.user;
+      if(credentials&&session?.user)user=session.user;
+      else if(!openedOnline&&session?.user&&session.expires_at*1000>Date.now())user=session.user;
       else{
         const verified=await client.auth.getUser();
         if(verified.error){
@@ -2675,6 +2703,7 @@ function initCloudMorning(){
       if(!openedOnline&&!cached)throw Error('Open this diary online once before using its saved copy.');
       const savedStates=()=>['records','media'].map(kind=>({kind,revision:cached.revisions[kind],payload:cached.bases?.[kind] ?? (kind==='records'?{app:'woman-in-progress',version:3,data:cached.data}:cached.media)}));
       let states;
+      status.textContent='Sign-in confirmed. Loading your entries and photos…';
       if(openedOnline){
         try{states=await request('/rest/v1/rpc/read_living_diary_state')}
         catch(error){
@@ -2724,6 +2753,7 @@ function initCloudMorning(){
           data:JSON.parse(JSON.stringify(data)),media:await $('mediaImport').exportDiaryMedia()};
         await cache('put','before-sync:'+ownerId,recoveryPoint);
         const records=existing.get('records').payload;
+        status.textContent='Restoring your saved entries and photos…';
         await $('mediaImport').restoreDiaryMedia(existing.get('media').payload,false,true);
         localStorage.setItem('living-diary-before-cloud-v1',JSON.stringify(data));
         data={...blank(),...records.data};
@@ -2751,8 +2781,13 @@ function initCloudMorning(){
       status.textContent=openedOnline?'Connected to Supabase.':'Cloud unavailable. Your saved copy is open; changes stay on this device until sync succeeds.';
       if(dirty.size&&openedOnline)schedule();
       await queueLocal();
-    }catch(error){status.textContent=error.message}
-    finally{busy=false;if(dirty.size&&openedOnline)schedule()}
+    }catch(error){status.textContent=diarySignInError(error)}
+    finally{
+      if(credentials)credentials.password='';
+      busy=false;openButton.disabled=false;openButton.textContent='Open diary';
+      form.removeAttribute('aria-busy');
+      if(dirty.size&&openedOnline)schedule();
+    }
   };
   form.onsubmit=event=>{
     event.preventDefault();
@@ -2767,7 +2802,7 @@ function initCloudMorning(){
   client.auth.onAuthStateChange((event)=>{if(event==='PASSWORD_RECOVERY')showRecovery()});
   setTimeout(async()=>{
     const {data:auth,error}=await client.auth.getSession();
-    if(error){status.textContent=error.message;return}
+    if(error){status.textContent=diarySignInError(error);return}
     if(recovering){showRecovery();return}
     if(auth.session)await openDiary(auth.session);
   },0);
