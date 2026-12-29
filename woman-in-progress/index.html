@@ -2475,6 +2475,7 @@ function initCloudMorning(){
       const request=method==='get'?store.get(key):store.put(value,key);
       tx.oncomplete=()=>resolve(request.result);
       tx.onerror=()=>reject(tx.error);
+      tx.onabort=()=>reject(tx.error||Error('Browser recovery storage operation was cancelled.'));
     });
   }
   let cacheQueue=Promise.resolve();
@@ -2564,12 +2565,14 @@ function initCloudMorning(){
     }
     throw Error('The diary changed repeatedly on another device. Your edits are kept here. Retry sync.');
   }
+  const diaryIsOpen=()=>panel.dataset.diaryOpen==='true';
   function schedule(){
+    if(!diaryIsOpen())return;
     clearTimeout(timer);
     timer=setTimeout(flush,800);
   }
   async function flush(){
-    if(!dirty.size)return;
+    if(!diaryIsOpen()||!dirty.size)return;
     if(busy){status.textContent='Finishing the current operation. Your changes will sync next.';schedule();return;}
     if(!navigator.onLine){retry.hidden=false;status.textContent='Offline. Changes are saved on this device and will sync when connected.';return;}
     busy=true;
@@ -2673,7 +2676,10 @@ function initCloudMorning(){
     event.returnValue='';
   });
   async function openDiary(session,credentials){
-    if(busy)return;
+    if(busy||diaryIsOpen())return;
+    clearTimeout(timer);
+    dirty.clear(); // Durable unsynced changes are reloaded from the saved pending marker.
+    let openingStage='Signing in';
     busy=true;
     const openButton=$('diaryOpenButton');
     openButton.disabled=true;openButton.textContent='Opening…';
@@ -2683,6 +2689,7 @@ function initCloudMorning(){
     let openedOnline=navigator.onLine;
     try{
       if(session)await useSession(session);else session=await login({...credentials,email:credentials.email.trim()},'password');
+      openingStage='Checking local recovery data';
       const pendingRaw=localStorage.getItem(pendingKey);
       let pending=pendingRaw?JSON.parse(pendingRaw):null;
       let user;
@@ -2703,6 +2710,7 @@ function initCloudMorning(){
       if(!openedOnline&&!cached)throw Error('Open this diary online once before using its saved copy.');
       const savedStates=()=>['records','media'].map(kind=>({kind,revision:cached.revisions[kind],payload:cached.bases?.[kind] ?? (kind==='records'?{app:'woman-in-progress',version:3,data:cached.data}:cached.media)}));
       let states;
+      openingStage='Loading cloud records and photos';
       status.textContent='Sign-in confirmed. Loading your entries and photos…';
       if(openedOnline){
         try{states=await request('/rest/v1/rpc/read_living_diary_state')}
@@ -2736,6 +2744,7 @@ function initCloudMorning(){
       const receivedRecords=existing.get('records').payload;
       if(receivedRecords.app!=='woman-in-progress'||!receivedRecords.data||typeof receivedRecords.data!=='object')throw Error('The cloud records file is invalid.');
       if(pending&&pending.user_id!==user.id)throw Error('This browser has pending edits for another account. Export them before continuing.');
+      openingStage='Merging unsynced edits';
       if(pending){
         if(!cached)throw Error('Unsynced edits need recovery. Export your local records and media before continuing.');
         const localRecords={app:'woman-in-progress',version:3,data};
@@ -2749,19 +2758,27 @@ function initCloudMorning(){
       {
         // Save a separate, immutable recovery point before applying anything from the cloud.
         // This does not replace the merge base or the pending-change marker.
+        openingStage='Saving a local recovery copy';
         const recoveryPoint={app:'woman-in-progress-recovery',version:1,created:new Date().toISOString(),
           data:JSON.parse(JSON.stringify(data)),media:await $('mediaImport').exportDiaryMedia()};
-        await cache('put','before-sync:'+ownerId,recoveryPoint);
+        const recoveryKey='before-sync:'+ownerId;
+        // Keep the original recovery point instead of overwriting it on failed retries.
+        if(!(await cache('get',recoveryKey)))await cache('put',recoveryKey,recoveryPoint);
+        else await cache('put',recoveryKey+':latest',recoveryPoint);
         const records=existing.get('records').payload;
+        openingStage='Restoring photos on this device';
         status.textContent='Restoring your saved entries and photos…';
         await $('mediaImport').restoreDiaryMedia(existing.get('media').payload,false,true);
-        localStorage.setItem('living-diary-before-cloud-v1',JSON.stringify(data));
+        openingStage='Restoring records on this device';
+        if(!localStorage.getItem('living-diary-before-cloud-v1'))localStorage.setItem('living-diary-before-cloud-v1',JSON.stringify(data));
         data={...blank(),...records.data};
-        save();
+        localStorage.setItem(KEY,JSON.stringify(data));
       }
+      openingStage='Rendering your diary';
       render();
       const remember=()=>localStorage.setItem(pendingKey,JSON.stringify({user_id:user.id,revisions:{...revisions},dirty:[...dirty]}));
       diaryCloudChanged=kind=>{
+        if(!diaryIsOpen())return;
         dirty.add(kind);
         retry.hidden=false;
         generations[kind]++;
@@ -2780,13 +2797,17 @@ function initCloudMorning(){
       if(root)root.hidden=false;
       status.textContent=openedOnline?'Connected to Supabase.':'Cloud unavailable. Your saved copy is open; changes stay on this device until sync succeeds.';
       if(dirty.size&&openedOnline)schedule();
-      await queueLocal();
-    }catch(error){status.textContent=diarySignInError(error)}
+      try{await queueLocal()}catch(error){status.textContent='Diary open, but the local recovery copy could not be refreshed. '+(error?.message||'Browser storage is unavailable.');}
+    }catch(error){
+      // Never allow a partial restore to trigger uploads or background refresh.
+      clearTimeout(timer);
+      status.textContent=openingStage+': '+diarySignInError(error)+' No pending changes will be uploaded until the diary opens successfully.';
+    }
     finally{
       if(credentials)credentials.password='';
       busy=false;openButton.disabled=false;openButton.textContent='Open diary';
       form.removeAttribute('aria-busy');
-      if(dirty.size&&openedOnline)schedule();
+      if(diaryIsOpen()&&dirty.size&&openedOnline)schedule();
     }
   };
   form.onsubmit=event=>{
@@ -2811,7 +2832,7 @@ function initCloudMorning(){
       document.activeElement?.matches('input,textarea,select,[contenteditable="true"]'));
   }
   async function refreshCloud(){
-    if(!ownerId||busy||dirty.size||document.hidden||cloudEditorActive())return;
+    if(!diaryIsOpen()||!ownerId||busy||dirty.size||document.hidden||cloudEditorActive())return;
     busy=true;
     try{
       // Check revision markers before fetching changed records or photos.
