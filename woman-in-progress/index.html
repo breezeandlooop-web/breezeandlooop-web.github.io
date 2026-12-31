@@ -824,6 +824,7 @@ body.life-areas-open .section-nav button{font-size:11px;padding:9px 0}
   </div>
   <div class="lw-panel" id="lwWrite" role="tabpanel" aria-labelledby="lwTabWrite" hidden>
     <div class="lw-editor-bar"><p id="morningDate" class="lw-meta"></p><div class="lw-day-buttons" aria-label="Change journal date"><button type="button" id="pagesPrev" aria-label="Previous journal day">←</button><button type="button" id="lwToday">Today</button><button type="button" id="pagesNext" aria-label="Next journal day">→</button></div></div>
+    <p class="lw-small" id="lwWritingPrompt"></p>
     <label for="lwTitle">Give this page a title, if you like</label>
     <input id="lwTitle" type="text" placeholder="A thought I want to keep…" maxlength="240">
     <label for="morningText" class="lw-field-label">What’s on my mind?</label>
@@ -834,11 +835,13 @@ body.life-areas-open .section-nav button{font-size:11px;padding:9px 0}
     <p id="lwStudyDate" class="lw-meta"></p>
     <div class="lw-study-spread">
       <div>
-        <h3 class="lw-study-title">Read.<br>Question.<br>Reflect.</h3>
-        <label for="lwPassage">Passage I’m studying</label>
+        <h3 class="lw-study-title" id="lwDailyRef"></h3>
+        <p class="lw-small" id="lwDailyPrompt"></p>
+        <a class="lw-link" id="lwContext" target="_blank" rel="noopener noreferrer" hidden></a>
+        <label for="lwPassage">Choose my own passage</label>
         <input id="lwPassage" data-lw-field="passage" type="text" placeholder="Book, chapter or verses" maxlength="240">
         <a id="lwReadPassage" class="lw-link" href="https://www.biblegateway.com/" target="_blank" rel="noopener noreferrer" hidden>Read the passage ↗</a>
-        <button type="button" class="lw-link" id="lwSuggest">Suggest a starting passage ↗</button>
+        <button type="button" class="lw-link" id="lwSuggest">Suggest from my writing ↗</button>
         <p id="lwSuggestion" class="lw-small" aria-live="polite"></p>
         <details class="lw-entry-reference"><summary>Return to what I wrote</summary><p id="lwEntryReference" class="lw-small"></p></details>
       </div>
@@ -1348,9 +1351,8 @@ function tdSetRest(date,reason,restore=false) {
 }
 
 function tdStudy(date=tdDay()) {
-  const dates=Object.keys(data.lifeWordStudy || {}).filter(key => key<=date && String(data.lifeWordStudy[key]?.passage || '').trim()).sort().reverse();
-  const chosen=dates[0];
-  return chosen ? {date:chosen,...data.lifeWordStudy[chosen]} : null;
+  const reading=lwReading(date);
+  return {...data.lifeWordStudy?.[date],date,passage:reading.reference,prompt:reading.theme+' · '+reading.question};
 }
 
 function tdMomentum(date=tdDay()) {
@@ -1458,8 +1460,8 @@ function tdRenderHub() {
   const study=tdStudy();
   $('tdPassage').textContent=study?.passage || 'A little space for the Word.';
   const reflection=study && (study.practice || study.connection || study.observation);
-  $('tdReflection').textContent=reflection ? String(reflection).slice(0,220)+(String(reflection).length>220 ? '…' : '') : 'Choose a passage or return to a reflection in Kingdom Living.';
-  $('tdStudyOpen').textContent=study ? 'Return to my study · '+study.date+' ↗' : 'Open Kingdom Living ↗';
+  $('tdReflection').textContent=reflection ? String(reflection).slice(0,220)+(String(reflection).length>220 ? '…' : '') : study.prompt;
+  $('tdStudyOpen').textContent='Study & write ↗';
   for(const [id,field] of [['tdFocus','focus'],['tdMood','mood'],['tdEnergy','energy'],['tdCheckNote','note']]) {
     if(tdFormDate!==date||document.activeElement!==$(id))$(id).value=tdValue(field,date);
   }
@@ -1489,7 +1491,7 @@ function renderToday() {
 }
 
 function tdOpenStudy() {
-  archivePage=tdStudy()?.date || tdDay();
+  archivePage=tdDay()===careerToday() ? '' : tdDay();
   lifeWordTab='Study';goto('pages');
 }
 
@@ -2194,7 +2196,7 @@ const lifeWordPending = new Map();
 const lifeWordStudyFields = ['title', 'passage', 'observation', 'connection', 'practice'];
 
 function lifeWordKey() {
-  return archivePage || morningKey();
+  return archivePage || careerToday();
 }
 
 function lifeWordValue(date, field) {
@@ -2216,7 +2218,8 @@ function lifeWordEntries() {
 }
 
 function lifeWordSave(field, value, status) {
-  const date = lifeWordKey();
+  const date = archivePage || $('lwDate').value || lifeWordKey();
+  if(!archivePage && date!==careerToday())archivePage=date;
   const pendingKey = JSON.stringify([date, field]);
   const saved = projectWrite(() => {
     if (field === 'writing') {
@@ -2256,9 +2259,18 @@ function lifeWordUpdateRead() {
   $('lwReadTitle').textContent = title || (writing.trim() ? 'My reflection' : 'A page for today.');
   $('lwReadText').textContent = writing || 'Start with what’s on your mind. Your writing and the study you add will stay together on this date.';
   $('lwEdit').textContent = writing.trim() ? 'Edit this entry ↗' : 'Start writing ↗';
-  $('lwSavedPassage').textContent = lifeWordValue(date, 'passage');
+  const reading=lwReading(date), plan=lwDaily(date);
+  const passage=reading.reference;
+  $('lwSavedPassage').textContent=passage;
+  $('lwDailyRef').textContent=passage;
+  $('lwDailyPrompt').textContent=reading.theme+' · '+reading.question;
+  $('lwWritingPrompt').textContent=passage+' · '+reading.question;
+  $('lwPassage').placeholder=plan.reference;
+  $('lwContext').hidden=!reading.context;
+  $('lwContext').textContent=reading.context || '';
+  if(reading.context) $('lwContext').href='https://www.biblegateway.com/passage/?search='+encodeURIComponent(reading.chapter)+'&version=KJV';
   $('lwEntryReference').textContent = writing || 'Write a reflection first, or choose a passage you want to study.';
-  const passage = String(lifeWordValue(date, 'passage')).trim();
+  $('lwReadPassage').textContent='Read '+passage+' ↗';
   $('lwReadPassage').hidden = !passage;
   if (passage) {
     $('lwReadPassage').href = 'https://www.biblegateway.com/passage/?search=' + encodeURIComponent(passage) + '&version=KJV';
@@ -2289,12 +2301,49 @@ function lifeWordSelectDate(date, tab = lifeWordTab) {
   const index = days.findIndex(day => actionDate(day) === date);
   if (index >= 0) {
     if (!chooseDay(index)) return;
-    archivePage = '';
-  } else archivePage = date;
+    archivePage = date===careerToday() ? '' : date;
+  } else archivePage = date===careerToday() ? '' : date;
   lifeWordTab = tab;
   renderMorning();
 }
 
+function lwDaily(date) {
+  const start = [
+    ['Proverbs 25:28','Where do I need a boundary to protect my peace?'],
+    ['Romans 12:1–2','Which thought do I want to question before I carry it into this year?'],
+    ['James 1:19–25','When would listening a little longer change my response?'],
+    ['Proverbs 4:20–27','What has been shaping my attention lately?'],
+    ['Galatians 5:22–25','Where could I practise gentleness and self-control together?'],
+    ['1 Corinthians 9:24–27','What small discipline would help me live the life I feel inspired to live?'],
+    ['2 Timothy 1:6–7','What would it look like to act from love and courage today?']
+  ];
+  const books = [['Matthew',28],['Mark',16],['Luke',24],['John',21],['Acts',28],['Romans',16],['1 Corinthians',16],['2 Corinthians',13],['Galatians',6],['Ephesians',6],['Philippians',4],['Colossians',4],['1 Thessalonians',5],['2 Thessalonians',3],['1 Timothy',6],['2 Timothy',4],['Titus',3],['Philemon',1],['Hebrews',13],['James',5],['1 Peter',5],['2 Peter',3],['1 John',5],['2 John',1],['3 John',1],['Jude',1],['Revelation',22],['Psalm',150],['Proverbs',31]];
+  const length=start.length+books.reduce((sum,b)=>sum+b[1],0);
+  const offset=(Date.parse(date+'T00:00:00Z')-Date.UTC(2026,11,31))/86400000;
+  let day=((offset%length)+length)%length;
+  if(day<start.length) return {reference:start[day][0], theme:'Self-governance · Day '+(day+1)+' of 7', question:start[day][1]};
+  day-=start.length;
+  for(const [book,count] of books){
+    if(day>=count){day-=count;continue}
+    const chapter=day+1;
+    const focus=book==='Matthew' ? [23,11,17,4,9,33,24,10,13,31,28,34,23,29,18,26,20,4,26,16,22,39,12,42,40,41,54,20][day] : null;
+    const question=book==='Psalm' ? 'Which line could become my prayer today?' : book==='Proverbs' ? 'Which saying speaks to a decision I have to make?' : [
+      'What do I learn about God here, and which verse shows me that?',
+      'Whose perspective have I overlooked in this reading?',
+      'Which words challenge an assumption I have carried?',
+      'How does this passage build on what I read yesterday?',
+      'Where do I recognise this tension in my own life?',
+      'What question would I bring to God after reading this?',
+      'What is one thing I can put into practice today?'
+    ][day%7];
+    return {reference:book+' '+chapter+(focus ? ':'+focus : ''),theme:book==='Psalm' ? 'Praying through Psalms' : book==='Proverbs' ? 'Everyday wisdom' : 'Through the New Testament · '+book,question,context:focus ? 'Read Matthew '+chapter+' in context ↗' : '',chapter:book+' '+chapter};
+  }
+}
+function lwReading(date){
+  const plan=lwDaily(date);
+  const chosen=String(lifeWordValue(date,'passage')).trim();
+  return chosen && chosen!==plan.reference ? {reference:chosen,theme:'My chosen passage',question:'What stands out to me in this passage?'} : plan;
+}
 function lifeWordSuggestion(writing) {
   const choices = [
     {reference: 'Ecclesiastes 3:1–13', theme: 'Changing seasons', words: ['change', 'season', 'moving on', 'move on', 'letting go', 'disconnect', 'familiar'], question: 'What am I ready to keep, grieve or release in this season?'},
@@ -2307,10 +2356,10 @@ function lifeWordSuggestion(writing) {
     {reference: 'Matthew 11:25–30', theme: 'Rest and burdens', words: ['tired', 'exhausted', 'overwhelmed', 'burden', 'rest', 'burnout'], question: 'What am I carrying, and how does Jesus describe rest?'}
   ];
   const text = String(writing).toLowerCase();
-  let selected = choices[0];
+  let selected = lwDaily(lifeWordKey());
   let highest = 0;
   for (const choice of choices) {
-    const matches = choice.words.filter(word => text.includes(word)).length;
+    const matches = choice.words.filter(word => (' '+text.replace(/[^a-z-]+/g,' ')+' ').includes(' '+word+' ')).length;
     if (matches > highest) {
       selected = choice;
       highest = matches;
@@ -2339,7 +2388,21 @@ function renderMorning() {
   lifeWordShow(lifeWordTab);
 }
 
-function initLifeWord() {
+function initLifeWord() { 
+  let lastDay=careerToday();
+  function refreshReading(){
+    const today=careerToday();
+    if(lastDay===today || document.hidden)return;
+    if(view==='pages' && !archivePage && $('v-pages').contains(document.activeElement) && document.activeElement.matches('input,textarea')){
+      archivePage=lastDay;
+    }
+    if(tdDate===lastDay)tdDate='';
+    lastDay=today;
+    if(view==='today')tdRenderHub();
+    if(view==='pages' && !archivePage)renderMorning();
+  }
+  document.addEventListener('visibilitychange',refreshReading);
+  setInterval(refreshReading,30000);
   for (const tab of ['Read', 'Write', 'Study', 'Archive']) {
     const button = $('lwTab' + tab);
     button.onclick = () => lifeWordShow(tab);
@@ -2371,13 +2434,16 @@ function initLifeWord() {
     input.oninput = () => lifeWordSave(input.dataset.lwField, input.value, $('lwStudyStatus'));
   });
   $('lwSuggest').onclick = () => {
+    const suggestion = lifeWordSuggestion(lifeWordValue(lifeWordKey(), 'writing'));
+    if(!suggestion.matched){
+      $('lwSuggestion').textContent='No clear match in this entry. The daily reading is '+suggestion.reference+' · '+suggestion.question;
+      return;
+    }
     const existing = String(lifeWordValue(lifeWordKey(), 'passage')).trim();
     if (existing && !confirm('Replace the selected passage? Your study notes will stay with this entry.')) return;
-    const suggestion = lifeWordSuggestion(lifeWordValue(lifeWordKey(), 'writing'));
     $('lwPassage').value = suggestion.reference;
     const saved = lifeWordSave('passage', suggestion.reference, $('lwStudyStatus'));
-    if (saved) $('lwSuggestion').textContent = suggestion.theme + ' · ' + suggestion.question
-      + (suggestion.matched ? ' Suggested from themes in your writing. Read the passage in context and choose what fits.' : ' A general starting passage. You can choose any book, chapter or verse.');
+    if (saved) $('lwSuggestion').textContent = suggestion.theme + ' · ' + suggestion.question;
   };
   $('lwRetrySave').onclick = () => {
     const originalDate = lifeWordKey();
@@ -2385,7 +2451,7 @@ function initLifeWord() {
       archivePage = pending.date;
       lifeWordSave(pending.field, pending.value, $('lwPendingStatus'));
     }
-    archivePage = originalDate === morningKey() ? '' : originalDate;
+    archivePage = originalDate === careerToday() ? '' : originalDate;
     renderMorning();
   };
   window.addEventListener('beforeunload', event => {
