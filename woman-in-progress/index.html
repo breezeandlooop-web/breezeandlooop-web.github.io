@@ -859,11 +859,11 @@ body.life-areas-open .section-nav button{font-size:11px;padding:9px 0}
         <h3 class="lw-study-title" id="lwDailyRef"></h3>
         <p class="lw-small" id="lwDailyPrompt"></p>
         <a class="lw-link" id="lwContext" target="_blank" rel="noopener noreferrer" hidden></a>
-        <label for="lwPassage">Choose my own passage</label>
+        <button type="button" id="lwRestoreDaily" class="lw-link" hidden></button><label for="lwPassage">Choose my own passage</label>
         <input id="lwPassage" data-lw-field="passage" type="text" placeholder="Book, chapter or verses" maxlength="240">
         <a id="lwReadPassage" class="lw-link" href="https://www.biblegateway.com/" target="_blank" rel="noopener noreferrer" hidden>Read the passage ↗</a>
         <button type="button" class="lw-link" id="lwSuggest">Suggest from my writing ↗</button>
-        <p id="lwSuggestion" class="lw-small" aria-live="polite"></p>
+        <div id="lwSuggestion" class="lw-small" aria-live="polite"></div>
         <details class="lw-entry-reference"><summary>Return to what I wrote</summary><p id="lwEntryReference" class="lw-small"></p></details>
       </div>
       <div>
@@ -2412,6 +2412,9 @@ function lifeWordUpdateRead() {
   $('lwDailyPrompt').textContent=reading.theme+' · '+reading.question;
   $('lwWritingPrompt').textContent=passage+' · '+reading.question;
   $('lwPassage').placeholder=plan.reference;
+  $('lwRestoreDaily').hidden=passage===plan.reference;
+  $('lwRestoreDaily').textContent='Return to daily reading · '+plan.reference;
+  $('lwSuggestion').replaceChildren();
   $('lwContext').hidden=!reading.context;
   $('lwContext').textContent=reading.context || '';
   if(reading.context) $('lwContext').href='https://www.biblegateway.com/passage/?search='+encodeURIComponent(reading.chapter)+'&version=KJV';
@@ -2488,11 +2491,14 @@ function lwDaily(date) {
 function lwReading(date){
   const plan=lwDaily(date);
   const chosen=String(lifeWordValue(date,'passage')).trim();
-  return chosen && chosen!==plan.reference ? {reference:chosen,theme:'My chosen passage',question:'What stands out to me in this passage?'} : plan;
+  return chosen && chosen!==plan.reference ? lwChoices().find(c=>c.reference===chosen) || {reference:chosen,theme:'My chosen passage',question:'What stands out to me in this passage?'} : plan;
 }
-function lifeWordSuggestion(writing) {
+function lwChoices() {
   const choices = [
-    {reference: 'Ecclesiastes 3:1–13', theme: 'Changing seasons', words: ['change', 'season', 'moving on', 'move on', 'letting go', 'disconnect', 'familiar'], question: 'What am I ready to keep, grieve or release in this season?'},
+    {reference:'Romans 12:1–2',theme:'Renewing the mind',words:['renew my mind','renewing my mind','change my thinking','old patterns','mindset','renewal','transformation'],question:'Which pattern am I ready to question, and what might a renewed mind look like today?'},
+    {reference:'Galatians 5:22–25',theme:'Self-control',words:['self-control','self control','self governance','self-governance','patience','gentleness'],question:'What would it look like to practise gentleness and self-control together?'},
+    {reference:'Ephesians 2:8–10',theme:'Purpose and grace',words:['my purpose','my calling','called to be','feel called','good works'],question:'What would I choose to do today if I had nothing to prove?'},
+    {reference: 'Ecclesiastes 3:1–13', theme: 'Changing seasons', words: ['season of life','new season','changing seasons','end of a season','time to let go','a time for everything','season of change'], question: 'What am I ready to keep, grieve or release in this season?'},
     {reference: 'Psalm 23', theme: 'Companionship and care', words: ['alone', 'lonely', 'loneliness', 'comfort', 'sadness', 'grief'], question: 'What does care and companionship look like in this passage?'},
     {reference: 'Philippians 4:4–13', theme: 'Uneasiness and contentment', words: ['anxiety', 'anxious', 'worry', 'uneasy', 'uneasiness', 'peace'], question: 'What does Paul connect with prayer, attention and contentment?'},
     {reference: 'Psalm 139:1–18', theme: 'Being known', words: ['confidence', 'worth', 'comparison', 'self-doubt', 'insecure'], question: 'What does this passage say about being known and valued?'},
@@ -2501,17 +2507,16 @@ function lifeWordSuggestion(writing) {
     {reference: 'Psalm 103:1–14', theme: 'Gratitude and compassion', words: ['grateful', 'gratitude', 'thankful', 'blessed', 'perspective'], question: 'What am I grateful for, and where do I need compassion?'},
     {reference: 'Matthew 11:25–30', theme: 'Rest and burdens', words: ['tired', 'exhausted', 'overwhelmed', 'burden', 'rest', 'burnout'], question: 'What am I carrying, and how does Jesus describe rest?'}
   ];
-  const text = String(writing).toLowerCase();
-  let selected = lwDaily(lifeWordKey());
-  let highest = 0;
-  for (const choice of choices) {
-    const matches = choice.words.filter(word => (' '+text.replace(/[^a-z-]+/g,' ')+' ').includes(' '+word+' ')).length;
-    if (matches > highest) {
-      selected = choice;
-      highest = matches;
-    }
+  return choices;
+}
+function lifeWordSuggestion(writing) {
+  const text=' '+String(writing).toLowerCase().replace(/[^a-z-]+/g,' ')+' ';
+  const results=[];
+  for(const choice of lwChoices()){
+    const hits=choice.words.filter(word=>text.includes(' '+word+' '));
+    if(hits.length)results.push({...choice,hits});
   }
-  return {...selected, matched: highest > 0};
+  return results.sort((a,b)=>b.hits.length-a.hits.length);
 }
 
 function renderMorning() {
@@ -2579,17 +2584,27 @@ function initLifeWord() {
   $('lwStudy').querySelectorAll('[data-lw-field]').forEach(input => {
     input.oninput = () => lifeWordSave(input.dataset.lwField, input.value, $('lwStudyStatus'));
   });
+  function chooseReading(ref){
+    const prior=String(lifeWordValue(lifeWordKey(),'passage')).trim();
+    if(prior && prior!==ref && !confirm('Replace '+prior+' with '+(ref||lwDaily(lifeWordKey()).reference)+'? Your writing and notes will stay.'))return;
+    $('lwPassage').value=ref;
+    lifeWordSave('passage',ref,$('lwStudyStatus'));
+  }
+  $('lwRestoreDaily').onclick=()=>chooseReading('');
   $('lwSuggest').onclick = () => {
-    const suggestion = lifeWordSuggestion(lifeWordValue(lifeWordKey(), 'writing'));
-    if(!suggestion.matched){
-      $('lwSuggestion').textContent='No clear match in this entry. The daily reading is '+suggestion.reference+' · '+suggestion.question;
-      return;
+    const date=lifeWordKey(), plan=lwDaily(date), box=$('lwSuggestion');
+    const options=lifeWordSuggestion(lifeWordValue(date,'writing'));
+    box.textContent=options.length?'Possible themes from your words. Choose a passage only if it fits.':'No clear alternative. Your daily reading is '+plan.reference+' · '+plan.question;
+    for(const o of options){
+      const p=document.createElement('p'), link=document.createElement('a'), use=document.createElement('button');
+      p.textContent=o.theme+' · Matched “'+o.hits.join('”, “')+'”. '+o.question+' ';
+      link.href='https://www.biblegateway.com/passage/?search='+encodeURIComponent(o.reference)+'&version=KJV';
+      link.target='_blank';link.rel='noopener noreferrer';link.className='lw-link';link.textContent='Preview '+o.reference+' ↗';
+      use.type='button';use.className='lw-link';use.disabled=o.reference===lwReading(date).reference;
+      use.textContent=use.disabled?'Current reading':'Use '+o.reference;
+      use.onclick=()=>{if(date===lifeWordKey())chooseReading(o.reference)};
+      p.append(link,document.createElement('br'),use);box.append(p);
     }
-    const existing = String(lifeWordValue(lifeWordKey(), 'passage')).trim();
-    if (existing && !confirm('Replace the selected passage? Your study notes will stay with this entry.')) return;
-    $('lwPassage').value = suggestion.reference;
-    const saved = lifeWordSave('passage', suggestion.reference, $('lwStudyStatus'));
-    if (saved) $('lwSuggestion').textContent = suggestion.theme + ' · ' + suggestion.question;
   };
   $('lwRetrySave').onclick = () => {
     const originalDate = lifeWordKey();
