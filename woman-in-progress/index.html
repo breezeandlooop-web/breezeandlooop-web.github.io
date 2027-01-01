@@ -619,11 +619,32 @@ body.life-areas-open .section-nav button{font-size:11px;padding:9px 0}
 .la-care-media{margin:0 0 20px}.la-care-photos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:0 0 14px}.la-care-photo-open{display:block;padding:0;border:0;background:#faf4f6;cursor:pointer;min-width:0}.la-care-photo-open img{display:block;width:100%;height:86px;object-fit:cover}.la-care-cover{grid-column:1/-1}.la-care-cover img{height:auto;max-height:420px;object-fit:contain}.la-care-add{font-size:12px!important;min-height:40px!important;padding:9px 12px!important;cursor:pointer}.la-care-photo-field input{width:100%;font:inherit;padding:12px 0}.la-care-photo-field small{font-size:12px;line-height:1.5;color:#75676d}.la-care-photo-preview{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.la-care-photo-preview img{display:block;width:100%;height:160px;object-fit:contain;background:#faf4f6}.la-dialog[open]{max-height:90dvh;overflow:auto}.la-care-photo-open:focus-visible{outline:2px solid #793447;outline-offset:3px}
 @media(max-width:680px){.la-care-cover img{max-height:390px}.la-care-photo-preview img{height:135px}}
 
+#v-today .compass{margin:0 0 20px;border-top:3px solid #793447;background:#fffdfb;overflow-wrap:anywhere;font-size:14px;line-height:1.5}
+.compass .cpTop,.compass .cpRow{display:flex;flex-wrap:wrap;align-items:center;gap:10px;justify-content:space-between}
+.compass .cpRow{justify-content:flex-start}
+.compass p{margin:6px 0 12px}.compass small,#cpContext{color:#705c64;font-size:12px}
+#v-today .compass textarea,#v-today .compass input{width:100%;box-sizing:border-box;font:inherit;font-size:16px;background:white;color:#39242c;border:1px solid #d8c9cf;padding:11px;border-radius:6px;resize:vertical}
+#v-today .compass button{font-size:13px;min-height:40px;padding:7px 12px;border:1px solid #d8bfc7;color:#753148;background:white;border-radius:22px;cursor:pointer}
+#v-today .compass button:hover,#v-today #cpSend,#v-today .compass .cpAdd{background:#753148;color:white}
+#v-today .compass button:disabled{opacity:.65;cursor:default}
+.compass details{margin-top:12px}.compass summary{cursor:pointer;color:#753148;font-weight:600;padding:6px 0}
+.compass .cpMe{white-space:pre-wrap;background:#f7ecee;border-radius:14px 14px 2px 14px;padding:12px 16px;margin:12px 0 12px auto;max-width:88%;width:fit-content}
+.compass .cpChoice{border-left:2px solid #b1798b;padding:4px 0 4px 14px;margin:15px 0}
+#cpAreas{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:16px}
+#cpForm{margin-top:14px}#cpStatus:empty{margin:0}
+@media(max-width:600px){#v-today .compass{padding:16px}.compass .cpTop small{flex:1;min-width:110px}}
 </style></head><body><div class="app"><aside class="sidebar"><div class="logo">The Woman<br><em>in Progress.</em></div><div class="subtitle">75 DAYS OF BECOMING</div><nav class="nav" id="nav" aria-label="Main sections"></nav><div class="foot">OCT 25, 2026 — JAN 7, 2027<p>A life built through action, not perfection.</p></div></aside><main><nav class="mobile" id="mobile" aria-label="Main sections"></nav><header class="hero"><div class="hero-inner"><div class="eyebrow">THE WOMAN IN PROGRESS</div><h1 id="heroTitle" tabindex="-1">Today</h1><p id="heroText">Make a little room for what matters.</p></div></header><div class="container"><nav class="tabs section-nav" id="sectionNav" aria-label="Within this section" hidden></nav>
 <div id="laTrail" hidden></div><section class="view active" id="v-today" aria-labelledby="tdHeading">
   <div class="td-edition"><span>Woman in progress / My daily hub</span><span id="tdEditionDate"></span></div>
   <header class="td-welcome"><div><p class="td-kicker" id="tdDateLabel"></p><h2 id="tdHeading" tabindex="-1"></h2><p class="td-welcome-line">“Live the life I feel inspired to live.”</p></div><div class="td-anchor"><p class="td-kicker">A WORD TO CARRY WITH ME</p><h3 id="tdPassage"></h3><p id="tdReflection"></p><button type="button" class="td-link" id="tdStudyOpen">Open Kingdom Living ↗</button></div></header>
   <div class="td-week-bar"><div class="td-week" id="tdWeek" role="group" aria-label="Choose a day"></div><div class="td-date-controls"><button type="button" class="td-link" id="tdPreviousWeek" aria-label="Previous week">←</button><button type="button" class="td-link" id="tdActualToday">Today</button><button type="button" class="td-link" id="tdNextWeek" aria-label="Next week">→</button><label><span class="td-sr">Go to date</span><input type="date" id="tdJump" aria-label="Go to date"></label></div></div>
+<section class="td-panel compass" aria-labelledby="cpTitle">
+<div class="cpTop"><div><p class="td-kicker">THE WOMAN I’M BECOMING</p><h3 id="cpTitle">What’s on your mind, Arlette?</h3></div><button class="td-link" id="cpHistory">Past check-ins</button></div>
+<p id="cpContext"></p><div id="cpLog" aria-live="polite"></div>
+<form id="cpForm"><textarea aria-label="Talk through my day" id="cpText" rows="2" maxlength="1200" placeholder="I’m tired after work. I have 15 minutes and still want to create something…"></textarea>
+<div class="cpTop"><small>Guided check-in · Saved with your diary when you submit</small><button id="cpSend">Think it through ↗</button></div></form>
+<details id="cpPrefs"><summary>My 2027 intentions & life areas</summary><p>Choose an area to explore, or put your own intention into words.</p><div id="cpAreas"></div></details>
+<p class="td-status" id="cpStatus" role="status"></p></section>
   <div class="td-layout"><div class="td-main">
     <section class="td-panel td-checkin" aria-labelledby="tdCheckHeading"><div class="td-section-head"><div><p class="td-kicker">01 / ARRIVE</p><h3 id="tdCheckHeading">How am I arriving today?</h3></div><span class="td-optional">Optional</span></div><div class="td-checkin-fields"><label><span>My mood</span><select id="tdMood"><option value="">Choose if you’d like</option><option>Grounded</option><option>Hopeful</option><option>Content</option><option>Uneasy</option><option>Low</option><option>Mixed</option></select></label><label><span>My energy</span><select id="tdEnergy"><option value="">Choose if you’d like</option><option>Low</option><option>Steady</option><option>High</option></select></label></div><details class="td-checkin-note"><summary>A sentence about where I am</summary><label><span class="td-sr">My check-in note</span><textarea id="tdCheckNote" rows="2" placeholder="What do I need to acknowledge or make room for?"></textarea></label></details><p class="td-status" role="status" id="tdCheckStatus"></p></section>
     <section class="td-panel td-plan" aria-labelledby="tdPlanHeading"><div class="td-section-head"><div><p class="td-kicker">02 / SHOW UP</p><h3 id="tdPlanHeading">What I’m showing up for.</h3></div><button type="button" class="td-link" id="tdPlanOpen">My weekly Plan ↗</button></div><label class="td-focus"><span>What matters to me today?</span><input type="text" id="tdFocus" maxlength="220" placeholder="Choose a focus for this day…"></label><p id="tdFocusStatus" role="status" class="td-status"></p><div class="td-list-head"><h4>My practices</h4><span id="tdHabitTally"></span></div><div id="tdHabits"></div><div class="td-list-head"><h4>Things to move forward</h4><button type="button" class="td-link" id="tdAddAction">+ Choose an action</button></div><div id="tdTasks"></div><p id="tdActionStatus" role="status" class="td-status"></p></section>
@@ -1451,6 +1472,131 @@ function tdRenderMomentum() {
   $('tdRecovery').textContent=recovery.startsWith('Recovering') ? recovery : '';
 }
 
+function cpAreas(){
+ return [
+ ['money','Finances','finances','money',/money|financ|bill|rent|spen|budget|debt|saving|save money|fuel|payday|cash|broke|afford|\$/, 'I know where my money goes.', ['Check one recent purchase against my spending log.','Write down my available balance and subtract the bills due before payday.','Review seven days of spending and choose one change for the next seven.']],
+ ['job','Walkers World','job','career',/walkers|showroom|job|staff|sales|shift|team|supervis|huddle|career|\bwork\b/, 'I lead with clarity and give people room to grow.', ['Note one thing the team handled well.','Choose one showroom standard for the next huddle and describe what good looks like.','Review the last shift and draft a short huddle with one win, one gap and an owner.']],
+ ['business','Village Grocer','village','work',/grocer|business|haymans|supplier|stock|wholesale|moony|startup/, 'I test the idea before I commit money.', ['Name one reason a Haymans customer would pick up a particular snack.','Check the minimum order and case cost for one shortlisted product.','Compare two suppliers for the same product, including freight and minimum spend.']],
+ ['studio','Breeze & Loop','breeze','work',/breeze|loop|client|brand|creative studio/, 'I make work that reflects my eye.', ['Save one reference and name what caught my eye.','Write a three-sentence brief for a project I want to be hired for.','Draft a portfolio story around one project and the problem it solved.']],
+ ['beauty','Beauty','care','beauty',/beaut|skin|hair|groom|nails|style|outfit|wardrobe|melasma/, 'I enjoy looking after myself.', ['Choose one detail that makes me feel put together.','Lay out tomorrow’s outfit with pieces I already own.','Set aside time for my usual hair or skin routine and note what feels good.']],
+ ['health','Health & rest','health','health',/health|sleep|rest\b|recovery|wellness|pain|fatigue|menopause|stress/, 'I listen to my body.', ['Pause and name what my body needs right now.','Take a quiet break away from my phone and check in with my energy.','Make room for an earlier wind-down and note how I slept last night.']],
+ ['body','Recomposition','health','health',/recomp|muscle|glute|body|measurements|strength progress|weight loss/, 'I notice strength and consistency as well as appearance.', ['Record one sign of progress beyond the scale.','Compare the same lift in my last two logs for reps, load and ease.','Review my strength sessions for the week and choose one movement to track next week.']],
+ ['food','Food','health','health',/meal|food|eat\b|eating|protein|breakfast|lunch|dinner|cook|hungry|nutrition|fibre|fiber|snack/, 'I make nourishing meals fit my real day.', ['Choose a protein and a fruit or vegetable I already have.','Plan a lactose-free lunch from what’s on hand, like chicken, beans and greens.','Prepare tomorrow’s lunch with a protein, vegetables and a side I enjoy.']],
+ ['move','Workouts','health','health',/work ?out|gym|exercise|movement|lift|dumbbell|barbell|train|strength|walk\b/, 'I show up for movement and recovery.', ['Put out my equipment for the next session.','Review my last workout and pick the first exercise for my next session.','Make time for my planned strength session and log how it felt.']],
+ ['create','Creativity','creative','studio',/creat|documentary|film|camera|video|phot|write|writing|knit|art\b|substack|ideas|inspir/, 'I make things for the pleasure of it.', ['Capture one image of the light where I am.','Film a tiny scene in three shots. Show the place, my hands and one small detail.','Cut three clips into a 30-second story and let the natural sound carry it.']],
+ ['spirit','Faith & reflection','care','pages',/spirit|faith|bible|prayer|purpose|calling|called|reflect|journal|god\b|scripture|peace/, 'I live the life I feel inspired to live.', ['Write one sentence about what feels true today.','Read the daily passage and answer its question in my own words.','Write about one decision where my actions could better reflect my values.']]
+ ];
+}
+const cpDrafts=new Map();
+function cpTurns(d=tdDay()){return Object.values(tdDaily(d).dialogue||{}).sort((a,b)=>a.at-b.at)}
+function cpAnswer(message,day,prev,explicit){
+ const t=message.toLowerCase(), all=cpAreas(), dow=new Date(day+'T12:00:00').getDay();
+ const min=t.match(/(\d+)\s*(?:m(?:in(?:ute)?s?)?\b)/);
+ const low=/tired|drained|exhaust|overwhelm|no energy|low energy|easier|smaller|quick|too much/.test(t)||tdValue('energy',day)==='Low';
+ const rest=scStore().rest?.[day]||/sick|pain|injur|rest day/.test(t);
+ const active=[1,3,5].includes(dow)&&day>='2027-01-04';
+ const tasks=tdScheduledTasks(day).filter(x=>x.status!=='Completed');
+ const level=low||rest?0:min?(+min[1]<10?0:+min[1]<25?1:2):/more time|go deeper|half an hour|an hour/.test(t)?2:1;
+ let areas=all.filter(a=>explicit?a[0]===explicit:a[4].test(t));
+ if(areas.length>1&&/after work|before work|at work|business|creative studio/.test(t)&&!t.includes('job'))areas=areas.filter(a=>a[0]!=='job');
+ if(/grocer|business|haymans/.test(t)&&areas.some(a=>a[0]==='business'))areas=areas.filter(a=>a[0]!=='food'||/eat|meal|lunch/.test(t));
+ if(!areas.length&&prev&&/more|another|short|less|minute|easier|smaller|instead|why|quick|next|deeper|time|tired|different|\d+\s*min/.test(t))areas=prev.options.map(o=>all.find(a=>a[0]===o.key)).filter(Boolean);
+ const general=!areas.length;
+ if(general){
+   const planned=tasks.map(x=>all.find(a=>a[2]===x.planArea)).filter(Boolean);
+   areas=low||rest?[all[5]]:planned.length?[...new Set(planned)].slice(0,2):[all[10],all[active?8:9]];
+ }
+ const options=areas.slice(0,3).map(([key,label,area,route,re,goal,steps])=>{
+   const seen=prev?.options.find(o=>o.key===key);
+   let title=steps[level],note=data.compassGoals?.[key]||goal;
+   if(seen?.title===title&&/another|different|instead|next/.test(t))title=level===0?'Write down one question about '+label+' to revisit later.':steps[level-1];
+   if(key==='money'){
+     const b=(data.obligations||[]).filter(b=>b.status!=='Paid'&&b.currency==='BBD'&&b.due).sort((a,b)=>a.due.localeCompare(b.due))[0];
+     if(b)note+=' First unpaid bill listed · '+b.title+' · BBD '+moneyFmt(Number(b.amount))+' · '+b.due;
+   }
+   if(key==='spirit')note+=' '+tdStudy(day).passage+' · '+tdStudy(day).prompt;
+   if(key==='move'||key==='body'){
+     const logged=(data.healthSessions||[]).filter(s=>s.date===day).length;
+     note+=' '+(logged?logged+' session(s) logged.':rest?'Rest comes first.':active?'Usual strength day.':'No scheduled strength session today.');
+     if(key==='move'&&(logged||rest||!active||low))title=logged?'Note how I felt after the session I logged.':rest||low?'Leave space for recovery and check in with my energy later.':steps[Math.min(1,level)];
+   }
+   if(key==='food'&&areas.some(a=>a[0]==='money'))title='Build one meal from food I already have and list only the missing ingredients.';
+   const existing=tasks.find(x=>x.planArea===area);
+   if(general&&existing&&!low&&!rest)title=existing.Title;
+   return {key,label,area,route,title,note};
+ });
+ const focus=tdValue('focus',day)||wpWeek(actionWeek(day)).intention;
+ const reply=(general?'What would make this day feel more like your own? Pick an area below or tell me what needs attention. ':low?'Let’s keep it small. Which one feels manageable? ':areas.length>1?'Choose one place to begin. The others can wait. ':'Does this fit your day? Try “smaller”, “another idea” or “I have 30 minutes”. ')+(focus?'Your focus · '+focus+' ':'')+(tasks.length?'Already planned · '+tasks[0].Title:'');
+ return {message,reply,options,at:Date.now()};
+}
+function cpTalk(message,explicit){
+ const d=tdDay(), turn=cpAnswer(message,d,cpTurns().at(-1),explicit);
+ if(projectWrite(()=>{
+   data.todayHub??={};data.todayHub.days??={};const day=data.todayHub.days[d]??={};
+   day.dialogue??={};day.dialogue[actionId()]=turn;
+ },$('cpStatus'))){
+   if(!explicit){$('cpText').value='';cpDrafts.delete(d)}
+   $('cpPrefs').open=false;cpRender();
+ }
+}
+function cpRender(){
+ const d=tdDay(), turns=cpTurns(), last=turns.at(-1), tasks=tdScheduledTasks();
+ const field=$('cpText');
+ if(field.dataset.day!==d){field.dataset.day=d;field.value=cpDrafts.get(d)||'';$('cpStatus').textContent=''}
+ const recent=Object.entries(data.todayHub?.days||{}).filter(([date,x])=>date<d&&x.dialogue).sort().at(-1);
+ const week=wpRecords(actionWeek(d));
+ $('cpContext').textContent=[d,tdValue('mood'),tdValue('energy')&&tdValue('energy')+' energy',week.filter(x=>x.status==='Completed').length+' actions completed this week',recent&&!last?'Last check-in · '+cpTurns(recent[0]).at(-1)?.options.map(x=>x.label).join(', '):''].filter(Boolean).join('  /  ');
+ const log=$('cpLog');log.replaceChildren();
+ function el(parent,tag,copy,cls=''){const n=document.createElement(tag);n.className=cls;n.textContent=copy;parent.append(n);return n}
+ function btn(parent,label,fn,cls){const n=el(parent,'button',label,cls);n.type='button';n.onclick=fn;return n}
+ if(turns.length>1){
+   const history=el(log,'details','');el(history,'summary','Earlier in this conversation ('+(turns.length-1)+')');
+   for(const t of turns.slice(0,-1)){el(history,'p',t.message,'cpMe');el(history,'p',t.reply);for(const opt of t.options)el(history,'p',opt.label+' · '+opt.title)}
+ }
+ if(last){
+   el(log,'p',last.message,'cpMe');el(log,'p',last.reply);
+   for(const opt of last.options){
+     const box=el(log,'div','','cpChoice');el(box,'strong',opt.label);el(box,'p',opt.note);
+     const input=el(box,'textarea','');input.rows=2;input.value=opt.title;input.maxLength=220;input.setAttribute('aria-label','Edit step for '+opt.label);
+     const row=el(box,'div','','cpRow');
+     const add=btn(row,'Add to my plan',()=>{
+       const title=input.value.trim();if(!title||tdDay()!==d)return;
+       if(tdScheduledTasks().some(x=>x.Title===title)){$('cpStatus').textContent='Already on this day’s plan.';return}
+       if(projectWrite(()=>wpApplyTask(actionWeek(d),{title,date:d,area:opt.area}),$('cpStatus'))){
+         tdRenderActions();add.disabled=true;add.textContent='Added ✓';
+       }
+     },'cpAdd');
+     function sync(){const exists=tdScheduledTasks().some(x=>x.Title===input.value.trim());add.disabled=exists||!input.value.trim();add.textContent=exists?'On my plan ✓':'Add to my plan'}
+     sync();input.oninput=sync;
+     btn(row,'Open '+opt.label+' ↗',()=>{if(opt.route==='pages')tdOpenStudy();else goto(opt.route)});
+   }
+   const detail=el(log,'details','');el(detail,'summary','Continue in ChatGPT · Preview what to copy');
+   const out=el(detail,'textarea','');out.rows=5;out.readOnly=true;out.setAttribute('aria-label','Check-in summary');
+   out.value='Help me think through my day. Ask one question at a time and help me choose one realistic next step. My check-in for '+d+'\n'+turns.slice(-3).map(t=>t.message).join('\n')+'\nIdeas I am considering\n'+last.options.map(x=>x.title).join('\n');
+   btn(detail,'Copy for ChatGPT',async()=>{try{await navigator.clipboard.writeText(out.value);$('cpStatus').textContent='Copied. Paste into your chat when ready.'}catch{out.select();$('cpStatus').textContent='Select and copy this text.'}});
+ }else{
+   const row=el(log,'div','','cpRow');for(const p of ['Plan my day','I’m low on energy','Food on a budget','Creative time'])btn(row,p,()=>cpTalk(p,p==='Food on a budget'?undefined:p==='Creative time'?'create':undefined));
+ }
+ const areas=$('cpAreas');
+ if(!areas.contains(document.activeElement)){
+   areas.replaceChildren();
+   for(const [key,label,,,re,goal] of cpAreas()){
+     const box=el(areas,'div','');const input=el(box,'textarea','');input.rows=2;input.maxLength=240;input.value=data.compassGoals?.[key]||goal;input.setAttribute('aria-label',label+' intention');
+     const row=el(box,'div','','cpRow');btn(row,label+' ↗',()=>cpTalk('Focus on '+label,key));
+     btn(row,'Save intention',()=>{if(projectWrite(()=>{data.compassGoals??={};data.compassGoals[key]=input.value.trim()||goal},$('cpStatus')))input.value=data.compassGoals[key]});
+   }
+ }
+ $('cpHistory').onclick=()=>{
+   const ds=Object.keys(data.todayHub?.days||{}).filter(x=>planValidDate(x)&&cpTurns(x).length).sort().reverse();
+   log.replaceChildren();btn(log,'Back to check-in',cpRender);
+   if(!ds.length)el(log,'p','Your submitted check-ins will appear here.');
+   for(const date of ds){const line=el(log,'p','');btn(line,date,()=>tdChooseDate(date));el(line,'span','  '+cpTurns(date).at(-1).message.slice(0,80))}
+ };
+}
+function cpInit(){
+ $('cpText').oninput=e=>cpDrafts.set(e.target.dataset.day,e.target.value);
+ $('cpForm').onsubmit=e=>{e.preventDefault();const v=$('cpText').value.trim();if(v)cpTalk(v);else $('cpText').focus()};
+}
 function tdRenderHub() {
   const date=tdDay(),today=careerToday(),isToday=date===today;
   const hour=new Date().getHours();
@@ -1480,7 +1626,7 @@ function tdRenderHub() {
   const writing=entry ? String(lifeWordValue(entry,'writing')) : '';
   $('tdJournalPreview').textContent=writing ? writing.slice(0,125)+(writing.length>125 ? '…' : '') : 'There’s room for what’s on your mind.';
   $('tdJournalResume').dataset.date=entry || date;
-  tdRenderWeek();tdRenderActions();tdRenderMomentum();
+  tdRenderWeek();tdRenderActions();tdRenderMomentum();cpRender();
 }
 
 function renderToday() {
@@ -3315,6 +3461,7 @@ function planEntry(record, inBacklog=false) {
 
 // Weekly planning is additive. Existing commitments, outcomes and journals stay in place.
 const wpAreas = [
+  ['job','Walkers World'],['creative','Creativity'],
   ['village', 'The Village Grocer'],
   ['breeze', 'Breeze & Loop'],
   ['health', 'Health & body recomp'],
@@ -3954,7 +4101,7 @@ function initWeekAhead() {
   });
 }
 
-initWeekAhead();initWeeklyPlan();initLiving();renderNav();initToday();initTodayHub();initLifeAreas();$('openDay').onclick=()=>goto('today');initCareer();$('passportAdd').onclick=()=>{let place=$('passportPlace').value.trim(),date=$('passportDate').value,video=$('passportVideo').value.trim(),cost=$('passportCost').value;if(!place||!date){alert('Enter a place and date visited.');return}if(video&&!safeUrl(video)){alert('Use a valid YouTube URL or leave the link blank.');return}if(cost!==''&&(!Number.isFinite(Number(cost))||Number(cost)<0)){alert('Enter a valid non-negative outing cost.');return}data.passport=data.passport||[];data.passport.push({place,date,type:$('passportType').value,story:$('passportStory').value.trim(),shot:$('passportShot').value.trim(),video,photo:$('passportPhoto').value.trim(),cost});save();['passportPlace','passportDate','passportStory','passportShot','passportVideo','passportPhoto','passportCost'].forEach(id=>$(id).value='');renderExperience()};$('substackAdd').onclick=()=>{const url=$('substackUrl').value.trim();if(url){try{const u=new URL(url);if(u.protocol!=='https:'&&u.protocol!=='http:')throw Error('invalid')}catch(e){alert('Enter a valid http or https post URL.');return}}if(!Array.isArray(data.substackPosts))data.substackPosts=[];addRecord('substackPosts',{title:'substackTitle',stage:'substackStage',note:'substackNote',url:'substackUrl'})};$('podAdd').onclick=()=>addRecord('podcasts',{title:'podTitle',note:'podNote',stage:'podStage'});$('filmAdd').onclick=()=>{if($('filmUrl').value.trim()&&!safeUrl($('filmUrl').value.trim())){alert('Enter a valid YouTube URL or leave it blank.');return}addRecord('films',{title:'filmTitle',url:'filmUrl',stage:'filmStage'})};document.querySelectorAll('[data-cur]').forEach(b=>b.onclick=()=>{currency=b.dataset.cur;renderMoney()});$('billAdd').onclick=()=>{let title=$('billName').value.trim(),due=$('billDue').value,raw=$('billAmount').value,amount=Number(raw);if(!title||!due||raw===''||!Number.isFinite(amount)||amount<0){alert('Enter a bill name, expected amount and due date.');return}data.obligations.push({title,due,amount,currency,frequency:$('billFrequency').value,status:$('billStatus').value});save();$('billName').value='';$('billDue').value='';$('billAmount').value='';renderBills()};$('finType').addEventListener('change',()=>{$('finHelp').textContent=$('finType').value==='trade'?'Trading gains and losses are always saved in USD, regardless of the selected currency tab. Enter a negative number for a realized loss.':'Debt totals combine BBD and USD with a clearly displayed conversion. Use matching debt names for balances and repayments.'});$('finAdd').onclick=()=>{let amount=Number($('finAmount').value),title=$('finLabel').value.trim(),type=$('finType').value;if(!title||!$('finAmount').value||!Number.isFinite(amount)||((type!=='trade')&&amount<0)){alert('Enter a description and valid amount. Use a negative amount only for a realized trading loss.');return}data.fin.push({title,amount,type,currency:type==='trade'?'USD':currency,created:new Date().toISOString()});save();$('finLabel').value='';$('finAmount').value='';renderMoney()};document.querySelectorAll('[data-note]').forEach(el=>el.addEventListener('input',()=>{data.notes[el.dataset.note]=el.value;save()}));function downloadRecords(records,suffix=''){
+initWeekAhead();initWeeklyPlan();initLiving();renderNav();initToday();initTodayHub();cpInit();initLifeAreas();$('openDay').onclick=()=>goto('today');initCareer();$('passportAdd').onclick=()=>{let place=$('passportPlace').value.trim(),date=$('passportDate').value,video=$('passportVideo').value.trim(),cost=$('passportCost').value;if(!place||!date){alert('Enter a place and date visited.');return}if(video&&!safeUrl(video)){alert('Use a valid YouTube URL or leave the link blank.');return}if(cost!==''&&(!Number.isFinite(Number(cost))||Number(cost)<0)){alert('Enter a valid non-negative outing cost.');return}data.passport=data.passport||[];data.passport.push({place,date,type:$('passportType').value,story:$('passportStory').value.trim(),shot:$('passportShot').value.trim(),video,photo:$('passportPhoto').value.trim(),cost});save();['passportPlace','passportDate','passportStory','passportShot','passportVideo','passportPhoto','passportCost'].forEach(id=>$(id).value='');renderExperience()};$('substackAdd').onclick=()=>{const url=$('substackUrl').value.trim();if(url){try{const u=new URL(url);if(u.protocol!=='https:'&&u.protocol!=='http:')throw Error('invalid')}catch(e){alert('Enter a valid http or https post URL.');return}}if(!Array.isArray(data.substackPosts))data.substackPosts=[];addRecord('substackPosts',{title:'substackTitle',stage:'substackStage',note:'substackNote',url:'substackUrl'})};$('podAdd').onclick=()=>addRecord('podcasts',{title:'podTitle',note:'podNote',stage:'podStage'});$('filmAdd').onclick=()=>{if($('filmUrl').value.trim()&&!safeUrl($('filmUrl').value.trim())){alert('Enter a valid YouTube URL or leave it blank.');return}addRecord('films',{title:'filmTitle',url:'filmUrl',stage:'filmStage'})};document.querySelectorAll('[data-cur]').forEach(b=>b.onclick=()=>{currency=b.dataset.cur;renderMoney()});$('billAdd').onclick=()=>{let title=$('billName').value.trim(),due=$('billDue').value,raw=$('billAmount').value,amount=Number(raw);if(!title||!due||raw===''||!Number.isFinite(amount)||amount<0){alert('Enter a bill name, expected amount and due date.');return}data.obligations.push({title,due,amount,currency,frequency:$('billFrequency').value,status:$('billStatus').value});save();$('billName').value='';$('billDue').value='';$('billAmount').value='';renderBills()};$('finType').addEventListener('change',()=>{$('finHelp').textContent=$('finType').value==='trade'?'Trading gains and losses are always saved in USD, regardless of the selected currency tab. Enter a negative number for a realized loss.':'Debt totals combine BBD and USD with a clearly displayed conversion. Use matching debt names for balances and repayments.'});$('finAdd').onclick=()=>{let amount=Number($('finAmount').value),title=$('finLabel').value.trim(),type=$('finType').value;if(!title||!$('finAmount').value||!Number.isFinite(amount)||((type!=='trade')&&amount<0)){alert('Enter a description and valid amount. Use a negative amount only for a realized trading loss.');return}data.fin.push({title,amount,type,currency:type==='trade'?'USD':currency,created:new Date().toISOString()});save();$('finLabel').value='';$('finAmount').value='';renderMoney()};document.querySelectorAll('[data-note]').forEach(el=>el.addEventListener('input',()=>{data.notes[el.dataset.note]=el.value;save()}));function downloadRecords(records,suffix=''){
   const backup={app:'woman-in-progress',version:3,exported:new Date().toISOString(),data:records};
   const blob=new Blob([JSON.stringify(backup,null,2)],{type:'application/json'});
   const url=URL.createObjectURL(blob);
